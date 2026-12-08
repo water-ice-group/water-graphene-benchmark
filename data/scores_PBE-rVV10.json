@@ -47,21 +47,21 @@
   {
    "id": "density",
    "label": "Density",
-   "color": "#1ea087",
+   "color": "#47c06e",
    "group": "structure",
    "detail": "Density profiles of the liquid at the interface, including the wetting proxy rho2/rho1."
   },
   {
    "id": "orientation",
    "label": "Orientation",
-   "color": "#267f8e",
+   "color": "#1ea087",
    "group": "structure",
    "detail": "Orientational profiles of the liquid as a function of distance from the surface, compared out to 11 \u00c5 from the sheet, with every bin weighted by the water population N(z) sitting in it, so the sparse regions cannot outvote the water that is actually there."
   },
   {
    "id": "vdos",
    "label": "VDOS",
-   "color": "#47c06e",
+   "color": "#267f8e",
    "group": "dynamics",
    "detail": "Vibrational density of states, evaluated in bulk water and in interfacial water."
   },

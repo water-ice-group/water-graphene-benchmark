@@ -187,18 +187,21 @@ METRIC_SPECS = {
 STRUCTURE = ["rdf", "density", "orientation"]
 DYNAMICS = ["vdos", "sfg", "friction"]
 
+# Colours run along viridis in display order (RDF, density, orientation, VDOS,
+# VSFG, friction), as in the manuscript's figures: the colour follows the
+# position, light green first, deep purple last.
 METRIC_META = {
     "rdf": ("RDF", "#9ad83c",
             "Radial distribution functions among the liquid atoms, evaluated "
             "in bulk water and in interfacial water and averaged over the "
             "O-O, O-H and H-H species pairs."),
-    "vdos": ("VDOS", "#47c06e",
+    "vdos": ("VDOS", "#267f8e",
              "Vibrational density of states, evaluated in bulk water and in "
              "interfacial water."),
-    "density": ("Density", "#1ea087",
+    "density": ("Density", "#47c06e",
                 "Density profiles of the liquid at the interface, including "
                 "the wetting proxy rho2/rho1."),
-    "orientation": ("Orientation", "#267f8e",
+    "orientation": ("Orientation", "#1ea087",
                     "Orientational profiles of the liquid as a function of "
                     "distance from the surface, {range}, with every bin "
                     "weighted by the water population N(z) sitting in it{floor}"
