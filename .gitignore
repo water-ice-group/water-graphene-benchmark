@@ -1,1 +1,40 @@
+# ---------------------------------------------------------------------------
+# Local working folders (not part of the published site or pipeline)
+# ---------------------------------------------------------------------------
+scripts/inspiration/
+qcorr-preview/
+manuscript/
+
+# ---------------------------------------------------------------------------
+# Output of the pipeline when run from the repository root
+# (scripts/README.md: compute_observables.py -> observables/,
+#  score_method.py -> scores/)
+# ---------------------------------------------------------------------------
+/observables/
+/scores/
+
+# benchmark_all_references.py: its reduced-data cache, and every output except
+# the two CSVs the website is built from
+.benchmark_cache.pkl
+/benchmark_all_references/*
+!/benchmark_all_references/pairwise_scores.csv
+!/benchmark_all_references/scores_experimental.csv
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

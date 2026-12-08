@@ -7,7 +7,7 @@
  },
  "provenance": {
   "source": "benchmark_all_references.py, read back from benchmark_all_references",
-  "generated": "2026-09-19",
+  "generated": "2026-12-08",
   "system": "19A",
   "n_tag": "n100",
   "graphene": "frozen",
@@ -23,9 +23,9 @@
   "scoring_dirs": {},
   "preferred_metric_per_dir": {
    "rdf": "combined",
-   "vdos": "combined",
    "density": "density_and_ratio",
    "orientation": "water",
+   "vdos": "combined",
    "sfg": "combined",
    "friction": "combined"
   },
@@ -45,13 +45,6 @@
    "detail": "Radial distribution functions among the liquid atoms, evaluated in bulk water and in interfacial water and averaged over the O-O, O-H and H-H species pairs."
   },
   {
-   "id": "vdos",
-   "label": "VDOS",
-   "color": "#47c06e",
-   "group": "dynamics",
-   "detail": "Vibrational density of states, evaluated in bulk water and in interfacial water."
-  },
-  {
    "id": "density",
    "label": "Density",
    "color": "#1ea087",
@@ -66,6 +59,13 @@
    "detail": "Orientational profiles of the liquid as a function of distance from the surface, compared out to 11 \u00c5 from the sheet, with every bin weighted by the water population N(z) sitting in it, so the sparse regions cannot outvote the water that is actually there."
   },
   {
+   "id": "vdos",
+   "label": "VDOS",
+   "color": "#47c06e",
+   "group": "dynamics",
+   "detail": "Vibrational density of states, evaluated in bulk water and in interfacial water."
+  },
+  {
    "id": "sfg",
    "label": "VSFG",
    "color": "#355c8c",
@@ -77,7 +77,7 @@
    "label": "Friction",
    "color": "#45347f",
    "group": "dynamics",
-   "detail": "Solid-liquid friction, scored on the plateau value of the friction coefficient and on the full Green-Kubo running integral."
+   "detail": "Solid-liquid friction, scored on the static force fluctuations \u27e8F\u00b2\u27e9 on the sheet (the static part of the friction coefficient) and on the full Green-Kubo running integral \u03bb(\u03c4), which carries the friction coefficient itself."
   }
  ],
  "families": [
@@ -153,145 +153,145 @@
    "id": "RPA",
    "display": "RPA/TZ",
    "file": "data/scores_RPA.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "HSE06-D3-0",
    "display": "HSE06-D3(0)",
    "file": "data/scores_HSE06-D3-0.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "B3LYP-D3-0",
    "display": "B3LYP-D3(0)",
    "file": "data/scores_B3LYP-D3-0.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "revPBE0-D3-0",
    "display": "revPBE0-D3(0)",
    "file": "data/scores_revPBE0-D3-0.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "M06L-D3-0",
    "display": "M06-L-D3(0)",
    "file": "data/scores_M06L-D3-0.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "r2SCAN-D4",
    "display": "r2SCAN-D4",
    "file": "data/scores_r2SCAN-D4.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "r2SCAN-D3-BJ",
    "display": "r2SCAN-D3(BJ)",
    "file": "data/scores_r2SCAN-D3-BJ.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "r2SCAN",
    "display": "r2SCAN",
    "file": "data/scores_r2SCAN.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "B97M-rV",
    "display": "B97M-rV",
    "file": "data/scores_B97M-rV.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "revPBE-D4",
    "display": "revPBE-D4",
    "file": "data/scores_revPBE-D4.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "revPBE-D3-BJ",
    "display": "revPBE-D3(BJ)",
    "file": "data/scores_revPBE-D3-BJ.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "revPBE-D3-0",
    "display": "revPBE-D3(0)",
    "file": "data/scores_revPBE-D3-0.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "revPBE-DRSLL",
    "display": "revPBE-DRSLL",
    "file": "data/scores_revPBE-DRSLL.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "revPBE-rVV10",
    "display": "revPBE-rVV10",
    "file": "data/scores_revPBE-rVV10.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "PBE-D4",
    "display": "PBE-D4",
    "file": "data/scores_PBE-D4.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "PBE-D3-BJ",
    "display": "PBE-D3(BJ)",
    "file": "data/scores_PBE-D3-BJ.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "PBE-D3m-BJ",
    "display": "PBE-D3M(BJ)",
    "file": "data/scores_PBE-D3m-BJ.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "PBE-D3-0",
    "display": "PBE-D3(0)",
    "file": "data/scores_PBE-D3-0.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "PBE-rVV10",
    "display": "PBE-rVV10",
    "file": "data/scores_PBE-rVV10.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "BLYP-D4",
    "display": "BLYP-D4",
    "file": "data/scores_BLYP-D4.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "BLYP-D3-BJ",
    "display": "BLYP-D3(BJ)",
    "file": "data/scores_BLYP-D3-BJ.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "BLYP-D3-0",
    "display": "BLYP-D3(0)",
    "file": "data/scores_BLYP-D3-0.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "optB88-DRSLL",
    "display": "optB88-vdW",
    "file": "data/scores_optB88-DRSLL.json",
-   "status": "needs-export"
+   "status": "available"
   },
   {
    "id": "Experimental",
    "display": "Experiment (VSFG)",
    "file": "data/scores_Experimental.json",
-   "status": "needs-export",
+   "status": "available",
    "metrics": [
     "sfg"
    ]
@@ -306,26 +306,26 @@
    "dispersion": "D3-0",
    "d": {
     "rdf": 0.956013,
-    "vdos": 0.880394,
     "density": 0.932579,
     "orientation": 0.752123,
-    "sfg": 0.82747,
+    "vdos": 0.880394,
+    "sfg": 0.82092,
     "friction": 0.888243
    },
    "sem": {
     "rdf": 6.1e-05,
-    "vdos": 0.000182,
     "density": 0.002208,
     "orientation": 0.011424,
-    "sfg": 0.001975,
+    "vdos": 0.000182,
+    "sfg": 0.002133,
     "friction": 0.002559
    },
    "kappa": {
     "rdf": 1.0505,
-    "vdos": 1.2617,
     "density": 1.1433,
     "orientation": 1.756,
-    "sfg": 3.0519,
+    "vdos": 1.2617,
+    "sfg": 3.0984,
     "friction": 0.7649
    },
    "submetrics": {
@@ -379,6 +379,34 @@
       "sem": 6.1e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.927437,
+      "sem": 0.000893
+     },
+     "O": {
+      "value": 0.916986,
+      "sem": 0.001335
+     },
+     "combined": {
+      "value": 0.922212,
+      "sem": 0.001096
+     },
+     "density_and_ratio": {
+      "value": 0.932579,
+      "sem": 0.002208
+     },
+     "ratio": {
+      "value": 0.942947,
+      "sem": 0.004278
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.752123,
+      "sem": 0.011424
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.859708,
@@ -417,70 +445,42 @@
       "sem": 0.000182
      }
     },
-    "density": {
-     "H": {
-      "value": 0.927437,
-      "sem": 0.000893
-     },
-     "O": {
-      "value": 0.916986,
-      "sem": 0.001335
-     },
-     "combined": {
-      "value": 0.922212,
-      "sem": 0.001096
-     },
-     "density_and_ratio": {
-      "value": 0.932579,
-      "sem": 0.002208
-     },
-     "ratio": {
-      "value": 0.942947,
-      "sem": 0.004278
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.752123,
-      "sem": 0.011424
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.82747,
-      "sem": 0.001975
+      "value": 0.82092,
+      "sem": 0.002133
      },
      "mode2": {
-      "value": 0.811072,
-      "sem": 0.00197
+      "value": 0.804063,
+      "sem": 0.00212
      },
      "mode2:position": {
-      "value": 0.991718,
-      "sem": 0.000283
+      "value": 0.991384,
+      "sem": 0.000344
      },
      "mode2:ratio": {
-      "value": 0.606928,
-      "sem": 0.009478
+      "value": 0.592762,
+      "sem": 0.009139
      },
      "mode2:width": {
-      "value": 0.83457,
-      "sem": 0.010152
+      "value": 0.828044,
+      "sem": 0.009005
      },
      "mode3": {
-      "value": 0.843867,
-      "sem": 0.002556
+      "value": 0.837777,
+      "sem": 0.002869
      },
      "mode3:position": {
-      "value": 0.993647,
-      "sem": 0.000398
+      "value": 0.992979,
+      "sem": 0.000467
      },
      "mode3:ratio": {
-      "value": 0.712435,
-      "sem": 0.006318
+      "value": 0.700177,
+      "sem": 0.006346
      },
      "mode3:width": {
-      "value": 0.825519,
-      "sem": 0.008459
+      "value": 0.820176,
+      "sem": 0.009031
      }
     },
     "friction": {
@@ -499,7 +499,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 87.28036666666667
+   "overall_equal_weight": 87.1712
   },
   {
    "id": "B97M-rV",
@@ -509,26 +509,26 @@
    "dispersion": "rVV10",
    "d": {
     "rdf": 0.946693,
-    "vdos": 0.918502,
     "density": 0.862115,
     "orientation": 0.662203,
-    "sfg": 0.797246,
+    "vdos": 0.918502,
+    "sfg": 0.795558,
     "friction": 0.854209
    },
    "sem": {
     "rdf": 5.1e-05,
-    "vdos": 0.000214,
     "density": 0.00182,
     "orientation": 0.009293,
-    "sfg": 0.001066,
+    "vdos": 0.000214,
+    "sfg": 0.001153,
     "friction": 0.00257
    },
    "kappa": {
     "rdf": 1.2731,
-    "vdos": 0.8597,
     "density": 2.3382,
     "orientation": 2.393,
-    "sfg": 3.5865,
+    "vdos": 0.8597,
+    "sfg": 3.5372,
     "friction": 0.9978
    },
    "submetrics": {
@@ -582,6 +582,34 @@
       "sem": 5.1e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.829539,
+      "sem": 0.000399
+     },
+     "O": {
+      "value": 0.802504,
+      "sem": 0.000627
+     },
+     "combined": {
+      "value": 0.816021,
+      "sem": 0.00048
+     },
+     "density_and_ratio": {
+      "value": 0.862115,
+      "sem": 0.00182
+     },
+     "ratio": {
+      "value": 0.908209,
+      "sem": 0.003607
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.662203,
+      "sem": 0.009293
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.847952,
@@ -620,70 +648,42 @@
       "sem": 0.000214
      }
     },
-    "density": {
-     "H": {
-      "value": 0.829539,
-      "sem": 0.000399
-     },
-     "O": {
-      "value": 0.802504,
-      "sem": 0.000627
-     },
-     "combined": {
-      "value": 0.816021,
-      "sem": 0.00048
-     },
-     "density_and_ratio": {
-      "value": 0.862115,
-      "sem": 0.00182
-     },
-     "ratio": {
-      "value": 0.908209,
-      "sem": 0.003607
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.662203,
-      "sem": 0.009293
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.797246,
-      "sem": 0.001066
+      "value": 0.795558,
+      "sem": 0.001153
      },
      "mode2": {
-      "value": 0.743328,
-      "sem": 0.001706
+      "value": 0.741989,
+      "sem": 0.001781
      },
      "mode2:position": {
-      "value": 0.99277,
-      "sem": 0.00023
+      "value": 0.99264,
+      "sem": 0.000277
      },
      "mode2:ratio": {
-      "value": 0.254631,
-      "sem": 0.005907
+      "value": 0.251545,
+      "sem": 0.005887
      },
      "mode2:width": {
-      "value": 0.982583,
-      "sem": 0.003428
+      "value": 0.981782,
+      "sem": 0.003217
      },
      "mode3": {
-      "value": 0.851163,
-      "sem": 0.001951
+      "value": 0.849126,
+      "sem": 0.002179
      },
      "mode3:position": {
-      "value": 0.996075,
-      "sem": 0.000191
+      "value": 0.995769,
+      "sem": 0.000179
      },
      "mode3:ratio": {
-      "value": 0.575366,
-      "sem": 0.004725
+      "value": 0.570701,
+      "sem": 0.004858
      },
      "mode3:width": {
-      "value": 0.982049,
-      "sem": 0.002762
+      "value": 0.980909,
+      "sem": 0.00309
      }
     },
     "friction": {
@@ -702,7 +702,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 84.01613333333334
+   "overall_equal_weight": 83.988
   },
   {
    "id": "BLYP-D3-0",
@@ -712,26 +712,26 @@
    "dispersion": "D3-0",
    "d": {
     "rdf": 0.930115,
-    "vdos": 0.794974,
     "density": 0.874928,
     "orientation": 0.698211,
-    "sfg": 0.859373,
+    "vdos": 0.794974,
+    "sfg": 0.851316,
     "friction": 0.710911
    },
    "sem": {
     "rdf": 9e-05,
-    "vdos": 0.000334,
     "density": 0.002727,
     "orientation": 0.008056,
-    "sfg": 0.002116,
+    "vdos": 0.000334,
+    "sfg": 0.002062,
     "friction": 0.003106
    },
    "kappa": {
     "rdf": 1.669,
-    "vdos": 2.1628,
     "density": 2.1209,
     "orientation": 2.1379,
-    "sfg": 2.4875,
+    "vdos": 2.1628,
+    "sfg": 2.5725,
     "friction": 1.9785
    },
    "submetrics": {
@@ -785,6 +785,34 @@
       "sem": 9e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.847975,
+      "sem": 0.000952
+     },
+     "O": {
+      "value": 0.817883,
+      "sem": 0.001571
+     },
+     "combined": {
+      "value": 0.832929,
+      "sem": 0.001237
+     },
+     "density_and_ratio": {
+      "value": 0.874928,
+      "sem": 0.002727
+     },
+     "ratio": {
+      "value": 0.916927,
+      "sem": 0.005312
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.698211,
+      "sem": 0.008056
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.720287,
@@ -823,70 +851,42 @@
       "sem": 0.000334
      }
     },
-    "density": {
-     "H": {
-      "value": 0.847975,
-      "sem": 0.000952
-     },
-     "O": {
-      "value": 0.817883,
-      "sem": 0.001571
-     },
-     "combined": {
-      "value": 0.832929,
-      "sem": 0.001237
-     },
-     "density_and_ratio": {
-      "value": 0.874928,
-      "sem": 0.002727
-     },
-     "ratio": {
-      "value": 0.916927,
-      "sem": 0.005312
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.698211,
-      "sem": 0.008056
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.859373,
-      "sem": 0.002116
+      "value": 0.851316,
+      "sem": 0.002062
      },
      "mode2": {
-      "value": 0.860564,
-      "sem": 0.002881
+      "value": 0.853498,
+      "sem": 0.002887
      },
      "mode2:position": {
-      "value": 0.976763,
-      "sem": 0.000457
+      "value": 0.976669,
+      "sem": 0.000377
      },
      "mode2:ratio": {
-      "value": 0.826007,
-      "sem": 0.008057
+      "value": 0.805899,
+      "sem": 0.00815
      },
      "mode2:width": {
-      "value": 0.778923,
-      "sem": 0.004729
+      "value": 0.777928,
+      "sem": 0.005051
      },
      "mode3": {
-      "value": 0.858183,
-      "sem": 0.002329
+      "value": 0.849134,
+      "sem": 0.002262
      },
      "mode3:position": {
-      "value": 0.973642,
-      "sem": 0.000807
+      "value": 0.972599,
+      "sem": 0.000707
      },
      "mode3:ratio": {
-      "value": 0.858683,
-      "sem": 0.007498
+      "value": 0.835219,
+      "sem": 0.007183
      },
      "mode3:width": {
-      "value": 0.742222,
-      "sem": 0.001876
+      "value": 0.739583,
+      "sem": 0.002286
      }
     },
     "friction": {
@@ -905,7 +905,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 81.14186666666666
+   "overall_equal_weight": 81.00758333333333
   },
   {
    "id": "BLYP-D3-BJ",
@@ -915,26 +915,26 @@
    "dispersion": "D3-BJ",
    "d": {
     "rdf": 0.896446,
-    "vdos": 0.71993,
     "density": 0.963774,
     "orientation": 0.633972,
-    "sfg": 0.872747,
+    "vdos": 0.71993,
+    "sfg": 0.868838,
     "friction": 0.810796
    },
    "sem": {
     "rdf": 0.000192,
-    "vdos": 0.00045,
     "density": 0.005884,
     "orientation": 0.032733,
-    "sfg": 0.002946,
+    "vdos": 0.00045,
+    "sfg": 0.002569,
     "friction": 0.003347
    },
    "kappa": {
     "rdf": 2.4731,
-    "vdos": 2.9544,
     "density": 0.6143,
     "orientation": 2.593,
-    "sfg": 2.251,
+    "vdos": 2.9544,
+    "sfg": 2.2693,
     "friction": 1.2949
    },
    "submetrics": {
@@ -988,6 +988,34 @@
       "sem": 0.000192
      }
     },
+    "density": {
+     "H": {
+      "value": 0.940047,
+      "sem": 0.001955
+     },
+     "O": {
+      "value": 0.929736,
+      "sem": 0.002569
+     },
+     "combined": {
+      "value": 0.934892,
+      "sem": 0.002222
+     },
+     "density_and_ratio": {
+      "value": 0.963774,
+      "sem": 0.005884
+     },
+     "ratio": {
+      "value": 0.992657,
+      "sem": 0.011556
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.633972,
+      "sem": 0.032733
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.61409,
@@ -1026,70 +1054,42 @@
       "sem": 0.00045
      }
     },
-    "density": {
-     "H": {
-      "value": 0.940047,
-      "sem": 0.001955
-     },
-     "O": {
-      "value": 0.929736,
-      "sem": 0.002569
-     },
-     "combined": {
-      "value": 0.934892,
-      "sem": 0.002222
-     },
-     "density_and_ratio": {
-      "value": 0.963774,
-      "sem": 0.005884
-     },
-     "ratio": {
-      "value": 0.992657,
-      "sem": 0.011556
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.633972,
-      "sem": 0.032733
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.872747,
-      "sem": 0.002946
+      "value": 0.868838,
+      "sem": 0.002569
      },
      "mode2": {
-      "value": 0.868539,
-      "sem": 0.004569
+      "value": 0.859364,
+      "sem": 0.004562
      },
      "mode2:position": {
-      "value": 0.975223,
-      "sem": 0.000323
+      "value": 0.97502,
+      "sem": 0.000441
      },
      "mode2:ratio": {
-      "value": 0.874699,
-      "sem": 0.014953
+      "value": 0.850473,
+      "sem": 0.014769
      },
      "mode2:width": {
-      "value": 0.755694,
-      "sem": 0.005541
+      "value": 0.7526,
+      "sem": 0.005289
      },
      "mode3": {
-      "value": 0.876956,
-      "sem": 0.004394
+      "value": 0.878312,
+      "sem": 0.003627
      },
      "mode3:position": {
-      "value": 0.972701,
-      "sem": 0.000931
+      "value": 0.972026,
+      "sem": 0.001044
      },
      "mode3:ratio": {
-      "value": 0.953881,
-      "sem": 0.010668
+      "value": 0.961308,
+      "sem": 0.008311
      },
      "mode3:width": {
-      "value": 0.704286,
-      "sem": 0.005933
+      "value": 0.701601,
+      "sem": 0.006315
      }
     },
     "friction": {
@@ -1108,7 +1108,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 81.62774999999999
+   "overall_equal_weight": 81.5626
   },
   {
    "id": "BLYP-D4",
@@ -1118,26 +1118,26 @@
    "dispersion": "D4",
    "d": {
     "rdf": 0.907311,
-    "vdos": 0.704797,
     "density": 0.971663,
     "orientation": 0.547749,
-    "sfg": 0.877214,
+    "vdos": 0.704797,
+    "sfg": 0.87567,
     "friction": 0.826201
    },
    "sem": {
     "rdf": 0.000601,
-    "vdos": 0.001135,
     "density": 0.005406,
     "orientation": 0.021816,
-    "sfg": 0.003209,
+    "vdos": 0.001135,
+    "sfg": 0.0036,
     "friction": 0.003127
    },
    "kappa": {
     "rdf": 2.2136,
-    "vdos": 3.1141,
     "density": 0.4805,
     "orientation": 3.2038,
-    "sfg": 2.172,
+    "vdos": 3.1141,
+    "sfg": 2.1511,
     "friction": 1.1895
    },
    "submetrics": {
@@ -1179,6 +1179,34 @@
       "sem": 0.000601
      }
     },
+    "density": {
+     "H": {
+      "value": 0.954899,
+      "sem": 0.001727
+     },
+     "O": {
+      "value": 0.942201,
+      "sem": 0.001867
+     },
+     "combined": {
+      "value": 0.94855,
+      "sem": 0.001473
+     },
+     "density_and_ratio": {
+      "value": 0.971663,
+      "sem": 0.005406
+     },
+     "ratio": {
+      "value": 0.994777,
+      "sem": 0.010712
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.547749,
+      "sem": 0.021816
+     }
+    },
     "vdos": {
      "bulk:combined": {
       "value": null,
@@ -1209,70 +1237,42 @@
       "sem": 0.001135
      }
     },
-    "density": {
-     "H": {
-      "value": 0.954899,
-      "sem": 0.001727
-     },
-     "O": {
-      "value": 0.942201,
-      "sem": 0.001867
-     },
-     "combined": {
-      "value": 0.94855,
-      "sem": 0.001473
-     },
-     "density_and_ratio": {
-      "value": 0.971663,
-      "sem": 0.005406
-     },
-     "ratio": {
-      "value": 0.994777,
-      "sem": 0.010712
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.547749,
-      "sem": 0.021816
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.877214,
-      "sem": 0.003209
+      "value": 0.87567,
+      "sem": 0.0036
      },
      "mode2": {
-      "value": 0.881041,
-      "sem": 0.00307
+      "value": 0.874678,
+      "sem": 0.003811
      },
      "mode2:position": {
-      "value": 0.973106,
-      "sem": 0.000698
+      "value": 0.97279,
+      "sem": 0.000845
      },
      "mode2:ratio": {
-      "value": 0.958263,
-      "sem": 0.009823
+      "value": 0.943802,
+      "sem": 0.013234
      },
      "mode2:width": {
-      "value": 0.711753,
-      "sem": 0.005343
+      "value": 0.707441,
+      "sem": 0.005368
      },
      "mode3": {
-      "value": 0.873388,
-      "sem": 0.005813
+      "value": 0.876661,
+      "sem": 0.005498
      },
      "mode3:position": {
-      "value": 0.974806,
-      "sem": 0.000466
+      "value": 0.975075,
+      "sem": 0.000477
      },
      "mode3:ratio": {
-      "value": 0.937831,
-      "sem": 0.013827
+      "value": 0.952796,
+      "sem": 0.012763
      },
      "mode3:width": {
-      "value": 0.707526,
-      "sem": 0.005797
+      "value": 0.702114,
+      "sem": 0.005681
      }
     },
     "friction": {
@@ -1291,7 +1291,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 80.58225
+   "overall_equal_weight": 80.55651666666667
   },
   {
    "id": "HSE06-D3-0",
@@ -1301,26 +1301,26 @@
    "dispersion": "D3-0",
    "d": {
     "rdf": 0.917257,
-    "vdos": 0.809082,
     "density": 0.972529,
     "orientation": 0.543739,
-    "sfg": 0.693497,
+    "vdos": 0.809082,
+    "sfg": 0.688216,
     "friction": 0.882646
    },
    "sem": {
     "rdf": 0.000175,
-    "vdos": 0.000325,
     "density": 0.004889,
     "orientation": 0.0182,
-    "sfg": 0.002522,
+    "vdos": 0.000325,
+    "sfg": 0.002533,
     "friction": 0.002722
    },
    "kappa": {
     "rdf": 1.9761,
-    "vdos": 2.014,
     "density": 0.4659,
     "orientation": 3.2322,
-    "sfg": 5.4217,
+    "vdos": 2.014,
+    "sfg": 5.3944,
     "friction": 0.8032
    },
    "submetrics": {
@@ -1374,6 +1374,34 @@
       "sem": 0.000175
      }
     },
+    "density": {
+     "H": {
+      "value": 0.963071,
+      "sem": 0.002112
+     },
+     "O": {
+      "value": 0.946365,
+      "sem": 0.00246
+     },
+     "combined": {
+      "value": 0.954718,
+      "sem": 0.002233
+     },
+     "density_and_ratio": {
+      "value": 0.972529,
+      "sem": 0.004889
+     },
+     "ratio": {
+      "value": 0.990339,
+      "sem": 0.009519
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.543739,
+      "sem": 0.0182
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.765114,
@@ -1412,70 +1440,42 @@
       "sem": 0.000325
      }
     },
-    "density": {
-     "H": {
-      "value": 0.963071,
-      "sem": 0.002112
-     },
-     "O": {
-      "value": 0.946365,
-      "sem": 0.00246
-     },
-     "combined": {
-      "value": 0.954718,
-      "sem": 0.002233
-     },
-     "density_and_ratio": {
-      "value": 0.972529,
-      "sem": 0.004889
-     },
-     "ratio": {
-      "value": 0.990339,
-      "sem": 0.009519
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.543739,
-      "sem": 0.0182
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.693497,
-      "sem": 0.002522
+      "value": 0.688216,
+      "sem": 0.002533
      },
      "mode2": {
-      "value": 0.640219,
-      "sem": 0.002663
+      "value": 0.636429,
+      "sem": 0.002529
      },
      "mode2:position": {
-      "value": 0.985825,
-      "sem": 0.000441
+      "value": 0.98611,
+      "sem": 0.000451
      },
      "mode2:ratio": {
-      "value": 0.217414,
-      "sem": 0.009064
+      "value": 0.206861,
+      "sem": 0.008649
      },
      "mode2:width": {
-      "value": 0.717416,
-      "sem": 0.004489
+      "value": 0.716315,
+      "sem": 0.005005
      },
      "mode3": {
-      "value": 0.746775,
-      "sem": 0.00377
+      "value": 0.740003,
+      "sem": 0.0038
      },
      "mode3:position": {
-      "value": 0.988427,
-      "sem": 0.000618
+      "value": 0.98786,
+      "sem": 0.000612
      },
      "mode3:ratio": {
-      "value": 0.537672,
-      "sem": 0.012881
+      "value": 0.519167,
+      "sem": 0.012264
      },
      "mode3:width": {
-      "value": 0.714225,
-      "sem": 0.00676
+      "value": 0.712983,
+      "sem": 0.006786
      }
     },
     "friction": {
@@ -1494,7 +1494,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 80.3125
+   "overall_equal_weight": 80.22448333333334
   },
   {
    "id": "M06L-D3-0",
@@ -1504,26 +1504,26 @@
    "dispersion": "D3-0",
    "d": {
     "rdf": 0.932791,
-    "vdos": 0.922202,
     "density": 0.800763,
     "orientation": 0.607135,
-    "sfg": 0.790576,
+    "vdos": 0.922202,
+    "sfg": 0.787115,
     "friction": 0.682716
    },
    "sem": {
     "rdf": 4.7e-05,
-    "vdos": 0.000186,
     "density": 0.001739,
     "orientation": 0.006086,
-    "sfg": 0.00203,
+    "vdos": 0.000186,
+    "sfg": 0.002018,
     "friction": 0.002549
    },
    "kappa": {
     "rdf": 1.6051,
-    "vdos": 0.8207,
     "density": 3.3786,
     "orientation": 2.7831,
-    "sfg": 3.7045,
+    "vdos": 0.8207,
+    "sfg": 3.6833,
     "friction": 2.1715
    },
    "submetrics": {
@@ -1577,6 +1577,34 @@
       "sem": 4.7e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.763975,
+      "sem": 0.000366
+     },
+     "O": {
+      "value": 0.722389,
+      "sem": 0.000775
+     },
+     "combined": {
+      "value": 0.743182,
+      "sem": 0.000565
+     },
+     "density_and_ratio": {
+      "value": 0.800763,
+      "sem": 0.001739
+     },
+     "ratio": {
+      "value": 0.858343,
+      "sem": 0.003431
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.607135,
+      "sem": 0.006086
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.929615,
@@ -1615,70 +1643,42 @@
       "sem": 0.000186
      }
     },
-    "density": {
-     "H": {
-      "value": 0.763975,
-      "sem": 0.000366
-     },
-     "O": {
-      "value": 0.722389,
-      "sem": 0.000775
-     },
-     "combined": {
-      "value": 0.743182,
-      "sem": 0.000565
-     },
-     "density_and_ratio": {
-      "value": 0.800763,
-      "sem": 0.001739
-     },
-     "ratio": {
-      "value": 0.858343,
-      "sem": 0.003431
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.607135,
-      "sem": 0.006086
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.790576,
-      "sem": 0.00203
+      "value": 0.787115,
+      "sem": 0.002018
      },
      "mode2": {
-      "value": 0.755982,
-      "sem": 0.002891
+      "value": 0.753412,
+      "sem": 0.002908
      },
      "mode2:position": {
-      "value": 0.993016,
-      "sem": 0.000319
+      "value": 0.993301,
+      "sem": 0.000332
      },
      "mode2:ratio": {
-      "value": 0.369475,
-      "sem": 0.005412
+      "value": 0.361379,
+      "sem": 0.005379
      },
      "mode2:width": {
-      "value": 0.905454,
-      "sem": 0.006261
+      "value": 0.905556,
+      "sem": 0.006357
      },
      "mode3": {
-      "value": 0.82517,
-      "sem": 0.002145
+      "value": 0.820818,
+      "sem": 0.002144
      },
      "mode3:position": {
-      "value": 0.994686,
-      "sem": 0.000318
+      "value": 0.994279,
+      "sem": 0.000298
      },
      "mode3:ratio": {
-      "value": 0.599385,
-      "sem": 0.00674
+      "value": 0.590129,
+      "sem": 0.006576
      },
      "mode3:width": {
-      "value": 0.881439,
-      "sem": 0.00513
+      "value": 0.878045,
+      "sem": 0.005201
      }
     },
     "friction": {
@@ -1697,7 +1697,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 78.93638333333332
+   "overall_equal_weight": 78.8787
   },
   {
    "id": "PBE-D3-0",
@@ -1707,26 +1707,26 @@
    "dispersion": "D3-0",
    "d": {
     "rdf": 0.852191,
-    "vdos": 0.656539,
     "density": 0.935103,
     "orientation": 0.465997,
-    "sfg": 0.847218,
+    "vdos": 0.656539,
+    "sfg": 0.84005,
     "friction": 0.888858
    },
    "sem": {
     "rdf": 0.000312,
-    "vdos": 0.000577,
     "density": 0.007493,
     "orientation": 0.019685,
-    "sfg": 0.002867,
+    "vdos": 0.000577,
+    "sfg": 0.002412,
     "friction": 0.002719
    },
    "kappa": {
     "rdf": 3.53,
-    "vdos": 3.6231,
     "density": 1.1005,
     "orientation": 3.783,
-    "sfg": 2.7026,
+    "vdos": 3.6231,
+    "sfg": 2.7674,
     "friction": 0.7606
    },
    "submetrics": {
@@ -1780,6 +1780,34 @@
       "sem": 0.000312
      }
     },
+    "density": {
+     "H": {
+      "value": 0.931462,
+      "sem": 0.002838
+     },
+     "O": {
+      "value": 0.915983,
+      "sem": 0.003535
+     },
+     "combined": {
+      "value": 0.923723,
+      "sem": 0.00312
+     },
+     "density_and_ratio": {
+      "value": 0.935103,
+      "sem": 0.007493
+     },
+     "ratio": {
+      "value": 0.946483,
+      "sem": 0.014657
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.465997,
+      "sem": 0.019685
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.514385,
@@ -1818,70 +1846,42 @@
       "sem": 0.000577
      }
     },
-    "density": {
-     "H": {
-      "value": 0.931462,
-      "sem": 0.002838
-     },
-     "O": {
-      "value": 0.915983,
-      "sem": 0.003535
-     },
-     "combined": {
-      "value": 0.923723,
-      "sem": 0.00312
-     },
-     "density_and_ratio": {
-      "value": 0.935103,
-      "sem": 0.007493
-     },
-     "ratio": {
-      "value": 0.946483,
-      "sem": 0.014657
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.465997,
-      "sem": 0.019685
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.847218,
-      "sem": 0.002867
+      "value": 0.84005,
+      "sem": 0.002412
      },
      "mode2": {
-      "value": 0.840238,
-      "sem": 0.005311
+      "value": 0.826692,
+      "sem": 0.005463
      },
      "mode2:position": {
-      "value": 0.975183,
-      "sem": 0.000938
+      "value": 0.974078,
+      "sem": 0.00143
      },
      "mode2:ratio": {
-      "value": 0.885737,
-      "sem": 0.013261
+      "value": 0.851535,
+      "sem": 0.01474
      },
      "mode2:width": {
-      "value": 0.659794,
-      "sem": 0.011203
+      "value": 0.654463,
+      "sem": 0.011511
      },
      "mode3": {
-      "value": 0.854198,
-      "sem": 0.00294
+      "value": 0.853408,
+      "sem": 0.00316
      },
      "mode3:position": {
-      "value": 0.973456,
-      "sem": 0.000918
+      "value": 0.973227,
+      "sem": 0.001105
      },
      "mode3:ratio": {
-      "value": 0.958788,
-      "sem": 0.008188
+      "value": 0.95983,
+      "sem": 0.008942
      },
      "mode3:width": {
-      "value": 0.63035,
-      "sem": 0.004188
+      "value": 0.627167,
+      "sem": 0.003965
      }
     },
     "friction": {
@@ -1900,7 +1900,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 77.43176666666668
+   "overall_equal_weight": 77.3123
   },
   {
    "id": "PBE-D3-BJ",
@@ -1910,26 +1910,26 @@
    "dispersion": "D3-BJ",
    "d": {
     "rdf": 0.844651,
-    "vdos": 0.644277,
     "density": 0.920925,
     "orientation": 0.362889,
-    "sfg": 0.823923,
+    "vdos": 0.644277,
+    "sfg": 0.818531,
     "friction": 0.923518
    },
    "sem": {
     "rdf": 0.000333,
-    "vdos": 0.000832,
     "density": 0.009052,
     "orientation": 0.02425,
-    "sfg": 0.00358,
+    "vdos": 0.000832,
+    "sfg": 0.00344,
     "friction": 0.003596
    },
    "kappa": {
     "rdf": 3.7101,
-    "vdos": 3.7525,
     "density": 1.3409,
     "orientation": 4.5134,
-    "sfg": 3.1146,
+    "vdos": 3.7525,
+    "sfg": 3.1397,
     "friction": 0.5234
    },
    "submetrics": {
@@ -1983,6 +1983,34 @@
       "sem": 0.000333
      }
     },
+    "density": {
+     "H": {
+      "value": 0.91812,
+      "sem": 0.003912
+     },
+     "O": {
+      "value": 0.893496,
+      "sem": 0.005674
+     },
+     "combined": {
+      "value": 0.905808,
+      "sem": 0.004692
+     },
+     "density_and_ratio": {
+      "value": 0.920925,
+      "sem": 0.009052
+     },
+     "ratio": {
+      "value": 0.936043,
+      "sem": 0.017484
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.362889,
+      "sem": 0.02425
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.50631,
@@ -2021,70 +2049,42 @@
       "sem": 0.000832
      }
     },
-    "density": {
-     "H": {
-      "value": 0.91812,
-      "sem": 0.003912
-     },
-     "O": {
-      "value": 0.893496,
-      "sem": 0.005674
-     },
-     "combined": {
-      "value": 0.905808,
-      "sem": 0.004692
-     },
-     "density_and_ratio": {
-      "value": 0.920925,
-      "sem": 0.009052
-     },
-     "ratio": {
-      "value": 0.936043,
-      "sem": 0.017484
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.362889,
-      "sem": 0.02425
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.823923,
-      "sem": 0.00358
+      "value": 0.818531,
+      "sem": 0.00344
      },
      "mode2": {
-      "value": 0.811289,
-      "sem": 0.004292
+      "value": 0.796689,
+      "sem": 0.004187
      },
      "mode2:position": {
-      "value": 0.973846,
-      "sem": 0.000412
+      "value": 0.973172,
+      "sem": 0.000751
      },
      "mode2:ratio": {
-      "value": 0.809293,
-      "sem": 0.013026
+      "value": 0.770239,
+      "sem": 0.012882
      },
      "mode2:width": {
-      "value": 0.650729,
-      "sem": 0.00628
+      "value": 0.646657,
+      "sem": 0.00582
      },
      "mode3": {
-      "value": 0.836556,
-      "sem": 0.007373
+      "value": 0.840372,
+      "sem": 0.006799
      },
      "mode3:position": {
-      "value": 0.969853,
-      "sem": 0.001492
+      "value": 0.96869,
+      "sem": 0.001584
      },
      "mode3:ratio": {
-      "value": 0.934421,
-      "sem": 0.016086
+      "value": 0.954395,
+      "sem": 0.012912
      },
      "mode3:width": {
-      "value": 0.605393,
-      "sem": 0.00734
+      "value": 0.59803,
+      "sem": 0.008998
      }
     },
     "friction": {
@@ -2103,7 +2103,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 75.33638333333333
+   "overall_equal_weight": 75.24651666666666
   },
   {
    "id": "PBE-D3m-BJ",
@@ -2113,26 +2113,26 @@
    "dispersion": "D3m-BJ",
    "d": {
     "rdf": 0.847849,
-    "vdos": 0.645825,
     "density": 0.931162,
     "orientation": 0.28901,
-    "sfg": 0.822147,
+    "vdos": 0.645825,
+    "sfg": 0.820732,
     "friction": 0.93143
    },
    "sem": {
     "rdf": 0.000203,
-    "vdos": 0.000434,
     "density": 0.011388,
     "orientation": 0.024764,
-    "sfg": 0.006055,
+    "vdos": 0.000434,
+    "sfg": 0.005528,
     "friction": 0.004872
    },
    "kappa": {
     "rdf": 3.6337,
-    "vdos": 3.7361,
     "density": 1.1673,
     "orientation": 5.0368,
-    "sfg": 3.146,
+    "vdos": 3.7361,
+    "sfg": 3.1016,
     "friction": 0.4693
    },
    "submetrics": {
@@ -2186,6 +2186,34 @@
       "sem": 0.000203
      }
     },
+    "density": {
+     "H": {
+      "value": 0.919466,
+      "sem": 0.002684
+     },
+     "O": {
+      "value": 0.897373,
+      "sem": 0.003854
+     },
+     "combined": {
+      "value": 0.908419,
+      "sem": 0.003112
+     },
+     "density_and_ratio": {
+      "value": 0.931162,
+      "sem": 0.011388
+     },
+     "ratio": {
+      "value": 0.953905,
+      "sem": 0.022562
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.28901,
+      "sem": 0.024764
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.505769,
@@ -2224,70 +2252,42 @@
       "sem": 0.000434
      }
     },
-    "density": {
-     "H": {
-      "value": 0.919466,
-      "sem": 0.002684
-     },
-     "O": {
-      "value": 0.897373,
-      "sem": 0.003854
-     },
-     "combined": {
-      "value": 0.908419,
-      "sem": 0.003112
-     },
-     "density_and_ratio": {
-      "value": 0.931162,
-      "sem": 0.011388
-     },
-     "ratio": {
-      "value": 0.953905,
-      "sem": 0.022562
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.28901,
-      "sem": 0.024764
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.822147,
-      "sem": 0.006055
+      "value": 0.820732,
+      "sem": 0.005528
      },
      "mode2": {
-      "value": 0.82604,
-      "sem": 0.005339
+      "value": 0.8111,
+      "sem": 0.005176
      },
      "mode2:position": {
-      "value": 0.973632,
-      "sem": 0.001333
+      "value": 0.973625,
+      "sem": 0.001416
      },
      "mode2:ratio": {
-      "value": 0.851147,
-      "sem": 0.021665
+      "value": 0.812585,
+      "sem": 0.019696
      },
      "mode2:width": {
-      "value": 0.653342,
-      "sem": 0.008611
+      "value": 0.64709,
+      "sem": 0.007847
      },
      "mode3": {
-      "value": 0.818254,
-      "sem": 0.00861
+      "value": 0.830364,
+      "sem": 0.007857
      },
      "mode3:position": {
-      "value": 0.968541,
-      "sem": 0.001662
+      "value": 0.966922,
+      "sem": 0.001524
      },
      "mode3:ratio": {
-      "value": 0.889018,
-      "sem": 0.021243
+      "value": 0.926351,
+      "sem": 0.019709
      },
      "mode3:width": {
-      "value": 0.597204,
-      "sem": 0.006369
+      "value": 0.59782,
+      "sem": 0.006854
      }
     },
     "friction": {
@@ -2306,7 +2306,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 74.45705000000001
+   "overall_equal_weight": 74.43346666666666
   },
   {
    "id": "PBE-D4",
@@ -2316,26 +2316,26 @@
    "dispersion": "D4",
    "d": {
     "rdf": 0.87714,
-    "vdos": 0.657587,
     "density": 0.911893,
     "orientation": 0.347527,
-    "sfg": 0.843762,
+    "vdos": 0.657587,
+    "sfg": 0.83788,
     "friction": 0.907901
    },
    "sem": {
     "rdf": 0.000698,
-    "vdos": 0.001655,
     "density": 0.008714,
     "orientation": 0.040863,
-    "sfg": 0.003693,
+    "vdos": 0.001655,
+    "sfg": 0.004374,
     "friction": 0.00349
    },
    "kappa": {
     "rdf": 2.9342,
-    "vdos": 3.6121,
     "density": 1.4941,
     "orientation": 4.6222,
-    "sfg": 2.7637,
+    "vdos": 3.6121,
+    "sfg": 2.805,
     "friction": 0.6303
    },
    "submetrics": {
@@ -2377,6 +2377,34 @@
       "sem": 0.000698
      }
     },
+    "density": {
+     "H": {
+      "value": 0.920954,
+      "sem": 0.002264
+     },
+     "O": {
+      "value": 0.903063,
+      "sem": 0.00283
+     },
+     "combined": {
+      "value": 0.912008,
+      "sem": 0.002382
+     },
+     "density_and_ratio": {
+      "value": 0.911893,
+      "sem": 0.008714
+     },
+     "ratio": {
+      "value": 0.911779,
+      "sem": 0.017265
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.347527,
+      "sem": 0.040863
+     }
+    },
     "vdos": {
      "bulk:combined": {
       "value": null,
@@ -2407,70 +2435,42 @@
       "sem": 0.001655
      }
     },
-    "density": {
-     "H": {
-      "value": 0.920954,
-      "sem": 0.002264
-     },
-     "O": {
-      "value": 0.903063,
-      "sem": 0.00283
-     },
-     "combined": {
-      "value": 0.912008,
-      "sem": 0.002382
-     },
-     "density_and_ratio": {
-      "value": 0.911893,
-      "sem": 0.008714
-     },
-     "ratio": {
-      "value": 0.911779,
-      "sem": 0.017265
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.347527,
-      "sem": 0.040863
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.843762,
-      "sem": 0.003693
+      "value": 0.83788,
+      "sem": 0.004374
      },
      "mode2": {
-      "value": 0.841087,
-      "sem": 0.00364
+      "value": 0.828009,
+      "sem": 0.004221
      },
      "mode2:position": {
-      "value": 0.972055,
-      "sem": 0.00144
+      "value": 0.972331,
+      "sem": 0.001448
      },
      "mode2:ratio": {
-      "value": 0.916889,
-      "sem": 0.016802
+      "value": 0.878914,
+      "sem": 0.017508
      },
      "mode2:width": {
-      "value": 0.634316,
-      "sem": 0.008384
+      "value": 0.63278,
+      "sem": 0.008678
      },
      "mode3": {
-      "value": 0.846437,
-      "sem": 0.004833
+      "value": 0.847751,
+      "sem": 0.006073
      },
      "mode3:position": {
-      "value": 0.970087,
-      "sem": 0.000927
+      "value": 0.969675,
+      "sem": 0.001066
      },
      "mode3:ratio": {
-      "value": 0.937442,
-      "sem": 0.016623
+      "value": 0.944518,
+      "sem": 0.021485
      },
      "mode3:width": {
-      "value": 0.631782,
-      "sem": 0.008611
+      "value": 0.629059,
+      "sem": 0.008833
      }
     },
     "friction": {
@@ -2489,7 +2489,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 75.76350000000001
+   "overall_equal_weight": 75.66546666666666
   },
   {
    "id": "PBE-rVV10",
@@ -2499,26 +2499,26 @@
    "dispersion": "rVV10",
    "d": {
     "rdf": 0.849676,
-    "vdos": 0.653026,
     "density": 0.902313,
     "orientation": 0.481372,
-    "sfg": 0.821124,
+    "vdos": 0.653026,
+    "sfg": 0.806546,
     "friction": 0.750651
    },
    "sem": {
     "rdf": 0.000206,
-    "vdos": 0.000445,
     "density": 0.009152,
     "orientation": 0.022868,
-    "sfg": 0.003418,
+    "vdos": 0.000445,
+    "sfg": 0.003606,
     "friction": 0.004224
    },
    "kappa": {
     "rdf": 3.5901,
-    "vdos": 3.6602,
     "density": 1.6566,
     "orientation": 3.674,
-    "sfg": 3.1641,
+    "vdos": 3.6602,
+    "sfg": 3.3471,
     "friction": 1.7065
    },
    "submetrics": {
@@ -2572,6 +2572,34 @@
       "sem": 0.000206
      }
     },
+    "density": {
+     "H": {
+      "value": 0.883324,
+      "sem": 0.001921
+     },
+     "O": {
+      "value": 0.874891,
+      "sem": 0.002732
+     },
+     "combined": {
+      "value": 0.879107,
+      "sem": 0.002276
+     },
+     "density_and_ratio": {
+      "value": 0.902313,
+      "sem": 0.009152
+     },
+     "ratio": {
+      "value": 0.925518,
+      "sem": 0.018162
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.481372,
+      "sem": 0.022868
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.528424,
@@ -2610,70 +2638,42 @@
       "sem": 0.000445
      }
     },
-    "density": {
-     "H": {
-      "value": 0.883324,
-      "sem": 0.001921
-     },
-     "O": {
-      "value": 0.874891,
-      "sem": 0.002732
-     },
-     "combined": {
-      "value": 0.879107,
-      "sem": 0.002276
-     },
-     "density_and_ratio": {
-      "value": 0.902313,
-      "sem": 0.009152
-     },
-     "ratio": {
-      "value": 0.925518,
-      "sem": 0.018162
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.481372,
-      "sem": 0.022868
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.821124,
-      "sem": 0.003418
+      "value": 0.806546,
+      "sem": 0.003606
      },
      "mode2": {
-      "value": 0.805907,
-      "sem": 0.005459
+      "value": 0.790732,
+      "sem": 0.005373
      },
      "mode2:position": {
-      "value": 0.971974,
-      "sem": 0.00067
+      "value": 0.97193,
+      "sem": 0.000947
      },
      "mode2:ratio": {
-      "value": 0.792986,
-      "sem": 0.020751
+      "value": 0.754441,
+      "sem": 0.020392
      },
      "mode2:width": {
-      "value": 0.65276,
-      "sem": 0.010189
+      "value": 0.645824,
+      "sem": 0.010295
      },
      "mode3": {
-      "value": 0.836342,
-      "sem": 0.003722
+      "value": 0.82236,
+      "sem": 0.004196
      },
      "mode3:position": {
-      "value": 0.9639,
-      "sem": 0.000783
+      "value": 0.963257,
+      "sem": 0.000952
      },
      "mode3:ratio": {
-      "value": 0.931052,
-      "sem": 0.01206
+      "value": 0.892519,
+      "sem": 0.012696
      },
      "mode3:width": {
-      "value": 0.614074,
-      "sem": 0.003696
+      "value": 0.611304,
+      "sem": 0.003867
      }
     },
     "friction": {
@@ -2692,7 +2692,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 74.3027
+   "overall_equal_weight": 74.05973333333333
   },
   {
    "id": "RPA",
@@ -2702,26 +2702,26 @@
    "dispersion": "none",
    "d": {
     "rdf": 0.962768,
-    "vdos": 0.894468,
     "density": 0.944893,
     "orientation": 0.803048,
-    "sfg": 0.903236,
+    "vdos": 0.894468,
+    "sfg": 0.903156,
     "friction": 0.839277
    },
    "sem": {
     "rdf": 6.6e-05,
-    "vdos": 0.000133,
     "density": 0.00223,
     "orientation": 0.015061,
-    "sfg": 0.002509,
+    "vdos": 0.000133,
+    "sfg": 0.002453,
     "friction": 0.002431
    },
    "kappa": {
     "rdf": 0.8892,
-    "vdos": 1.1132,
     "density": 0.9345,
     "orientation": 1.3952,
-    "sfg": 1.7117,
+    "vdos": 1.1132,
+    "sfg": 1.6756,
     "friction": 1.1
    },
    "submetrics": {
@@ -2775,6 +2775,34 @@
       "sem": 6.6e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.927658,
+      "sem": 0.000577
+     },
+     "O": {
+      "value": 0.924555,
+      "sem": 0.000818
+     },
+     "combined": {
+      "value": 0.926106,
+      "sem": 0.000684
+     },
+     "density_and_ratio": {
+      "value": 0.944893,
+      "sem": 0.00223
+     },
+     "ratio": {
+      "value": 0.96368,
+      "sem": 0.004407
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.803048,
+      "sem": 0.015061
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.822933,
@@ -2813,70 +2841,42 @@
       "sem": 0.000133
      }
     },
-    "density": {
-     "H": {
-      "value": 0.927658,
-      "sem": 0.000577
-     },
-     "O": {
-      "value": 0.924555,
-      "sem": 0.000818
-     },
-     "combined": {
-      "value": 0.926106,
-      "sem": 0.000684
-     },
-     "density_and_ratio": {
-      "value": 0.944893,
-      "sem": 0.00223
-     },
-     "ratio": {
-      "value": 0.96368,
-      "sem": 0.004407
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.803048,
-      "sem": 0.015061
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.903236,
-      "sem": 0.002509
+      "value": 0.903156,
+      "sem": 0.002453
      },
      "mode2": {
-      "value": 0.894692,
-      "sem": 0.004287
+      "value": 0.895405,
+      "sem": 0.004319
      },
      "mode2:position": {
-      "value": 0.994917,
-      "sem": 0.000136
+      "value": 0.994628,
+      "sem": 0.000135
      },
      "mode2:ratio": {
-      "value": 0.709846,
-      "sem": 0.00871
+      "value": 0.711585,
+      "sem": 0.008731
      },
      "mode2:width": {
-      "value": 0.979315,
-      "sem": 0.005813
+      "value": 0.980001,
+      "sem": 0.006264
      },
      "mode3": {
-      "value": 0.911779,
-      "sem": 0.002565
+      "value": 0.910908,
+      "sem": 0.002523
      },
      "mode3:position": {
-      "value": 0.994782,
-      "sem": 0.000279
+      "value": 0.994762,
+      "sem": 0.000304
      },
      "mode3:ratio": {
-      "value": 0.784692,
-      "sem": 0.008728
+      "value": 0.780566,
+      "sem": 0.008655
      },
      "mode3:width": {
-      "value": 0.955863,
-      "sem": 0.004379
+      "value": 0.957395,
+      "sem": 0.004231
      }
     },
     "friction": {
@@ -2895,7 +2895,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 89.12816666666666
+   "overall_equal_weight": 89.12683333333334
   },
   {
    "id": "optB88-DRSLL",
@@ -2905,26 +2905,26 @@
    "dispersion": "DRSLL",
    "d": {
     "rdf": 0.903246,
-    "vdos": 0.76105,
     "density": 0.855535,
     "orientation": 0.620788,
-    "sfg": 0.834814,
+    "vdos": 0.76105,
+    "sfg": 0.826313,
     "friction": 0.808577
    },
    "sem": {
     "rdf": 6.3e-05,
-    "vdos": 0.000242,
     "density": 0.002275,
     "orientation": 0.009508,
-    "sfg": 0.002213,
+    "vdos": 0.000242,
+    "sfg": 0.002286,
     "friction": 0.003073
    },
    "kappa": {
     "rdf": 2.3107,
-    "vdos": 2.5206,
     "density": 2.4498,
     "orientation": 2.6864,
-    "sfg": 2.922,
+    "vdos": 2.5206,
+    "sfg": 3.0051,
     "friction": 1.3101
    },
    "submetrics": {
@@ -2978,6 +2978,34 @@
       "sem": 6.3e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.84036,
+      "sem": 0.00057
+     },
+     "O": {
+      "value": 0.822193,
+      "sem": 0.001092
+     },
+     "combined": {
+      "value": 0.831277,
+      "sem": 0.000769
+     },
+     "density_and_ratio": {
+      "value": 0.855535,
+      "sem": 0.002275
+     },
+     "ratio": {
+      "value": 0.879792,
+      "sem": 0.004484
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.620788,
+      "sem": 0.009508
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.672224,
@@ -3016,70 +3044,42 @@
       "sem": 0.000242
      }
     },
-    "density": {
-     "H": {
-      "value": 0.84036,
-      "sem": 0.00057
-     },
-     "O": {
-      "value": 0.822193,
-      "sem": 0.001092
-     },
-     "combined": {
-      "value": 0.831277,
-      "sem": 0.000769
-     },
-     "density_and_ratio": {
-      "value": 0.855535,
-      "sem": 0.002275
-     },
-     "ratio": {
-      "value": 0.879792,
-      "sem": 0.004484
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.620788,
-      "sem": 0.009508
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.834814,
-      "sem": 0.002213
+      "value": 0.826313,
+      "sem": 0.002286
      },
      "mode2": {
-      "value": 0.798366,
-      "sem": 0.002631
+      "value": 0.791244,
+      "sem": 0.002671
      },
      "mode2:position": {
-      "value": 0.976137,
-      "sem": 0.000378
+      "value": 0.976042,
+      "sem": 0.000436
      },
      "mode2:ratio": {
-      "value": 0.68589,
-      "sem": 0.011607
+      "value": 0.665526,
+      "sem": 0.01171
      },
      "mode2:width": {
-      "value": 0.73307,
-      "sem": 0.004814
+      "value": 0.732163,
+      "sem": 0.00487
      },
      "mode3": {
-      "value": 0.871262,
-      "sem": 0.002978
+      "value": 0.861382,
+      "sem": 0.003125
      },
      "mode3:position": {
-      "value": 0.96806,
+      "value": 0.967444,
       "sem": 0.000615
      },
      "mode3:ratio": {
-      "value": 0.935647,
-      "sem": 0.008525
+      "value": 0.90795,
+      "sem": 0.008416
      },
      "mode3:width": {
-      "value": 0.71008,
-      "sem": 0.004151
+      "value": 0.708752,
+      "sem": 0.004103
      }
     },
     "friction": {
@@ -3098,7 +3098,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 79.7335
+   "overall_equal_weight": 79.59181666666666
   },
   {
    "id": "r2SCAN",
@@ -3108,26 +3108,26 @@
    "dispersion": "none",
    "d": {
     "rdf": 0.931006,
-    "vdos": 0.831996,
     "density": 0.936089,
     "orientation": 0.599336,
-    "sfg": 0.810709,
+    "vdos": 0.831996,
+    "sfg": 0.801894,
     "friction": 0.92726
    },
    "sem": {
     "rdf": 7.7e-05,
-    "vdos": 0.000223,
     "density": 0.00411,
     "orientation": 0.014844,
-    "sfg": 0.003143,
+    "vdos": 0.000223,
+    "sfg": 0.002919,
     "friction": 0.003032
    },
    "kappa": {
     "rdf": 1.6477,
-    "vdos": 1.7723,
     "density": 1.0838,
     "orientation": 2.8384,
-    "sfg": 3.3484,
+    "vdos": 1.7723,
+    "sfg": 3.4276,
     "friction": 0.4978
    },
    "submetrics": {
@@ -3181,6 +3181,34 @@
       "sem": 7.7e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.93759,
+      "sem": 0.000763
+     },
+     "O": {
+      "value": 0.933215,
+      "sem": 0.00091
+     },
+     "combined": {
+      "value": 0.935403,
+      "sem": 0.0008
+     },
+     "density_and_ratio": {
+      "value": 0.936089,
+      "sem": 0.00411
+     },
+     "ratio": {
+      "value": 0.936775,
+      "sem": 0.008181
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.599336,
+      "sem": 0.014844
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.785042,
@@ -3219,70 +3247,42 @@
       "sem": 0.000223
      }
     },
-    "density": {
-     "H": {
-      "value": 0.93759,
-      "sem": 0.000763
-     },
-     "O": {
-      "value": 0.933215,
-      "sem": 0.00091
-     },
-     "combined": {
-      "value": 0.935403,
-      "sem": 0.0008
-     },
-     "density_and_ratio": {
-      "value": 0.936089,
-      "sem": 0.00411
-     },
-     "ratio": {
-      "value": 0.936775,
-      "sem": 0.008181
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.599336,
-      "sem": 0.014844
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.810709,
-      "sem": 0.003143
+      "value": 0.801894,
+      "sem": 0.002919
      },
      "mode2": {
-      "value": 0.778585,
-      "sem": 0.002804
+      "value": 0.770401,
+      "sem": 0.002588
      },
      "mode2:position": {
-      "value": 0.988383,
-      "sem": 0.000315
+      "value": 0.987531,
+      "sem": 0.000568
      },
      "mode2:ratio": {
-      "value": 0.639386,
-      "sem": 0.013812
+      "value": 0.618311,
+      "sem": 0.013399
      },
      "mode2:width": {
-      "value": 0.707987,
-      "sem": 0.006912
+      "value": 0.705362,
+      "sem": 0.007123
      },
      "mode3": {
-      "value": 0.842833,
-      "sem": 0.004562
+      "value": 0.833387,
+      "sem": 0.004523
      },
      "mode3:position": {
-      "value": 0.988928,
-      "sem": 0.000522
+      "value": 0.988423,
+      "sem": 0.000556
      },
      "mode3:ratio": {
-      "value": 0.853834,
-      "sem": 0.014156
+      "value": 0.831715,
+      "sem": 0.013876
      },
      "mode3:width": {
-      "value": 0.685738,
-      "sem": 0.005533
+      "value": 0.680023,
+      "sem": 0.00564
      }
     },
     "friction": {
@@ -3301,7 +3301,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 83.93993333333333
+   "overall_equal_weight": 83.79301666666666
   },
   {
    "id": "r2SCAN-D3-BJ",
@@ -3311,26 +3311,26 @@
    "dispersion": "D3-BJ",
    "d": {
     "rdf": 0.911322,
-    "vdos": 0.817052,
     "density": 0.870123,
     "orientation": 0.714806,
-    "sfg": 0.772918,
+    "vdos": 0.817052,
+    "sfg": 0.763751,
     "friction": 0.65829
    },
    "sem": {
     "rdf": 0.000131,
-    "vdos": 0.000454,
     "density": 0.001993,
     "orientation": 0.010076,
-    "sfg": 0.001758,
+    "vdos": 0.000454,
+    "sfg": 0.001641,
     "friction": 0.0028
    },
    "kappa": {
     "rdf": 2.1178,
-    "vdos": 1.9299,
     "density": 2.2024,
     "orientation": 2.0204,
-    "sfg": 4.0169,
+    "vdos": 1.9299,
+    "sfg": 4.0875,
     "friction": 2.3386
    },
    "submetrics": {
@@ -3372,6 +3372,34 @@
       "sem": 0.000131
      }
     },
+    "density": {
+     "H": {
+      "value": 0.839738,
+      "sem": 0.000734
+     },
+     "O": {
+      "value": 0.821368,
+      "sem": 0.000913
+     },
+     "combined": {
+      "value": 0.830553,
+      "sem": 0.000806
+     },
+     "density_and_ratio": {
+      "value": 0.870123,
+      "sem": 0.001993
+     },
+     "ratio": {
+      "value": 0.909693,
+      "sem": 0.003904
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.714806,
+      "sem": 0.010076
+     }
+    },
     "vdos": {
      "bulk:combined": {
       "value": null,
@@ -3402,70 +3430,42 @@
       "sem": 0.000454
      }
     },
-    "density": {
-     "H": {
-      "value": 0.839738,
-      "sem": 0.000734
-     },
-     "O": {
-      "value": 0.821368,
-      "sem": 0.000913
-     },
-     "combined": {
-      "value": 0.830553,
-      "sem": 0.000806
-     },
-     "density_and_ratio": {
-      "value": 0.870123,
-      "sem": 0.001993
-     },
-     "ratio": {
-      "value": 0.909693,
-      "sem": 0.003904
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.714806,
-      "sem": 0.010076
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.772918,
-      "sem": 0.001758
+      "value": 0.763751,
+      "sem": 0.001641
      },
      "mode2": {
-      "value": 0.759614,
-      "sem": 0.004241
+      "value": 0.750815,
+      "sem": 0.003929
      },
      "mode2:position": {
-      "value": 0.986524,
-      "sem": 0.000424
+      "value": 0.986235,
+      "sem": 0.000535
      },
      "mode2:ratio": {
-      "value": 0.60335,
-      "sem": 0.01352
+      "value": 0.580961,
+      "sem": 0.013207
      },
      "mode2:width": {
-      "value": 0.688968,
-      "sem": 0.003597
+      "value": 0.685248,
+      "sem": 0.003937
      },
      "mode3": {
-      "value": 0.786222,
-      "sem": 0.002349
+      "value": 0.776687,
+      "sem": 0.002288
      },
      "mode3:position": {
-      "value": 0.985754,
-      "sem": 0.000665
+      "value": 0.985827,
+      "sem": 0.00069
      },
      "mode3:ratio": {
-      "value": 0.705046,
-      "sem": 0.006673
+      "value": 0.680068,
+      "sem": 0.006524
      },
      "mode3:width": {
-      "value": 0.667865,
-      "sem": 0.003064
+      "value": 0.664166,
+      "sem": 0.002454
      }
     },
     "friction": {
@@ -3484,7 +3484,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 79.07518333333333
+   "overall_equal_weight": 78.9224
   },
   {
    "id": "r2SCAN-D4",
@@ -3494,26 +3494,26 @@
    "dispersion": "D4",
    "d": {
     "rdf": 0.91275,
-    "vdos": 0.813565,
     "density": 0.878574,
     "orientation": 0.69692,
-    "sfg": 0.770538,
+    "vdos": 0.813565,
+    "sfg": 0.761478,
     "friction": 0.706723
    },
    "sem": {
     "rdf": 0.000103,
-    "vdos": 0.000319,
     "density": 0.003011,
     "orientation": 0.013077,
-    "sfg": 0.002374,
+    "vdos": 0.000319,
+    "sfg": 0.002321,
     "friction": 0.002704
    },
    "kappa": {
     "rdf": 2.0837,
-    "vdos": 1.9667,
     "density": 2.0591,
     "orientation": 2.1471,
-    "sfg": 4.059,
+    "vdos": 1.9667,
+    "sfg": 4.1268,
     "friction": 2.0072
    },
    "submetrics": {
@@ -3555,6 +3555,34 @@
       "sem": 0.000103
      }
     },
+    "density": {
+     "H": {
+      "value": 0.84957,
+      "sem": 0.000597
+     },
+     "O": {
+      "value": 0.834384,
+      "sem": 0.00086
+     },
+     "combined": {
+      "value": 0.841977,
+      "sem": 0.000709
+     },
+     "density_and_ratio": {
+      "value": 0.878574,
+      "sem": 0.003011
+     },
+     "ratio": {
+      "value": 0.915171,
+      "sem": 0.005979
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.69692,
+      "sem": 0.013077
+     }
+    },
     "vdos": {
      "bulk:combined": {
       "value": null,
@@ -3585,70 +3613,42 @@
       "sem": 0.000319
      }
     },
-    "density": {
-     "H": {
-      "value": 0.84957,
-      "sem": 0.000597
-     },
-     "O": {
-      "value": 0.834384,
-      "sem": 0.00086
-     },
-     "combined": {
-      "value": 0.841977,
-      "sem": 0.000709
-     },
-     "density_and_ratio": {
-      "value": 0.878574,
-      "sem": 0.003011
-     },
-     "ratio": {
-      "value": 0.915171,
-      "sem": 0.005979
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.69692,
-      "sem": 0.013077
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.770538,
-      "sem": 0.002374
+      "value": 0.761478,
+      "sem": 0.002321
      },
      "mode2": {
-      "value": 0.758223,
-      "sem": 0.002989
+      "value": 0.750443,
+      "sem": 0.002933
      },
      "mode2:position": {
-      "value": 0.986728,
-      "sem": 0.000566
+      "value": 0.986879,
+      "sem": 0.000506
      },
      "mode2:ratio": {
-      "value": 0.589522,
-      "sem": 0.0119
+      "value": 0.568076,
+      "sem": 0.011453
      },
      "mode2:width": {
-      "value": 0.698419,
-      "sem": 0.005141
+      "value": 0.696375,
+      "sem": 0.005092
      },
      "mode3": {
-      "value": 0.782853,
-      "sem": 0.002812
+      "value": 0.772513,
+      "sem": 0.002876
      },
      "mode3:position": {
-      "value": 0.985779,
-      "sem": 0.000638
+      "value": 0.984295,
+      "sem": 0.000553
      },
      "mode3:ratio": {
-      "value": 0.690699,
-      "sem": 0.007482
+      "value": 0.664521,
+      "sem": 0.007603
      },
      "mode3:width": {
-      "value": 0.672082,
-      "sem": 0.003719
+      "value": 0.668723,
+      "sem": 0.003759
      }
     },
     "friction": {
@@ -3667,7 +3667,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 79.65116666666667
+   "overall_equal_weight": 79.50016666666667
   },
   {
    "id": "revPBE-D3-0",
@@ -3677,26 +3677,26 @@
    "dispersion": "D3-0",
    "d": {
     "rdf": 0.961973,
-    "vdos": 0.852681,
     "density": 0.949265,
     "orientation": 0.680889,
-    "sfg": 0.856325,
+    "vdos": 0.852681,
+    "sfg": 0.849512,
     "friction": 0.857876
    },
    "sem": {
     "rdf": 6.4e-05,
-    "vdos": 0.000163,
     "density": 0.002548,
     "orientation": 0.01308,
-    "sfg": 0.00145,
+    "vdos": 0.000163,
+    "sfg": 0.001531,
     "friction": 0.002535
    },
    "kappa": {
     "rdf": 0.9082,
-    "vdos": 1.554,
     "density": 0.8603,
     "orientation": 2.2606,
-    "sfg": 2.5415,
+    "vdos": 1.554,
+    "sfg": 2.6037,
     "friction": 0.9727
    },
    "submetrics": {
@@ -3750,6 +3750,34 @@
       "sem": 6.4e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.938438,
+      "sem": 0.000857
+     },
+     "O": {
+      "value": 0.92519,
+      "sem": 0.001018
+     },
+     "combined": {
+      "value": 0.931814,
+      "sem": 0.000915
+     },
+     "density_and_ratio": {
+      "value": 0.949265,
+      "sem": 0.002548
+     },
+     "ratio": {
+      "value": 0.966717,
+      "sem": 0.005013
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.680889,
+      "sem": 0.01308
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.801501,
@@ -3788,70 +3816,42 @@
       "sem": 0.000163
      }
     },
-    "density": {
-     "H": {
-      "value": 0.938438,
-      "sem": 0.000857
-     },
-     "O": {
-      "value": 0.92519,
-      "sem": 0.001018
-     },
-     "combined": {
-      "value": 0.931814,
-      "sem": 0.000915
-     },
-     "density_and_ratio": {
-      "value": 0.949265,
-      "sem": 0.002548
-     },
-     "ratio": {
-      "value": 0.966717,
-      "sem": 0.005013
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.680889,
-      "sem": 0.01308
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.856325,
-      "sem": 0.00145
+      "value": 0.849512,
+      "sem": 0.001531
      },
      "mode2": {
-      "value": 0.834427,
-      "sem": 0.00281
+      "value": 0.828117,
+      "sem": 0.003134
      },
      "mode2:position": {
-      "value": 0.987015,
-      "sem": 0.000258
+      "value": 0.987031,
+      "sem": 0.000249
      },
      "mode2:ratio": {
-      "value": 0.723673,
-      "sem": 0.007515
+      "value": 0.708162,
+      "sem": 0.007611
      },
      "mode2:width": {
-      "value": 0.792594,
-      "sem": 0.006932
+      "value": 0.789158,
+      "sem": 0.008264
      },
      "mode3": {
-      "value": 0.878222,
-      "sem": 0.002606
+      "value": 0.870907,
+      "sem": 0.002432
      },
      "mode3:position": {
-      "value": 0.985126,
-      "sem": 0.000293
+      "value": 0.985262,
+      "sem": 0.000306
      },
      "mode3:ratio": {
-      "value": 0.922924,
-      "sem": 0.007453
+      "value": 0.904998,
+      "sem": 0.007534
      },
      "mode3:width": {
-      "value": 0.726617,
-      "sem": 0.002687
+      "value": 0.722463,
+      "sem": 0.002442
      }
     },
     "friction": {
@@ -3870,7 +3870,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 85.98348333333334
+   "overall_equal_weight": 85.86993333333334
   },
   {
    "id": "revPBE-D3-BJ",
@@ -3880,26 +3880,26 @@
    "dispersion": "D3-BJ",
    "d": {
     "rdf": 0.925011,
-    "vdos": 0.78839,
     "density": 0.980016,
     "orientation": 0.594046,
-    "sfg": 0.861475,
+    "vdos": 0.78839,
+    "sfg": 0.856254,
     "friction": 0.97774
    },
    "sem": {
     "rdf": 0.000111,
-    "vdos": 0.00026,
     "density": 0.003009,
     "orientation": 0.024005,
-    "sfg": 0.002484,
+    "vdos": 0.00026,
+    "sfg": 0.002685,
     "friction": 0.002384
    },
    "kappa": {
     "rdf": 1.7909,
-    "vdos": 2.2322,
     "density": 0.3389,
     "orientation": 2.8758,
-    "sfg": 2.4504,
+    "vdos": 2.2322,
+    "sfg": 2.487,
     "friction": 0.1523
    },
    "submetrics": {
@@ -3953,6 +3953,34 @@
       "sem": 0.000111
      }
     },
+    "density": {
+     "H": {
+      "value": 0.972879,
+      "sem": 0.000737
+     },
+     "O": {
+      "value": 0.96824,
+      "sem": 0.001384
+     },
+     "combined": {
+      "value": 0.970559,
+      "sem": 0.00104
+     },
+     "density_and_ratio": {
+      "value": 0.980016,
+      "sem": 0.003009
+     },
+     "ratio": {
+      "value": 0.989473,
+      "sem": 0.005927
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.594046,
+      "sem": 0.024005
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.706422,
@@ -3991,70 +4019,42 @@
       "sem": 0.00026
      }
     },
-    "density": {
-     "H": {
-      "value": 0.972879,
-      "sem": 0.000737
-     },
-     "O": {
-      "value": 0.96824,
-      "sem": 0.001384
-     },
-     "combined": {
-      "value": 0.970559,
-      "sem": 0.00104
-     },
-     "density_and_ratio": {
-      "value": 0.980016,
-      "sem": 0.003009
-     },
-     "ratio": {
-      "value": 0.989473,
-      "sem": 0.005927
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.594046,
-      "sem": 0.024005
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.861475,
-      "sem": 0.002484
+      "value": 0.856254,
+      "sem": 0.002685
      },
      "mode2": {
-      "value": 0.847543,
-      "sem": 0.004287
+      "value": 0.838856,
+      "sem": 0.004185
      },
      "mode2:position": {
-      "value": 0.984398,
-      "sem": 0.000416
+      "value": 0.984343,
+      "sem": 0.000403
      },
      "mode2:ratio": {
-      "value": 0.839473,
-      "sem": 0.011085
+      "value": 0.817891,
+      "sem": 0.011177
      },
      "mode2:width": {
-      "value": 0.718758,
-      "sem": 0.005741
+      "value": 0.714333,
+      "sem": 0.005191
      },
      "mode3": {
-      "value": 0.875406,
-      "sem": 0.00424
+      "value": 0.873652,
+      "sem": 0.003135
      },
      "mode3:position": {
-      "value": 0.983253,
-      "sem": 0.00041
+      "value": 0.982977,
+      "sem": 0.000398
      },
      "mode3:ratio": {
-      "value": 0.965692,
-      "sem": 0.008168
+      "value": 0.967268,
+      "sem": 0.006707
      },
      "mode3:width": {
-      "value": 0.677275,
-      "sem": 0.0063
+      "value": 0.670711,
+      "sem": 0.005387
      }
     },
     "friction": {
@@ -4073,7 +4073,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 85.44463333333333
+   "overall_equal_weight": 85.35761666666667
   },
   {
    "id": "revPBE-D4",
@@ -4083,26 +4083,26 @@
    "dispersion": "D4",
    "d": {
     "rdf": 0.91783,
-    "vdos": 0.750466,
     "density": 0.96984,
     "orientation": 0.517047,
-    "sfg": 0.867281,
+    "vdos": 0.750466,
+    "sfg": 0.863637,
     "friction": 0.892099
    },
    "sem": {
     "rdf": 0.000402,
-    "vdos": 0.00094,
     "density": 0.003612,
     "orientation": 0.02491,
-    "sfg": 0.003027,
+    "vdos": 0.00094,
+    "sfg": 0.002495,
     "friction": 0.002485
    },
    "kappa": {
     "rdf": 1.9624,
-    "vdos": 2.6323,
     "density": 0.5115,
     "orientation": 3.4213,
-    "sfg": 2.3477,
+    "vdos": 2.6323,
+    "sfg": 2.3593,
     "friction": 0.7385
    },
    "submetrics": {
@@ -4144,6 +4144,34 @@
       "sem": 0.000402
      }
     },
+    "density": {
+     "H": {
+      "value": 0.96143,
+      "sem": 0.001356
+     },
+     "O": {
+      "value": 0.940166,
+      "sem": 0.001863
+     },
+     "combined": {
+      "value": 0.950798,
+      "sem": 0.001554
+     },
+     "density_and_ratio": {
+      "value": 0.96984,
+      "sem": 0.003612
+     },
+     "ratio": {
+      "value": 0.988881,
+      "sem": 0.007056
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.517047,
+      "sem": 0.02491
+     }
+    },
     "vdos": {
      "bulk:combined": {
       "value": null,
@@ -4174,70 +4202,42 @@
       "sem": 0.00094
      }
     },
-    "density": {
-     "H": {
-      "value": 0.96143,
-      "sem": 0.001356
-     },
-     "O": {
-      "value": 0.940166,
-      "sem": 0.001863
-     },
-     "combined": {
-      "value": 0.950798,
-      "sem": 0.001554
-     },
-     "density_and_ratio": {
-      "value": 0.96984,
-      "sem": 0.003612
-     },
-     "ratio": {
-      "value": 0.988881,
-      "sem": 0.007056
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.517047,
-      "sem": 0.02491
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.867281,
-      "sem": 0.003027
+      "value": 0.863637,
+      "sem": 0.002495
      },
      "mode2": {
-      "value": 0.865981,
-      "sem": 0.004142
+      "value": 0.856446,
+      "sem": 0.004105
      },
      "mode2:position": {
-      "value": 0.981655,
-      "sem": 0.000445
+      "value": 0.981697,
+      "sem": 0.000506
      },
      "mode2:ratio": {
-      "value": 0.905306,
-      "sem": 0.018769
+      "value": 0.880184,
+      "sem": 0.018633
      },
      "mode2:width": {
-      "value": 0.710981,
-      "sem": 0.008075
+      "value": 0.707456,
+      "sem": 0.00857
      },
      "mode3": {
-      "value": 0.868582,
-      "sem": 0.002945
+      "value": 0.870828,
+      "sem": 0.001951
      },
      "mode3:position": {
-      "value": 0.980975,
-      "sem": 0.00051
+      "value": 0.981174,
+      "sem": 0.000529
      },
      "mode3:ratio": {
-      "value": 0.951625,
-      "sem": 0.007211
+      "value": 0.959127,
+      "sem": 0.007057
      },
      "mode3:width": {
-      "value": 0.673146,
-      "sem": 0.003319
+      "value": 0.672184,
+      "sem": 0.003689
      }
     },
     "friction": {
@@ -4256,7 +4256,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 81.90938333333334
+   "overall_equal_weight": 81.84865
   },
   {
    "id": "revPBE-DRSLL",
@@ -4266,26 +4266,26 @@
    "dispersion": "DRSLL",
    "d": {
     "rdf": 0.887086,
-    "vdos": 0.738019,
     "density": 0.855751,
     "orientation": 0.707433,
-    "sfg": 0.8196,
+    "vdos": 0.738019,
+    "sfg": 0.806816,
     "friction": 0.668912
    },
    "sem": {
     "rdf": 4.7e-05,
-    "vdos": 0.000203,
     "density": 0.00272,
     "orientation": 0.017741,
-    "sfg": 0.002846,
+    "vdos": 0.000203,
+    "sfg": 0.002631,
     "friction": 0.002572
    },
    "kappa": {
     "rdf": 2.6967,
-    "vdos": 2.7636,
     "density": 2.4462,
     "orientation": 2.0726,
-    "sfg": 3.1911,
+    "vdos": 2.7636,
+    "sfg": 3.3424,
     "friction": 2.2659
    },
    "submetrics": {
@@ -4339,6 +4339,34 @@
       "sem": 4.7e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.832468,
+      "sem": 0.000901
+     },
+     "O": {
+      "value": 0.810108,
+      "sem": 0.001192
+     },
+     "combined": {
+      "value": 0.821288,
+      "sem": 0.001009
+     },
+     "density_and_ratio": {
+      "value": 0.855751,
+      "sem": 0.00272
+     },
+     "ratio": {
+      "value": 0.890214,
+      "sem": 0.005346
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.707433,
+      "sem": 0.017741
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.638165,
@@ -4377,70 +4405,42 @@
       "sem": 0.000203
      }
     },
-    "density": {
-     "H": {
-      "value": 0.832468,
-      "sem": 0.000901
-     },
-     "O": {
-      "value": 0.810108,
-      "sem": 0.001192
-     },
-     "combined": {
-      "value": 0.821288,
-      "sem": 0.001009
-     },
-     "density_and_ratio": {
-      "value": 0.855751,
-      "sem": 0.00272
-     },
-     "ratio": {
-      "value": 0.890214,
-      "sem": 0.005346
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.707433,
-      "sem": 0.017741
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.8196,
-      "sem": 0.002846
+      "value": 0.806816,
+      "sem": 0.002631
      },
      "mode2": {
-      "value": 0.803117,
-      "sem": 0.005366
+      "value": 0.791066,
+      "sem": 0.005086
      },
      "mode2:position": {
-      "value": 0.974875,
-      "sem": 0.000671
+      "value": 0.974525,
+      "sem": 0.00078
      },
      "mode2:ratio": {
-      "value": 0.759295,
-      "sem": 0.01455
+      "value": 0.727301,
+      "sem": 0.013919
      },
      "mode2:width": {
-      "value": 0.675179,
-      "sem": 0.004894
+      "value": 0.671371,
+      "sem": 0.004824
      },
      "mode3": {
-      "value": 0.836084,
-      "sem": 0.002384
+      "value": 0.822565,
+      "sem": 0.002428
      },
      "mode3:position": {
-      "value": 0.964949,
-      "sem": 0.000709
+      "value": 0.963819,
+      "sem": 0.000658
      },
      "mode3:ratio": {
-      "value": 0.899632,
-      "sem": 0.006181
+      "value": 0.861333,
+      "sem": 0.006656
      },
      "mode3:width": {
-      "value": 0.643672,
-      "sem": 0.002809
+      "value": 0.642543,
+      "sem": 0.003034
      }
     },
     "friction": {
@@ -4459,7 +4459,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 77.94668333333334
+   "overall_equal_weight": 77.73361666666668
   },
   {
    "id": "revPBE-rVV10",
@@ -4469,26 +4469,26 @@
    "dispersion": "rVV10",
    "d": {
     "rdf": 0.908273,
-    "vdos": 0.77371,
     "density": 0.902397,
     "orientation": 0.527378,
-    "sfg": 0.872178,
+    "vdos": 0.77371,
+    "sfg": 0.869932,
     "friction": 0.56031
    },
    "sem": {
     "rdf": 0.00024,
-    "vdos": 0.000536,
     "density": 0.003222,
     "orientation": 0.015256,
-    "sfg": 0.002773,
+    "vdos": 0.000536,
+    "sfg": 0.002541,
     "friction": 0.002045
    },
    "kappa": {
     "rdf": 2.1907,
-    "vdos": 2.3871,
     "density": 1.6551,
     "orientation": 3.3481,
-    "sfg": 2.261,
+    "vdos": 2.3871,
+    "sfg": 2.2504,
     "friction": 3.0092
    },
    "submetrics": {
@@ -4542,6 +4542,34 @@
       "sem": 0.00024
      }
     },
+    "density": {
+     "H": {
+      "value": 0.917808,
+      "sem": 0.000801
+     },
+     "O": {
+      "value": 0.89195,
+      "sem": 0.001172
+     },
+     "combined": {
+      "value": 0.904879,
+      "sem": 0.000935
+     },
+     "density_and_ratio": {
+      "value": 0.902397,
+      "sem": 0.003222
+     },
+     "ratio": {
+      "value": 0.899914,
+      "sem": 0.006377
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.527378,
+      "sem": 0.015256
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.66589,
@@ -4580,70 +4608,42 @@
       "sem": 0.000536
      }
     },
-    "density": {
-     "H": {
-      "value": 0.917808,
-      "sem": 0.000801
-     },
-     "O": {
-      "value": 0.89195,
-      "sem": 0.001172
-     },
-     "combined": {
-      "value": 0.904879,
-      "sem": 0.000935
-     },
-     "density_and_ratio": {
-      "value": 0.902397,
-      "sem": 0.003222
-     },
-     "ratio": {
-      "value": 0.899914,
-      "sem": 0.006377
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.527378,
-      "sem": 0.015256
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.872178,
-      "sem": 0.002773
+      "value": 0.869932,
+      "sem": 0.002541
      },
      "mode2": {
-      "value": 0.884356,
-      "sem": 0.002808
+      "value": 0.8758,
+      "sem": 0.002954
      },
      "mode2:position": {
-      "value": 0.982689,
-      "sem": 0.000392
+      "value": 0.982869,
+      "sem": 0.000412
      },
      "mode2:ratio": {
-      "value": 0.942144,
-      "sem": 0.01058
+      "value": 0.919193,
+      "sem": 0.010369
      },
      "mode2:width": {
-      "value": 0.728235,
-      "sem": 0.008244
+      "value": 0.725338,
+      "sem": 0.008379
      },
      "mode3": {
-      "value": 0.86,
-      "sem": 0.004407
+      "value": 0.864063,
+      "sem": 0.003816
      },
      "mode3:position": {
-      "value": 0.982673,
-      "sem": 0.00045
+      "value": 0.98233,
+      "sem": 0.000506
      },
      "mode3:ratio": {
-      "value": 0.901789,
-      "sem": 0.010064
+      "value": 0.919206,
+      "sem": 0.008481
      },
      "mode3:width": {
-      "value": 0.695539,
-      "sem": 0.004788
+      "value": 0.690654,
+      "sem": 0.004413
      }
     },
     "friction": {
@@ -4662,7 +4662,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 75.73743333333334
+   "overall_equal_weight": 75.7
   },
   {
    "id": "revPBE0-D3-0",
@@ -4672,26 +4672,26 @@
    "dispersion": "D3-0",
    "d": {
     "rdf": 0.982659,
-    "vdos": 0.913136,
     "density": 0.96803,
     "orientation": 0.64763,
-    "sfg": 0.683163,
+    "vdos": 0.913136,
+    "sfg": 0.681326,
     "friction": 0.799252
    },
    "sem": {
     "rdf": 6.4e-05,
-    "vdos": 0.000104,
     "density": 0.001984,
     "orientation": 0.010767,
-    "sfg": 0.001258,
+    "vdos": 0.000104,
+    "sfg": 0.001422,
     "friction": 0.002275
    },
    "kappa": {
     "rdf": 0.4141,
-    "vdos": 0.9163,
     "density": 0.5421,
     "orientation": 2.4962,
-    "sfg": 5.6045,
+    "vdos": 0.9163,
+    "sfg": 5.5136,
     "friction": 1.3739
    },
    "submetrics": {
@@ -4745,6 +4745,34 @@
       "sem": 6.4e-05
      }
     },
+    "density": {
+     "H": {
+      "value": 0.951929,
+      "sem": 0.000819
+     },
+     "O": {
+      "value": 0.933793,
+      "sem": 0.001049
+     },
+     "combined": {
+      "value": 0.942861,
+      "sem": 0.000915
+     },
+     "density_and_ratio": {
+      "value": 0.96803,
+      "sem": 0.001984
+     },
+     "ratio": {
+      "value": 0.9932,
+      "sem": 0.00386
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.64763,
+      "sem": 0.010767
+     }
+    },
     "vdos": {
      "bulk:H": {
       "value": 0.843822,
@@ -4783,70 +4811,42 @@
       "sem": 0.000104
      }
     },
-    "density": {
-     "H": {
-      "value": 0.951929,
-      "sem": 0.000819
-     },
-     "O": {
-      "value": 0.933793,
-      "sem": 0.001049
-     },
-     "combined": {
-      "value": 0.942861,
-      "sem": 0.000915
-     },
-     "density_and_ratio": {
-      "value": 0.96803,
-      "sem": 0.001984
-     },
-     "ratio": {
-      "value": 0.9932,
-      "sem": 0.00386
-     }
-    },
-    "orientation": {
-     "water": {
-      "value": 0.64763,
-      "sem": 0.010767
-     }
-    },
     "sfg": {
      "combined": {
-      "value": 0.683163,
-      "sem": 0.001258
+      "value": 0.681326,
+      "sem": 0.001422
      },
      "mode2": {
-      "value": 0.638555,
-      "sem": 0.002633
+      "value": 0.638229,
+      "sem": 0.002721
      },
      "mode2:position": {
-      "value": 0.991235,
-      "sem": 0.000346
+      "value": 0.990979,
+      "sem": 0.000389
      },
      "mode2:ratio": {
-      "value": 0.074306,
-      "sem": 0.002753
+      "value": 0.072716,
+      "sem": 0.002679
      },
      "mode2:width": {
-      "value": 0.850123,
-      "sem": 0.008158
+      "value": 0.850993,
+      "sem": 0.008449
      },
      "mode3": {
-      "value": 0.727771,
-      "sem": 0.002468
+      "value": 0.724422,
+      "sem": 0.002809
      },
      "mode3:position": {
-      "value": 0.991159,
-      "sem": 0.000296
+      "value": 0.990756,
+      "sem": 0.000278
      },
      "mode3:ratio": {
-      "value": 0.353716,
-      "sem": 0.004531
+      "value": 0.345723,
+      "sem": 0.004509
      },
      "mode3:width": {
-      "value": 0.83844,
-      "sem": 0.006489
+      "value": 0.836788,
+      "sem": 0.007304
      }
     },
     "friction": {
@@ -4865,7 +4865,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 83.23116666666665
+   "overall_equal_weight": 83.20055
   }
  ]
 }

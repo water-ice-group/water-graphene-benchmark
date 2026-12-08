@@ -4,62 +4,87 @@ Interactive companion to *How Good Is DFT for Solid-Liquid Interfaces? A Compari
 
 **[Open the interactive framework →](https://water-ice-group.github.io/water-graphene-benchmark/)**
 
-We assess a broad set of DFT exchange-correlation (XC) approximations against the random-phase approximation (RPA) at the graphene-water interface. Machine-learned potentials trained on both levels of theory give the trajectory lengths needed for interfacial structure, wettability, friction and vibrational sum-frequency generation. Each functional's fidelity to RPA is summarised in a single measure, the average of six observable-level scores: radial distribution functions, vibrational density of states, density profiles, orientational order, VSFG spectra and friction.
+> [!IMPORTANT]
+> **Score your own model.** The scoring pipeline is in [`scripts/`](scripts/).
+> Give it the trajectories of any model (a machine-learned potential, a force field, another functional), one `.xyz` file per replica. It computes the six observables, scores them against RPA/QZ and against every level of theory in the paper, and can add your model to this website.
+> **Start with [`scripts/README.md`](scripts/README.md).**
+>
+> ```sh
+> pip install -r scripts/requirements.txt
+> python scripts/compute_observables.py --name MyModel --frozen run*/frozen.xyz --flexible run*/flexible.xyz --bulk bulk.xyz
+> python scripts/score_method.py observables/MyModel
+> ```
 
-This page reproduces Figures 4B, 4C, 4D and S11 of the manuscript interactively. The six observables can be reweighted individually or through a set of preset weightings, and the individual, structure, dynamics and overall scores update accordingly for every XC approximation considered.
+## What this is
 
-RPA/QZ is the reference by default, but it is not the only one. Every score is computed directly from the simulated observables, so a different reference means re-scoring against it, which `benchmark_all_references.py` does for every pair at once. `export_web_data.py --refs all --from-benchmark <its output dir>` turns that matrix into one `data/scores_<name>.json` per reference, and the reference list in the console loads them. All 24 levels of theory are live, and so is experiment. `benchmark_all_references.py` also writes `scores_experimental.csv`, scoring every functional's VSFG against the digitised HD-VSFG spectra of Wang et al., *Angew. Chem. Int. Ed.* **63**, e202319503 (2024). Only the VSFG spectra are measured, so that payload carries one observable and the page collapses to scoring on it alone: one slider, no structure column, and the presets that would zero it are hidden.
+The paper assesses a broad set of DFT exchange-correlation (XC) approximations against the random-phase approximation (RPA) at the graphene–water interface. Machine-learned potentials trained at each level of theory make the long simulations needed for interfacial structure, wetting, friction and vibrational sum-frequency generation (VSFG) affordable. Each functional's agreement with RPA is summarised by six observable-level scores:
+
+| structure | dynamics |
+|---|---|
+| radial distribution functions (RDF) | vibrational density of states (VDOS) |
+| density profiles | VSFG spectra |
+| orientational order | friction |
+
+The scores are averaged into structure, dynamics and overall scores.
+
+The website reproduces **Figures 4B, 4C, 4D and S11** of the manuscript, and lets you:
+
+- **reweight the six observables**, individually or with presets, and see every score update;
+- **change the reference.** RPA/QZ is the default, but any of the 24 levels of theory can play the reference. So can experiment, which scores the VSFG spectra alone, against the HD-VSFG measurements of Wang et al., *Angew. Chem. Int. Ed.* **63**, e202319503 (2024).
 
 ## How a score is computed
 
-All six observables share one measure of agreement, the symmetric (Bray-Curtis) norm of Eq. S11. For a profile or a spectrum it runs over the curve,
+Every observable uses the same measure of agreement, the symmetric norm of Eq. S11. For a profile or a spectrum it runs over the whole curve,
 
-    d = 1 - sum|a - b| / sum(|a| + |b|)
+    d = 1 - Σ|a - b| / Σ(|a| + |b|)
 
-and for a scalar, such as the friction coefficient or a VSFG peak position, it is the same expression on a single pair of numbers,
+and for a single number (the wetting proxy ρ₂/ρ₁, a VSFG peak position, the static friction ⟨F²⟩) it is the same expression on one pair of values,
 
     d = 1 - |a - b| / (|a| + |b|)
 
-It is symmetric in its two arguments and bounded by 0 and 1, so no observable is scored on a scale of its own, and swapping which level of theory plays the reference does not change the size of the disagreement.
+It lies between 0 and 1 (1 = identical) and treats both arguments the same way. So every observable is on one scale, and swapping which level of theory is the reference does not change the size of a disagreement. The full definitions are in Section S5 of the Supplementary Material.
 
+## Run the website locally
+
+```sh
+python -m http.server        # then open http://localhost:8000
+```
+
+Opening `index.html` straight from disk also works, but only with RPA/QZ as the reference: browsers do not let a `file://` page load the other references from `data/`.
 
 ## What is in this repository
 
 | | |
 |---|---|
-| `index.html` | the whole page: markup, styles and logic in one file, with the RPA/QZ payload inlined so it also works opened straight from disk |
-| `data/` | one `scores_<reference>.json` per reference, plus `manifest.json`, which is what the reference list in the console fetches |
-| `benchmark_all_references.py` | the scoring itself, every ordered pair of levels of theory in one run |
-| `benchmark_all_references/` | that run's output, trimmed to the two files the export reads |
-| `export_web_data.py` | turns the run's CSVs into `data/` |
-| `sync_inline_baseline.py` | keeps the payload inlined in `index.html` in step with `data/` |
+| `index.html` | the whole page (markup, styles and logic), with the RPA/QZ scores built in |
+| `data/` | one `scores_<reference>.json` per reference, plus `manifest.json` |
+| `scripts/` | **the pipeline for scoring a new model from its trajectories**, with the paper's reduced observables to score against ([`scripts/README.md`](scripts/README.md)) |
+| `benchmark_all_references.py` | the scoring itself: every level of theory against every other one |
+| `benchmark_all_references/` | its output, the score matrix the website is built from |
+| `export_web_data.py` | turns that matrix into `data/` |
+| `sync_inline_baseline.py` | keeps the RPA/QZ scores built into `index.html` in step with `data/` |
 
-Serving the folder is enough to run the page locally:
+## Rebuilding the website data
 
-```sh
-python -m http.server
-```
-
-Opening `index.html` from the filesystem also works, but only for RPA/QZ. Browsers refuse the `fetch` of `data/` from a `file://` page, so the other references need a server.
-
-## Regenerating the data
-
-The page is a read of `benchmark_all_references.py`'s all-vs-all matrix, so a change to the scoring means re-running it and re-exporting:
+**From the committed score matrix** (standard library only):
 
 ```sh
 python export_web_data.py --refs all --from-benchmark benchmark_all_references --relative-paths
 python sync_inline_baseline.py
 ```
 
-Those two steps need nothing but the standard library, and they read only `benchmark_all_references/pairwise_scores.csv` and `scores_experimental.csv`, so the whole of `data/` can be rebuilt from what is committed here. `--relative-paths` keeps the recorded paths free of whichever machine did the run. Drop it and provenance records absolute ones instead.
+The second step is required. `index.html` carries its own copy of the RPA/QZ scores, so the page works opened from disk, and it never re-reads `data/scores_RPA-QZ.json`. Exporting without syncing would leave the default view showing old numbers. `python sync_inline_baseline.py --check` reports whether the two agree, without changing anything. Run it before publishing.
 
-Re-running the scoring itself needs inputs this repository does not contain:
+**After changing the scoring.** The scores can be recomputed without the raw simulations: `scripts/reference_data/reference_observables.npz` holds the reduced observables of every level of theory, which is all the scoring reads. Edit `benchmark_all_references.py`, then:
 
 ```sh
-python benchmark_all_references.py          # writes benchmark_all_references/
+python scripts/validation/check_bundle.py --write   # recompute benchmark_all_references/*.csv
+python export_web_data.py --refs all --from-benchmark benchmark_all_references --relative-paths
+python sync_inline_baseline.py
 ```
 
-It reads the analysed trajectories (`17_FINAL_PROD_out`, `12_analyse_final_prods`), which are far too large to publish. The committed CSVs are its output, and the trajectories can be provided upon reasonable request.
+Without `--write`, `check_bundle.py` only checks that the bundle reproduces the committed matrix (it takes about 10 s).
 
-The sync step is not optional. `index.html` carries the RPA/QZ payload inline, as a `const BASELINE = {...}` literal, so the page works opened straight from disk. It seeds its reference cache from that literal and never re-reads `data/scores_RPA-QZ.json`, so exporting without syncing leaves the default view showing the old numbers while every other reference shows the new ones. Run `python sync_inline_baseline.py --check` before deployment: it reports drift and exits non-zero without writing.
+**With a new model on the page.** See step 4 of [`scripts/README.md`](scripts/README.md).
 
+The analysed trajectories behind the paper are far too large to publish here. They can be provided upon reasonable request.

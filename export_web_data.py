@@ -38,6 +38,11 @@ Usage
     # only rebuild two metrics (handy while iterating)
     python export_web_data.py --refs RPA-QZ --metrics density friction
 
+    # a model of your own, scored by scripts/score_method.py: its output
+    # directory has the same CSVs plus methods.json, which names the new
+    # models, so they join every payload as a family of their own
+    python export_web_data.py --refs all --from-benchmark scores --relative-paths
+
 Output
 ------
     data/scores_<REF>.json      one file per reference, which index.html fetches
@@ -113,19 +118,14 @@ ORIENTATION_WEIGHTING = dict(
 # metric id -> (notebook, scoring function, output-dir template, extra kwargs)
 #
 # The signatures are taken verbatim from the __main__ blocks of each notebook.
+# Listed in the order the page shows them, which is the paper's: the
+# structural observables (RDF, density, orientation), then the dynamical ones
+# (VDOS, VSFG, friction).
 METRIC_SPECS = {
     "rdf": dict(
         notebook="preprocess-rdfs.ipynb",
         func="scoring_structuring_all_functionals_rdf",
         out_tpl="scoring_rdf_{system}",
-        roots=("interf_root", "bulk_root"),
-        kwargs=dict(normalize=True),
-        headline="combined",
-    ),
-    "vdos": dict(
-        notebook="preprocess-vdos.ipynb",
-        func="scoring_structuring_all_functionals_vdos",
-        out_tpl="scoring_vdos_{system}",
         roots=("interf_root", "bulk_root"),
         kwargs=dict(normalize=True),
         headline="combined",
@@ -151,6 +151,14 @@ METRIC_SPECS = {
         # can move the cut without the spec and the CLI drifting apart
         kwargs=dict(normalize=True),
         headline="water",
+    ),
+    "vdos": dict(
+        notebook="preprocess-vdos.ipynb",
+        func="scoring_structuring_all_functionals_vdos",
+        out_tpl="scoring_vdos_{system}",
+        roots=("interf_root", "bulk_root"),
+        kwargs=dict(normalize=True),
+        headline="combined",
     ),
     "sfg": dict(
         # the plotting notebooks read scoring_sfgphys_*, which is what the
@@ -202,9 +210,11 @@ METRIC_META = {
             "their intensity ratio and the width of the hydrogen-bonded "
             "band."),
     "friction": ("Friction", "#45347f",
-                 "Solid-liquid friction, scored on the plateau value of the "
-                 "friction coefficient and on the full Green-Kubo running "
-                 "integral."),
+                 "Solid-liquid friction, scored on the static force "
+                 "fluctuations \u27e8F\u00b2\u27e9 on the sheet (the static part of the "
+                 "friction coefficient) and on the full Green-Kubo running "
+                 "integral \u03bb(\u03c4), which carries the friction "
+                 "coefficient itself."),
 }
 
 # functional_rows / row_colors, verbatim from plots-V2.ipynb cell 0.
@@ -286,6 +296,21 @@ def dispersion_of(fn: str) -> str:
     return "none"
 
 
+# Models scored with scripts/score_method.py, which leaves their display
+# names, colours and family in methods.json next to pairwise_scores.csv.
+# Filled in by main() when --from-benchmark points at such a directory.
+EXTRA_METHODS: list[dict] = []
+EXTRA_MARKER = "triangle"
+
+
+def load_extra_methods(bench_dir: str) -> list[dict]:
+    path = os.path.join(bench_dir, "methods.json")
+    if not os.path.isdir(bench_dir) or not os.path.exists(path):
+        return []
+    with open(path) as f:
+        return list(json.load(f).get("methods", []))
+
+
 def build_lookups():
     meta = {}
     for ri, row in enumerate(FUNCTIONAL_ROWS):
@@ -294,7 +319,30 @@ def build_lookups():
                                 family=FAMILIES[ROW_TO_FAMILY[ri]][0])
     meta[EXPT_REF] = dict(display=EXPT_DISPLAY, color="#323232",
                           family="Experiment")
+    for m in EXTRA_METHODS:
+        meta[m["id"]] = dict(display=m.get("display", m["id"]),
+                             color=m.get("color", "#d62728"),
+                             family=m.get("family", "This work"))
     return meta
+
+
+def families_for_payload():
+    fams = [{"id": n, "marker": mk} for n, mk in FAMILIES]
+    for fam in dict.fromkeys(m.get("family", "This work")
+                             for m in EXTRA_METHODS):
+        if fam not in {f["id"] for f in fams}:
+            fams.append({"id": fam, "marker": EXTRA_MARKER})
+    return fams
+
+
+def panel_groups_for_payload():
+    groups = [{"label": lbl, "members": mem} for lbl, mem in PANEL_GROUPS]
+    by_fam: dict = {}
+    for m in EXTRA_METHODS:
+        by_fam.setdefault(m.get("family", "This work"), []).append(m["id"])
+    for fam, ids in by_fam.items():
+        groups.insert(0, {"label": fam, "members": ids})
+    return groups
 
 
 def reference_roster() -> list[tuple[str, str]]:
@@ -593,7 +641,8 @@ def build_payload(ref: str, scoring_dirs: dict, cfg: dict,
             display=info.get("display", fn),
             color=info.get("color", "#7f7f7f"),
             family=info.get("family", "GGAs"),
-            dispersion=dispersion_of(fn),
+            dispersion=("none" if fn in {m["id"] for m in EXTRA_METHODS}
+                        else dispersion_of(fn)),
             d=d, sem=sem, kappa=kappa, submetrics=subs,
             sem_is_estimated=False,
             overall_equal_weight=(sum(present) / len(present) * 100.0
@@ -651,10 +700,9 @@ def build_payload(ref: str, scoring_dirs: dict, cfg: dict,
              "detail": metric_detail(m, cfg)}
             for m in metrics
         ],
-        "families": [{"id": n, "marker": mk} for n, mk in FAMILIES],
+        "families": families_for_payload(),
         "dispersion_hatches": DISPERSION_HATCHES,
-        "panel_groups": [{"label": lbl, "members": mem}
-                         for lbl, mem in PANEL_GROUPS],
+        "panel_groups": panel_groups_for_payload(),
         "available_references": refs,
         "functionals": functionals,
     }
@@ -718,6 +766,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     benchmark = read_benchmark(a.from_benchmark) if a.from_benchmark else None
+    if a.from_benchmark:
+        EXTRA_METHODS[:] = load_extra_methods(a.from_benchmark)
+        if EXTRA_METHODS:
+            print("new models from methods.json: "
+                  + ", ".join(m["id"] for m in EXTRA_METHODS))
 
     refs = a.refs
     if len(refs) == 1 and refs[0].lower() == "all":

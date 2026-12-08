@@ -12,8 +12,11 @@ Properties (same definitions, same defaults as the notebook cells):
   density      profile d per species (O, H), the species-average "combined",
                the contact-layer ratio r = rho2/rho1 d-score, and their
                "density_and_ratio" fusion.
-  friction     plateau lambda (scalar), the Green-Kubo running integral
-               lambda(tau) (curve), and their 0.5*(s+c) combination.
+  friction     static force fluctuations <F^2> = <Fx^2 + Fy^2> on the sheet
+               (scalar; lambda_static_mean.npy, the static part of the
+               friction coefficient, lambda = <F^2> tau_F / 2 A kB T), the
+               Green-Kubo running integral lambda(tau) (curve), and their
+               0.5*(s+c) combination.
   orientation  count-weighted similarity of P(cos theta) over a slab-width
                window (default z <= 11 A, weights = reference N(z)).
   rdf          O-O / H-O / H-H, interfacial (graphene-water) + bulk (pure
@@ -21,7 +24,9 @@ Properties (same definitions, same defaults as the notebook cells):
   vdos         O / H, interfacial + bulk, same combination structure as rdf.
   sfg          three physical descriptors (peak positions, intensity ratio,
                H-bond width) per mode, averaged into a per-mode d and a
-               cross-mode "combined".
+               cross-mode "combined". Simulated spectra get the Auer-Skinner
+               non-Condon factor and the Q(w)/w^2 prefactor of Eq. S10
+               (cfg "sfg_qcorr") before being normalised.
 
 Every d-score is in [0, 1] (1 = identical to the reference). For each
 reference, kappa = (1 - d) / sigma_d is computed across the functionals scored
@@ -78,11 +83,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_INTERF_ROOT = os.path.join(HERE, "..", "..", "17_FINAL_PROD_out")
 DEFAULT_BULK_ROOT = os.path.join(HERE, "..", "..", "12_analyse_final_prods")
 
-# Digitized experimental HD-SFG spectra (Wang et al., Angew. Chem. Int. Ed. 63,
-# e202319503 (2024), Fig. 1D), as reduced/shared under 03_sfg/.
+# Experimental HD-VSFG spectra (Wang et al., Angew. Chem. Int. Ed. 63,
+# e202319503 (2024), Fig. 1D): columns xaxis (cm^-1), Air/water,
+# Air/graphene/water.
 DEFAULT_SFG_EXPT_PATH = os.path.join(
-    HERE, "..", "03_sfg", "data-yongkang-himself",
-    "Air_water_and_graphene_water_Figure_1.txt")
+    HERE, "scripts", "reference_data", "experimental_vsfg_wang2024.csv")
 
 ALL_PROPERTIES = ("density", "friction", "orientation", "rdf", "vdos", "sfg")
 
@@ -126,13 +131,17 @@ CFG = {
     "sfg_width_window": (2800, None),
     "sfg_strict_components": False,
     "sfg_renormalise_ref": True,
+    # Q(omega)/omega^2 prefactor of Eq. S10 on the simulated spectra (the
+    # measured ones are used as they are)
+    "sfg_qcorr": True,
+    "temperature": 300.0,
     "sfg_expt_path": DEFAULT_SFG_EXPT_PATH,
     # column index within the experimental csv (after the "xaxis" column) for
     # each mode: 1 = "Air/water", 2 = "Air/graphene/water"
     "sfg_expt_columns": {"mode2": 1, "mode3": 2},
 }
 
-CACHE_VERSION = 3
+CACHE_VERSION = 4
 
 
 # ===========================================================================
@@ -818,9 +827,32 @@ def _normalise_max(freq, y, window):
     return y / scale
 
 
-def _preprocess_simulated(freq, y, window):
-    return freq, _normalise_max(freq, np.asarray(y, float) * _noncondon(freq),
-                                window)
+_C2_CM_K = 1.4387769        # second radiation constant hc/kB, cm K
+
+
+def _qcorr(wn, T=300.0):
+    """Q(omega)/omega^2 of Eq. S10, Q = b*hbar*omega / (1 - exp(-b*hbar*omega)).
+
+    Scaled to 1 at 3500 cm^-1; every spectrum is renormalised to its maximum
+    afterwards, so the scale never matters. Zero at and below omega = 0.
+    """
+    wn = np.asarray(wn, dtype=float)
+    out = np.zeros_like(wn)
+    m = wn > 0
+    x = _C2_CM_K * wn[m] / T
+    out[m] = (x / -np.expm1(-x)) / wn[m] ** 2
+    x0 = _C2_CM_K * 3500.0 / T
+    return out / ((x0 / -np.expm1(-x0)) / 3500.0 ** 2)
+
+
+def _preprocess_simulated(freq, y, window, qcorr=True, T=300.0):
+    """Simulated ssVVCF spectrum -> Im chi2 as scored and plotted: the
+    Auer-Skinner non-Condon factor mu'(w) alpha'(w) and the Q(w)/w^2
+    prefactor of Eq. S10, then normalised to the maximum in `window`."""
+    factor = _noncondon(freq)
+    if qcorr:
+        factor = factor * _qcorr(freq, T)
+    return freq, _normalise_max(freq, np.asarray(y, float) * factor, window)
 
 
 def _hbond_peak(freq, y, window):
@@ -995,7 +1027,9 @@ def _score_descriptors(test_desc, ref_desc, strict):
 
 
 def _sfg_processed(data, cfg):
-    return {m: [_preprocess_simulated(f, y, cfg["sfg_window"])
+    return {m: [_preprocess_simulated(f, y, cfg["sfg_window"],
+                                      cfg.get("sfg_qcorr", True),
+                                      cfg.get("temperature", 300.0))
                 for f, y in runs]
             for m, runs in data["raw"].items()}
 
