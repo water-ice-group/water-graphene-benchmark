@@ -5,13 +5,18 @@ Interactive companion to *How Good Is DFT for Solid-Liquid Interfaces? A Compari
 **[Open the interactive framework →](https://water-ice-group.github.io/water-graphene-benchmark/)**
 
 > [!IMPORTANT]
-> **Score your own model.** The scoring pipeline is in [`scripts/`](scripts/).
-> Give it the trajectories of any model (a machine-learned potential, a force field, another functional), one `.xyz` file per replica. It computes the six observables, scores them against RPA/QZ and against every level of theory in the paper, and can add your model to this website.
+> **Score your own model.** Everything needed is in [`scripts/`](scripts/). Give it any model (a machine-learned potential, a force field, another functional) and it:
+> 1. **runs the simulations** with the paper's protocol and starting structures. This uses an ASE driver that takes a MACE model or any ASE calculator, and writes the trajectories in exactly the form the analysis needs (positions, momenta and forces, every 1 fs at the interface);
+> 2. **computes the six observables** from those trajectories (or from trajectories you already have, one `.xyz` file per replica);
+> 3. **scores them** against RPA/QZ and every level of theory in the paper, and can add your model to this website.
+>
 > **Start with [`scripts/README.md`](scripts/README.md).**
 >
 > ```sh
-> pip install -r scripts/requirements.txt
-> python scripts/compute_observables.py --name MyModel --frozen run*/frozen.xyz --flexible run*/flexible.xyz --bulk bulk.xyz
+> pip install -r scripts/requirements.txt "ase>=3.23" mace-torch
+> python scripts/run_simulations.py --model my_model.model --device cuda      # or --calculator mymodule:make_calculator
+> python scripts/compute_observables.py --name MyModel --frozen sims/frozen/run-*/prod.xyz \
+>     --flexible sims/flexible/run-*/prod.xyz --bulk sims/bulk/run-*/prod.xyz --dt 1 --bulk-dt 4
 > python scripts/score_method.py observables/MyModel
 > ```
 
@@ -58,7 +63,7 @@ Opening `index.html` straight from disk also works, but only with RPA/QZ as the 
 |---|---|
 | `index.html` | the whole page (markup, styles and logic), with the RPA/QZ scores built in |
 | `data/` | one `scores_<reference>.json` per reference, plus `manifest.json` |
-| `scripts/` | **the pipeline for scoring a new model from its trajectories**, with the paper's reduced observables to score against ([`scripts/README.md`](scripts/README.md)) |
+| `scripts/` | **the pipeline for scoring a new model**: an ASE driver that runs the paper's simulations with it, the analysis of its trajectories, and the paper's reduced observables to score against ([`scripts/README.md`](scripts/README.md)) |
 | `benchmark_all_references.py` | the scoring itself: every level of theory against every other one |
 | `benchmark_all_references/` | its output, the score matrix the website is built from |
 | `export_web_data.py` | turns that matrix into `data/` |

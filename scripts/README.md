@@ -2,12 +2,24 @@
 
 These scripts score any model of the graphene–water interface (a
 machine-learned potential, a force field, another DFT functional) exactly the
-way the paper scores its 24 XC approximations. You give them your model's
-trajectories. They compute the six observables and compare each one with
-RPA/QZ and with every level of theory in the paper. Optionally, they also add
-your model to the website, next to the paper's results.
+way the paper scores its 24 XC approximations. They can:
+
+1. **run the simulations for you.** `run_simulations.py` is a ready-made ASE
+   driver: give it a MACE model, or any ASE calculator, and it runs the paper's
+   simulations from the paper's starting structures. It writes the
+   trajectories in the form the analysis needs: extended XYZ with positions,
+   **momenta** (for the VDOS) and **forces** (for the friction), every 1 fs at
+   the interface and every 4 fs in bulk water.
+2. **compute the six observables** from those trajectories, or from any you
+   already have;
+3. **score** each observable against RPA/QZ and every level of theory in the
+   paper, and optionally add your model to the website, next to the paper's
+   results.
 
 ```
+ your model ──► run_simulations.py (ASE) ──► sims/  (or your own trajectories)
+                                                 │
+                                                 ▼
  your trajectories ──► compute_observables.py ──► observables/<name>/
                                                          │
     the paper's observables (reference_data/) ───► score_method.py ──► scores/
@@ -36,14 +48,19 @@ no mdtraj, MDAnalysis or compiler.
 pip install -r scripts/requirements.txt
 ```
 
-**Run** (from the repository root), with one trajectory file per replica:
+**Run** (from the repository root). If you don't have the simulations yet,
+step 0 runs them for you with the paper's protocol (needs ASE ≥ 3.23 and,
+for MACE models, `mace-torch`; see [step 1](#1-run-the-simulations)):
 
 ```sh
+# 0. (optional) your model -> the paper's simulations, in sims/
+python scripts/run_simulations.py --model my_model.model --device cuda
+
 # 1. trajectories -> observables (about 8 min per 250 ps replica and core)
 python scripts/compute_observables.py --name MyModel \
-    --frozen   frozen/run-*/traj.xyz \
-    --flexible flexible/run-*/traj.xyz \
-    --bulk     bulk/traj.xyz \
+    --frozen   sims/frozen/run-*/prod.xyz \
+    --flexible sims/flexible/run-*/prod.xyz \
+    --bulk     sims/bulk/run-*/prod.xyz \
     --dt 1 --bulk-dt 4 --jobs 6
 
 # 2. observables -> scores (seconds)
@@ -67,6 +84,57 @@ that your files are read correctly before the full run.
 
 ## 1. Run the simulations
 
+### The easy way: `run_simulations.py`
+
+Give it your model and it runs all three kinds of simulation with the paper's
+protocol (0.5 fs time step, Bussi thermostat at 300 K, 60 ps of equilibration;
+frozen or flexible sheet; see the table below), from the paper's starting
+structures. It writes exactly the files the next step reads:
+`sims/<system>/run-<i>/prod.xyz`, in extended XYZ with **positions, momenta and
+forces** at every saved frame (every 1 fs for graphene–water, 4 fs for bulk).
+So the VDOS, the VSFG and the friction all have what they need, with no
+conversion.
+
+```sh
+pip install "ase>=3.23" mace-torch          # mace-torch only for MACE models
+python scripts/run_simulations.py --model my_model.model --device cuda
+```
+
+Any other model that has an ASE calculator works through a small function of
+yours that returns it:
+
+```python
+# my_calc.py
+def make_calculator():
+    from my_package import MyCalculator
+    return MyCalculator("weights.pt", device="cuda")
+```
+```sh
+python scripts/run_simulations.py --calculator my_calc:make_calculator
+```
+
+| option | meaning |
+|---|---|
+| `--systems` | any of `frozen flexible bulk` (default: all three) |
+| `--runs` | which replicas, e.g. `--runs 3` (default: 1–12 for the graphene systems, 1 for bulk) |
+| `--out` | output directory (default `sims/`) |
+| `--scale 0.001` | shorten every stage by this factor: a quick check that your model and setup run |
+| `--device`, `--dtype` | for `--model` (default `cuda`, `float64`) |
+
+The output is `sims/<system>/run-<i>/prod.xyz` (plus `md.log`,
+`equilibrated.xyz`, and a `DONE` marker when finished; finished runs are
+skipped if you run the command again).
+
+**Cost.** At 0.5 fs, a graphene run is 620 000 MD steps (60 ps of
+equilibration and 250 ps of production) and the bulk run 720 000 (60 + 300 ps):
+25 simulations in all. They are independent, so run them in parallel, one per GPU
+or job, e.g. an array job with
+`--systems frozen --runs $SLURM_ARRAY_TASK_ID`. The production files are large
+(~30 GB per graphene replica, since every 1 fs is written); compute the
+observables (step 2) and then delete them if space is short.
+
+### The protocol, if you run the simulations yourself
+
 The six observables come from three kinds of simulation. Run each as several
 independent **replicas** (different initial velocities). Each replica is
 scored separately, and the error bars are the standard error across replicas,
@@ -75,9 +143,9 @@ paper.
 
 | simulation | gives | the paper's setup |
 |---|---|---|
-| water on a **frozen** graphene sheet | RDF, density, orientation, VDOS, VSFG | 156 H₂O on a 112-atom sheet at z = 7.5 Å; cell 17.290 × 17.112 × 34.41 Å; 300 K (CSVR thermostat, τ = 0.05 ps); 0.5 fs time step; 60 ps equilibration + 250 ps production; **frames every 1 fs, with velocities** |
+| water on a **frozen** graphene sheet | RDF, density, orientation, VDOS, VSFG | 156 H₂O on a 112-atom sheet at z = 7.5 Å; cell 17.290 × 17.112 × 34.41 Å; 300 K (CSVR thermostat, τ = 0.05 ps); 0.5 fs time step; 60 ps equilibration (25 ps at 330 K, then 35 ps at 300 K) + 250 ps production; **frames every 1 fs, with velocities** |
 | water on a **flexible** graphene sheet | friction | the same, with the sheet free to move; **frames every 1 fs, with forces** |
-| **bulk** water | the bulk half of the RDF and VDOS scores | 64 H₂O in a 12.42 Å cubic box; 300 K; 300 ps; frames every 4 fs, with velocities |
+| **bulk** water | the bulk half of the RDF and VDOS scores | 64 H₂O in a 12.42 Å cubic box; 0.5 fs time step; 60 ps equilibration (as above) + 300 ps production at 300 K; frames every 4 fs, with velocities |
 
 **Match this setup as closely as you can.** The scores compare whole curves,
 and the RDFs and density profiles are normalised by the full cell, so a
@@ -279,11 +347,13 @@ ones are computed.
 
 | | |
 |---|---|
+| `run_simulations.py` | step 1 (optional): your model → the paper's simulations, with ASE |
 | `compute_observables.py` | step 2: trajectories → observables |
 | `score_method.py` | step 3: observables → scores, and the website's input |
 | `requirements.txt` | the three Python packages needed |
 | `wgbench/` | the code behind them: XYZ reader (`xyzio.py`), observables (`observables.py`), reference data I/O (`reference.py`) |
 | `reference_data/reference_observables.npz` | the observables of the paper's 25 levels of theory, which your model is scored against |
+| `reference_data/initial_structures/` | starting structures: the 12 equilibrated RPA/QZ graphene–water configurations and the bulk-water box |
 | `reference_data/experimental_vsfg_wang2024.csv` | the measured HD-VSFG spectra (Wang et al., *Angew. Chem. Int. Ed.* **63**, e202319503 (2024)): frequency (cm⁻¹), air–water, air–graphene–water |
 | `validation/check_bundle.py` | checks that the reference data reproduce the website's scores; `--write` regenerates them after a change to the scoring |
 | `validation/validate_against_legacy.py` | maintainers: compares the observables with the paper's original analysis code |
