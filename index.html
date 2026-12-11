@@ -206,6 +206,15 @@ input[type=range]::-moz-range-thumb{
 .refnote{margin-top:10px;font-size:11.5px;line-height:1.5;color:var(--faint)}
 .refnote code{font-family:var(--font-num);font-size:10.5px;color:var(--muted)}
 .filedrop{margin-top:10px;font-size:11.5px;color:var(--muted)}
+/* scoring-metric switch: d (similarity, higher is better) or kappa (lower is better) */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.modes .chip{border-radius:3px;padding:6px 8px;text-align:center}
+.modenote{margin-top:10px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.modenote b{color:var(--ink-2);font-weight:600}
+.keff{display:flex;height:7px;margin:7px 0 3px;border-radius:1px;overflow:hidden}
+.keff span{display:block;height:100%}
+.kefflab{font-family:var(--font-num);font-size:9.5px;letter-spacing:.04em;color:var(--faint)}
+body.kappa .only-d, body:not(.kappa) .only-k{display:none}
 .filedrop label{
   display:inline-block;border:1px dashed var(--rule);border-radius:3px;padding:7px 10px;
   width:100%;text-align:center;cursor:pointer;color:var(--ink-2);
@@ -439,6 +448,15 @@ svg text{font-family:var(--font-num)}
           <input type="file" id="jsonfile" accept=".json,application/json">
         </div>
       </div>
+
+      <div class="block">
+        <div class="block-head">
+          <span class="block-title">Scoring metric</span>
+          <span class="block-note" id="modetag"></span>
+        </div>
+        <div class="modes" id="modes"></div>
+        <div class="modenote" id="modenote"></div>
+      </div>
     </div>
   </aside>
 
@@ -472,6 +490,19 @@ svg text{font-family:var(--font-num)}
       symmetric in the two arguments and bounded by 0 and 1, so no observable
       is scored on a scale of its own and swapping which level of theory plays
       the reference does not change the size of the disagreement.</p>
+      <p>The console can also switch every panel to the spread-normalised
+      score used in the SI,
+      <span class="eq">&kappa; = (1 &minus; d) / &sigma;<sub>d</sub></span>,
+      where &sigma;<sub>d</sub> is the standard deviation of that
+      observable's d across all XC approximations scored against the same
+      reference. &kappa; counts how many spreads of the field an
+      approximation sits away from the reference: 0 is the reference itself
+      and lower is better. Averaging &kappa; is the same as averaging d with
+      each observable reweighted by 1/&sigma;<sub>d</sub>, so it gives more
+      say to observables on which the approximations agree closely (RDF) and
+      less to those on which they scatter (orientation, friction). It also
+      depends on which approximations are in the pool and has no fixed upper
+      bound, which is why the paper uses d for its headline score.</p>
     </section>
 
     <!-- ===== fig 4c : overall score ===== -->
@@ -480,10 +511,12 @@ svg text{font-family:var(--font-num)}
       <div class="phead">
         <span class="plet">Fig. 4C</span>
         <div class="ptitle">
-          <h3>Overall Score</h3>
-          <p class="cap">Overall score for each XC approximation, obtained by
+          <h3><span class="only-d">Overall Score</span><span class="only-k">Overall &kappa;</span></h3>
+          <p class="cap"><span class="only-d">Overall score for each XC approximation, obtained by
           averaging over all individual observable scores and sorted from best
-          to worst. Hatching indicates the dispersion correction and error bars
+          to worst.</span><span class="only-k">Weighted mean &kappa; for each XC
+          approximation, sorted from best (smallest &kappa;, left) to worst. The
+          reference sits at &kappa; = 0.</span> Hatching indicates the dispersion correction and error bars
           give the propagated standard error.</p>
         </div>
         <div class="ptools" id="overalltools"></div>
@@ -500,13 +533,21 @@ svg text{font-family:var(--font-num)}
       <div class="phead">
         <span class="plet">Fig. 4D</span>
         <div class="ptitle">
-          <h3>Structure and Dynamics Scores</h3>
-          <p class="cap">Dynamics score plotted against structure score for all
+          <h3><span class="only-d">Structure and Dynamics Scores</span><span class="only-k">Structure and Dynamics &kappa;</span></h3>
+          <p class="cap"><span class="only-d">Dynamics score plotted against structure score for all
           XC approximations considered, each averaged over the observables
           assigned to that group in the console. Marker shape indicates the
           functional family. Most functionals fall below the diagonal,
           indicating that a faithful description of interfacial dynamics is
-          generally harder to achieve than one of interfacial structure.</p>
+          generally harder to achieve than one of interfacial structure.</span><span class="only-k">Dynamics &kappa;
+          plotted against structure &kappa;, each averaged over the observables
+          assigned to that group in the console. Both axes are reversed so
+          that, as for the score, the best approximations sit at the top right
+          and the reference at the corner. Marker shape indicates the
+          functional family. Because &kappa; measures each observable against
+          the spread of the field, the diagonal here compares how an
+          approximation ranks within the field for structure and for dynamics,
+          not their absolute accuracy.</span></p>
         </div>
         <div class="ptools" id="scattertools"></div>
       </div>
@@ -521,10 +562,10 @@ svg text{font-family:var(--font-num)}
       <div class="phead">
         <span class="plet">Fig. 4B</span>
         <div class="ptitle">
-          <h3>Individual Scores</h3>
-          <p class="cap">Individual scores for representative XC
+          <h3><span class="only-d">Individual Scores</span><span class="only-k">Individual &kappa;</span></h3>
+          <p class="cap">Individual <span class="only-d">scores</span><span class="only-k">&kappa; values</span> for representative XC
           approximations, grouped by family and decomposed by observable. Bar
-          height gives the score and bar width gives the weight assigned to
+          height gives the <span class="only-d">score</span><span class="only-k">&kappa; (lower is better)</span> and bar width gives the weight assigned to
           that observable, so an observable at zero weight collapses to a
           hairline.</p>
         </div>
@@ -542,18 +583,19 @@ svg text{font-family:var(--font-num)}
         <span class="plet">Fig. S11</span>
         <div class="ptitle">
           <h3>Full Breakdown</h3>
-          <p class="cap">Heatmap of individual scores for every XC
+          <p class="cap">Heatmap of individual <span class="only-d">scores</span><span class="only-k">&kappa; values (darker is better)</span> for every XC
           approximation considered, together with the group mean for each
-          category. Rows are sorted by overall score. Column headers carry the
+          category. Rows are sorted by overall <span class="only-d">score</span><span class="only-k">&kappa;</span>. Column headers carry the
           current weight, and <b>Δ</b> gives how many places an XC
-          approximation has moved relative to equal weighting.</p>
+          approximation has moved relative to the paper's ranking (equal
+          weighting<span class="only-k">, scored with d</span>).</p>
         </div>
         <div class="ptools" id="tabletools"></div>
       </div>
       <div class="swipehint">swipe sideways to see the whole table &rarr;</div>
       <div class="tablewrap"><table id="tbl"></table></div>
       <div class="cbar">
-        <span>Score&nbsp;[%]</span>
+        <span class="only-d">Score&nbsp;[%]</span><span class="only-k">&kappa;</span>
         <div class="ramp" id="ramp"></div>
         <span id="ramplo">50</span><span>to</span><span id="ramphi">100</span>
       </div>
@@ -568,7 +610,9 @@ svg text{font-family:var(--font-num)}
       interface, with <span class="refname">RPA/QZ</span> as the reference.
       Weights are normalised, so the overall score stays on the same 0 to 100
       scale whatever the sliders read, and an observable at zero weight also
-      drops out of its group mean.</p>
+      drops out of its group mean. With &kappa; selected, &sigma;<sub>d</sub>
+      is recomputed from the approximations on the page for whichever
+      reference is active.</p>
     </footer>
   </main>
 </div>
@@ -582,7 +626,7 @@ svg text{font-family:var(--font-num)}
    straight from disk; replaced wholesale when another reference is picked, or
    when a scores.json is loaded by hand.
    ========================================================================= */
-const BASELINE = {"schema":"solliq-scores/1","reference":{"id":"RPA-QZ","display":"RPA/QZ","note":"Reference by construction; pinned at 100."},"provenance":{"source":"benchmark_all_references.py, read back from benchmark_all_references","generated":"2026-12-08","system":"19A","n_tag":"n100","graphene":"frozen","reference_kind":"rpa","orientation_weighting":{"weight_source":"ref","min_frac":0.0,"weight_power":1.0,"x_max":11.0},"interf_root":"17_FINAL_PROD_out","bulk_root":"12_analyse_final_prods","scoring_dirs":{},"preferred_metric_per_dir":{"rdf":"combined","density":"density_and_ratio","orientation":"water","vdos":"combined","sfg":"combined","friction":"combined"},"sem_is_exact":true,"sem_note":"Standard errors are the per-observable values the scoring wrote out, propagated in quadrature under the chosen weights. They are per-observable, so they no longer share one value the way the hand-transcribed baseline did.","excluded":["PBE-DRSLL","SCAN"],"inline_note":"Sub-metric breakdowns are dropped from the inline copy; data/scores_RPA-QZ.json carries them."},"metrics":[{"id":"rdf","label":"RDF","color":"#9ad83c","group":"structure","detail":"Radial distribution functions among the liquid atoms, evaluated in bulk water and in interfacial water and averaged over the O-O, O-H and H-H species pairs."},{"id":"density","label":"Density","color":"#47c06e","group":"structure","detail":"Density profiles of the liquid at the interface, including the wetting proxy rho2/rho1."},{"id":"orientation","label":"Orientation","color":"#1ea087","group":"structure","detail":"Orientational profiles of the liquid as a function of distance from the surface, compared out to 11 Å from the sheet, with every bin weighted by the water population N(z) sitting in it, so the sparse regions cannot outvote the water that is actually there."},{"id":"vdos","label":"VDOS","color":"#267f8e","group":"dynamics","detail":"Vibrational density of states, evaluated in bulk water and in interfacial water."},{"id":"sfg","label":"VSFG","color":"#355c8c","group":"dynamics","detail":"VSFG spectra for the graphene-water and air-water interfaces, scored on the hydrogen-bonded and dangling O-H peak positions, their intensity ratio and the width of the hydrogen-bonded band."},{"id":"friction","label":"Friction","color":"#45347f","group":"dynamics","detail":"Solid-liquid friction, scored on the static force fluctuations ⟨F²⟩ on the sheet (the static part of the friction coefficient) and on the full Green-Kubo running integral λ(τ), which carries the friction coefficient itself."}],"families":[{"id":"RPA","marker":"star"},{"id":"Hybrids","marker":"diamond"},{"id":"Meta-GGAs","marker":"square"},{"id":"GGAs","marker":"circle"}],"dispersion_hatches":{"none":"","D3-0":"fwd","D3-BJ":"back","D3m-BJ":"back","D4":"fwd-dense","DRSLL":"horiz","rVV10":"horiz"},"panel_groups":[{"label":"Hybrids","members":["HSE06-D3-0","B3LYP-D3-0","revPBE0-D3-0"]},{"label":"Meta-GGAs","members":["M06L-D3-0","r2SCAN-D4","r2SCAN-D3-BJ","r2SCAN"]},{"label":"Meta-GGAs","members":["B97M-rV"]},{"label":"GGAs","members":["revPBE-D4","revPBE-D3-0","PBE-D3-BJ","PBE-rVV10","BLYP-D3-BJ","optB88-DRSLL"]}],"available_references":[{"id":"RPA-QZ","display":"RPA/QZ","status":"loaded"},{"id":"RPA","display":"RPA/TZ","file":"data/scores_RPA.json","status":"available"},{"id":"HSE06-D3-0","display":"HSE06-D3(0)","file":"data/scores_HSE06-D3-0.json","status":"available"},{"id":"B3LYP-D3-0","display":"B3LYP-D3(0)","file":"data/scores_B3LYP-D3-0.json","status":"available"},{"id":"revPBE0-D3-0","display":"revPBE0-D3(0)","file":"data/scores_revPBE0-D3-0.json","status":"available"},{"id":"M06L-D3-0","display":"M06-L-D3(0)","file":"data/scores_M06L-D3-0.json","status":"available"},{"id":"r2SCAN-D4","display":"r2SCAN-D4","file":"data/scores_r2SCAN-D4.json","status":"available"},{"id":"r2SCAN-D3-BJ","display":"r2SCAN-D3(BJ)","file":"data/scores_r2SCAN-D3-BJ.json","status":"available"},{"id":"r2SCAN","display":"r2SCAN","file":"data/scores_r2SCAN.json","status":"available"},{"id":"B97M-rV","display":"B97M-rV","file":"data/scores_B97M-rV.json","status":"available"},{"id":"revPBE-D4","display":"revPBE-D4","file":"data/scores_revPBE-D4.json","status":"available"},{"id":"revPBE-D3-BJ","display":"revPBE-D3(BJ)","file":"data/scores_revPBE-D3-BJ.json","status":"available"},{"id":"revPBE-D3-0","display":"revPBE-D3(0)","file":"data/scores_revPBE-D3-0.json","status":"available"},{"id":"revPBE-DRSLL","display":"revPBE-DRSLL","file":"data/scores_revPBE-DRSLL.json","status":"available"},{"id":"revPBE-rVV10","display":"revPBE-rVV10","file":"data/scores_revPBE-rVV10.json","status":"available"},{"id":"PBE-D4","display":"PBE-D4","file":"data/scores_PBE-D4.json","status":"available"},{"id":"PBE-D3-BJ","display":"PBE-D3(BJ)","file":"data/scores_PBE-D3-BJ.json","status":"available"},{"id":"PBE-D3m-BJ","display":"PBE-D3M(BJ)","file":"data/scores_PBE-D3m-BJ.json","status":"available"},{"id":"PBE-D3-0","display":"PBE-D3(0)","file":"data/scores_PBE-D3-0.json","status":"available"},{"id":"PBE-rVV10","display":"PBE-rVV10","file":"data/scores_PBE-rVV10.json","status":"available"},{"id":"BLYP-D4","display":"BLYP-D4","file":"data/scores_BLYP-D4.json","status":"available"},{"id":"BLYP-D3-BJ","display":"BLYP-D3(BJ)","file":"data/scores_BLYP-D3-BJ.json","status":"available"},{"id":"BLYP-D3-0","display":"BLYP-D3(0)","file":"data/scores_BLYP-D3-0.json","status":"available"},{"id":"optB88-DRSLL","display":"optB88-vdW","file":"data/scores_optB88-DRSLL.json","status":"available"},{"id":"Experimental","display":"Experiment (VSFG)","file":"data/scores_Experimental.json","status":"available","metrics":["sfg"]}],"functionals":[{"id":"B3LYP-D3-0","display":"B3LYP-D3(0)","color":"#b22222","family":"Hybrids","dispersion":"D3-0","d":{"rdf":0.956013,"density":0.932579,"orientation":0.752123,"vdos":0.880394,"sfg":0.82092,"friction":0.888243},"sem":{"rdf":6.1e-05,"density":0.002208,"orientation":0.011424,"vdos":0.000182,"sfg":0.002133,"friction":0.002559},"kappa":{"rdf":1.0505,"density":1.1433,"orientation":1.756,"vdos":1.2617,"sfg":3.0984,"friction":0.7649},"sem_is_estimated":false,"overall_equal_weight":87.1712},{"id":"B97M-rV","display":"B97M-rV","color":"#3f007d","family":"Meta-GGAs","dispersion":"rVV10","d":{"rdf":0.946693,"density":0.862115,"orientation":0.662203,"vdos":0.918502,"sfg":0.795558,"friction":0.854209},"sem":{"rdf":5.1e-05,"density":0.00182,"orientation":0.009293,"vdos":0.000214,"sfg":0.001153,"friction":0.00257},"kappa":{"rdf":1.2731,"density":2.3382,"orientation":2.393,"vdos":0.8597,"sfg":3.5372,"friction":0.9978},"sem_is_estimated":false,"overall_equal_weight":83.988},{"id":"BLYP-D3-0","display":"BLYP-D3(0)","color":"#d94801","family":"GGAs","dispersion":"D3-0","d":{"rdf":0.930115,"density":0.874928,"orientation":0.698211,"vdos":0.794974,"sfg":0.851316,"friction":0.710911},"sem":{"rdf":9e-05,"density":0.002727,"orientation":0.008056,"vdos":0.000334,"sfg":0.002062,"friction":0.003106},"kappa":{"rdf":1.669,"density":2.1209,"orientation":2.1379,"vdos":2.1628,"sfg":2.5725,"friction":1.9785},"sem_is_estimated":false,"overall_equal_weight":81.00758333333333},{"id":"BLYP-D3-BJ","display":"BLYP-D3(BJ)","color":"#a63603","family":"GGAs","dispersion":"D3-BJ","d":{"rdf":0.896446,"density":0.963774,"orientation":0.633972,"vdos":0.71993,"sfg":0.868838,"friction":0.810796},"sem":{"rdf":0.000192,"density":0.005884,"orientation":0.032733,"vdos":0.00045,"sfg":0.002569,"friction":0.003347},"kappa":{"rdf":2.4731,"density":0.6143,"orientation":2.593,"vdos":2.9544,"sfg":2.2693,"friction":1.2949},"sem_is_estimated":false,"overall_equal_weight":81.5626},{"id":"BLYP-D4","display":"BLYP-D4","color":"#7f2704","family":"GGAs","dispersion":"D4","d":{"rdf":0.907311,"density":0.971663,"orientation":0.547749,"vdos":0.704797,"sfg":0.87567,"friction":0.826201},"sem":{"rdf":0.000601,"density":0.005406,"orientation":0.021816,"vdos":0.001135,"sfg":0.0036,"friction":0.003127},"kappa":{"rdf":2.2136,"density":0.4805,"orientation":3.2038,"vdos":3.1141,"sfg":2.1511,"friction":1.1895},"sem_is_estimated":false,"overall_equal_weight":80.55651666666667},{"id":"HSE06-D3-0","display":"HSE06-D3(0)","color":"#8c1d18","family":"Hybrids","dispersion":"D3-0","d":{"rdf":0.917257,"density":0.972529,"orientation":0.543739,"vdos":0.809082,"sfg":0.688216,"friction":0.882646},"sem":{"rdf":0.000175,"density":0.004889,"orientation":0.0182,"vdos":0.000325,"sfg":0.002533,"friction":0.002722},"kappa":{"rdf":1.9761,"density":0.4659,"orientation":3.2322,"vdos":2.014,"sfg":5.3944,"friction":0.8032},"sem_is_estimated":false,"overall_equal_weight":80.22448333333334},{"id":"M06L-D3-0","display":"M06-L-D3(0)","color":"#6a1b9a","family":"Meta-GGAs","dispersion":"D3-0","d":{"rdf":0.932791,"density":0.800763,"orientation":0.607135,"vdos":0.922202,"sfg":0.787115,"friction":0.682716},"sem":{"rdf":4.7e-05,"density":0.001739,"orientation":0.006086,"vdos":0.000186,"sfg":0.002018,"friction":0.002549},"kappa":{"rdf":1.6051,"density":3.3786,"orientation":2.7831,"vdos":0.8207,"sfg":3.6833,"friction":2.1715},"sem_is_estimated":false,"overall_equal_weight":78.8787},{"id":"PBE-D3-0","display":"PBE-D3(0)","color":"#41ab5d","family":"GGAs","dispersion":"D3-0","d":{"rdf":0.852191,"density":0.935103,"orientation":0.465997,"vdos":0.656539,"sfg":0.84005,"friction":0.888858},"sem":{"rdf":0.000312,"density":0.007493,"orientation":0.019685,"vdos":0.000577,"sfg":0.002412,"friction":0.002719},"kappa":{"rdf":3.53,"density":1.1005,"orientation":3.783,"vdos":3.6231,"sfg":2.7674,"friction":0.7606},"sem_is_estimated":false,"overall_equal_weight":77.3123},{"id":"PBE-D3-BJ","display":"PBE-D3(BJ)","color":"#006d2c","family":"GGAs","dispersion":"D3-BJ","d":{"rdf":0.844651,"density":0.920925,"orientation":0.362889,"vdos":0.644277,"sfg":0.818531,"friction":0.923518},"sem":{"rdf":0.000333,"density":0.009052,"orientation":0.02425,"vdos":0.000832,"sfg":0.00344,"friction":0.003596},"kappa":{"rdf":3.7101,"density":1.3409,"orientation":4.5134,"vdos":3.7525,"sfg":3.1397,"friction":0.5234},"sem_is_estimated":false,"overall_equal_weight":75.24651666666666},{"id":"PBE-D3m-BJ","display":"PBE-D3M(BJ)","color":"#238b45","family":"GGAs","dispersion":"D3m-BJ","d":{"rdf":0.847849,"density":0.931162,"orientation":0.28901,"vdos":0.645825,"sfg":0.820732,"friction":0.93143},"sem":{"rdf":0.000203,"density":0.011388,"orientation":0.024764,"vdos":0.000434,"sfg":0.005528,"friction":0.004872},"kappa":{"rdf":3.6337,"density":1.1673,"orientation":5.0368,"vdos":3.7361,"sfg":3.1016,"friction":0.4693},"sem_is_estimated":false,"overall_equal_weight":74.43346666666666},{"id":"PBE-D4","display":"PBE-D4","color":"#00441b","family":"GGAs","dispersion":"D4","d":{"rdf":0.87714,"density":0.911893,"orientation":0.347527,"vdos":0.657587,"sfg":0.83788,"friction":0.907901},"sem":{"rdf":0.000698,"density":0.008714,"orientation":0.040863,"vdos":0.001655,"sfg":0.004374,"friction":0.00349},"kappa":{"rdf":2.9342,"density":1.4941,"orientation":4.6222,"vdos":3.6121,"sfg":2.805,"friction":0.6303},"sem_is_estimated":false,"overall_equal_weight":75.66546666666666},{"id":"PBE-rVV10","display":"PBE-rVV10","color":"#c7e9c0","family":"GGAs","dispersion":"rVV10","d":{"rdf":0.849676,"density":0.902313,"orientation":0.481372,"vdos":0.653026,"sfg":0.806546,"friction":0.750651},"sem":{"rdf":0.000206,"density":0.009152,"orientation":0.022868,"vdos":0.000445,"sfg":0.003606,"friction":0.004224},"kappa":{"rdf":3.5901,"density":1.6566,"orientation":3.674,"vdos":3.6602,"sfg":3.3471,"friction":1.7065},"sem_is_estimated":false,"overall_equal_weight":74.05973333333333},{"id":"RPA","display":"RPA/TZ","color":"#8a8a8a","family":"RPA","dispersion":"none","d":{"rdf":0.962768,"density":0.944893,"orientation":0.803048,"vdos":0.894468,"sfg":0.903156,"friction":0.839277},"sem":{"rdf":6.6e-05,"density":0.00223,"orientation":0.015061,"vdos":0.000133,"sfg":0.002453,"friction":0.002431},"kappa":{"rdf":0.8892,"density":0.9345,"orientation":1.3952,"vdos":1.1132,"sfg":1.6756,"friction":1.1},"sem_is_estimated":false,"overall_equal_weight":89.12683333333334},{"id":"optB88-DRSLL","display":"optB88-vdW","color":"#3182bd","family":"GGAs","dispersion":"DRSLL","d":{"rdf":0.903246,"density":0.855535,"orientation":0.620788,"vdos":0.76105,"sfg":0.826313,"friction":0.808577},"sem":{"rdf":6.3e-05,"density":0.002275,"orientation":0.009508,"vdos":0.000242,"sfg":0.002286,"friction":0.003073},"kappa":{"rdf":2.3107,"density":2.4498,"orientation":2.6864,"vdos":2.5206,"sfg":3.0051,"friction":1.3101},"sem_is_estimated":false,"overall_equal_weight":79.59181666666666},{"id":"r2SCAN","display":"r2SCAN","color":"#c5cae9","family":"Meta-GGAs","dispersion":"none","d":{"rdf":0.931006,"density":0.936089,"orientation":0.599336,"vdos":0.831996,"sfg":0.801894,"friction":0.92726},"sem":{"rdf":7.7e-05,"density":0.00411,"orientation":0.014844,"vdos":0.000223,"sfg":0.002919,"friction":0.003032},"kappa":{"rdf":1.6477,"density":1.0838,"orientation":2.8384,"vdos":1.7723,"sfg":3.4276,"friction":0.4978},"sem_is_estimated":false,"overall_equal_weight":83.79301666666666},{"id":"r2SCAN-D3-BJ","display":"r2SCAN-D3(BJ)","color":"#9fa8da","family":"Meta-GGAs","dispersion":"D3-BJ","d":{"rdf":0.911322,"density":0.870123,"orientation":0.714806,"vdos":0.817052,"sfg":0.763751,"friction":0.65829},"sem":{"rdf":0.000131,"density":0.001993,"orientation":0.010076,"vdos":0.000454,"sfg":0.001641,"friction":0.0028},"kappa":{"rdf":2.1178,"density":2.2024,"orientation":2.0204,"vdos":1.9299,"sfg":4.0875,"friction":2.3386},"sem_is_estimated":false,"overall_equal_weight":78.9224},{"id":"r2SCAN-D4","display":"r2SCAN-D4","color":"#5e60ce","family":"Meta-GGAs","dispersion":"D4","d":{"rdf":0.91275,"density":0.878574,"orientation":0.69692,"vdos":0.813565,"sfg":0.761478,"friction":0.706723},"sem":{"rdf":0.000103,"density":0.003011,"orientation":0.013077,"vdos":0.000319,"sfg":0.002321,"friction":0.002704},"kappa":{"rdf":2.0837,"density":2.0591,"orientation":2.1471,"vdos":1.9667,"sfg":4.1268,"friction":2.0072},"sem_is_estimated":false,"overall_equal_weight":79.50016666666667},{"id":"revPBE-D3-0","display":"revPBE-D3(0)","color":"#2171b5","family":"GGAs","dispersion":"D3-0","d":{"rdf":0.961973,"density":0.949265,"orientation":0.680889,"vdos":0.852681,"sfg":0.849512,"friction":0.857876},"sem":{"rdf":6.4e-05,"density":0.002548,"orientation":0.01308,"vdos":0.000163,"sfg":0.001531,"friction":0.002535},"kappa":{"rdf":0.9082,"density":0.8603,"orientation":2.2606,"vdos":1.554,"sfg":2.6037,"friction":0.9727},"sem_is_estimated":false,"overall_equal_weight":85.86993333333334},{"id":"revPBE-D3-BJ","display":"revPBE-D3(BJ)","color":"#08519c","family":"GGAs","dispersion":"D3-BJ","d":{"rdf":0.925011,"density":0.980016,"orientation":0.594046,"vdos":0.78839,"sfg":0.856254,"friction":0.97774},"sem":{"rdf":0.000111,"density":0.003009,"orientation":0.024005,"vdos":0.00026,"sfg":0.002685,"friction":0.002384},"kappa":{"rdf":1.7909,"density":0.3389,"orientation":2.8758,"vdos":2.2322,"sfg":2.487,"friction":0.1523},"sem_is_estimated":false,"overall_equal_weight":85.35761666666667},{"id":"revPBE-D4","display":"revPBE-D4","color":"#08306b","family":"GGAs","dispersion":"D4","d":{"rdf":0.91783,"density":0.96984,"orientation":0.517047,"vdos":0.750466,"sfg":0.863637,"friction":0.892099},"sem":{"rdf":0.000402,"density":0.003612,"orientation":0.02491,"vdos":0.00094,"sfg":0.002495,"friction":0.002485},"kappa":{"rdf":1.9624,"density":0.5115,"orientation":3.4213,"vdos":2.6323,"sfg":2.3593,"friction":0.7385},"sem_is_estimated":false,"overall_equal_weight":81.84865},{"id":"revPBE-DRSLL","display":"revPBE-DRSLL","color":"#6baed6","family":"GGAs","dispersion":"DRSLL","d":{"rdf":0.887086,"density":0.855751,"orientation":0.707433,"vdos":0.738019,"sfg":0.806816,"friction":0.668912},"sem":{"rdf":4.7e-05,"density":0.00272,"orientation":0.017741,"vdos":0.000203,"sfg":0.002631,"friction":0.002572},"kappa":{"rdf":2.6967,"density":2.4462,"orientation":2.0726,"vdos":2.7636,"sfg":3.3424,"friction":2.2659},"sem_is_estimated":false,"overall_equal_weight":77.73361666666668},{"id":"revPBE-rVV10","display":"revPBE-rVV10","color":"#c6dbef","family":"GGAs","dispersion":"rVV10","d":{"rdf":0.908273,"density":0.902397,"orientation":0.527378,"vdos":0.77371,"sfg":0.869932,"friction":0.56031},"sem":{"rdf":0.00024,"density":0.003222,"orientation":0.015256,"vdos":0.000536,"sfg":0.002541,"friction":0.002045},"kappa":{"rdf":2.1907,"density":1.6551,"orientation":3.3481,"vdos":2.3871,"sfg":2.2504,"friction":3.0092},"sem_is_estimated":false,"overall_equal_weight":75.7},{"id":"revPBE0-D3-0","display":"revPBE0-D3(0)","color":"#e34a33","family":"Hybrids","dispersion":"D3-0","d":{"rdf":0.982659,"density":0.96803,"orientation":0.64763,"vdos":0.913136,"sfg":0.681326,"friction":0.799252},"sem":{"rdf":6.4e-05,"density":0.001984,"orientation":0.010767,"vdos":0.000104,"sfg":0.001422,"friction":0.002275},"kappa":{"rdf":0.4141,"density":0.5421,"orientation":2.4962,"vdos":0.9163,"sfg":5.5136,"friction":1.3739},"sem_is_estimated":false,"overall_equal_weight":83.20055}]};
+const BASELINE = {"schema":"solliq-scores/1","reference":{"id":"RPA-QZ","display":"RPA/QZ","note":"Reference by construction; pinned at 100."},"provenance":{"source":"benchmark_all_references.py, read back from benchmark_all_references","generated":"2026-12-11","system":"19A","n_tag":"n100","graphene":"frozen","reference_kind":"rpa","orientation_weighting":{"weight_source":"ref","min_frac":0.0,"weight_power":1.0,"x_max":11.0},"interf_root":"17_FINAL_PROD_out","bulk_root":"12_analyse_final_prods","scoring_dirs":{},"preferred_metric_per_dir":{"rdf":"combined","density":"density_and_ratio","orientation":"water","vdos":"combined","sfg":"combined","friction":"combined"},"sem_is_exact":true,"sem_note":"Standard errors are the per-observable values the scoring wrote out, propagated in quadrature under the chosen weights. They are per-observable, so they no longer share one value the way the hand-transcribed baseline did.","excluded":["PBE-DRSLL","SCAN"],"inline_note":"Sub-metric breakdowns are dropped from the inline copy; data/scores_RPA-QZ.json carries them."},"metrics":[{"id":"rdf","label":"RDF","color":"#9ad83c","group":"structure","detail":"Radial distribution functions among the liquid atoms, evaluated in bulk water and in interfacial water and averaged over the O-O, O-H and H-H species pairs."},{"id":"density","label":"Density","color":"#47c06e","group":"structure","detail":"Density profiles of the liquid at the interface, including the wetting proxy rho2/rho1."},{"id":"orientation","label":"Orientation","color":"#1ea087","group":"structure","detail":"Orientational profiles of the liquid as a function of distance from the surface, compared out to 11 Å from the sheet, with every bin weighted by the water population N(z) sitting in it, so the sparse regions cannot outvote the water that is actually there."},{"id":"vdos","label":"VDOS","color":"#267f8e","group":"dynamics","detail":"Vibrational density of states, evaluated in bulk water and in interfacial water."},{"id":"sfg","label":"VSFG","color":"#355c8c","group":"dynamics","detail":"VSFG spectra for the graphene-water and air-water interfaces, scored on the hydrogen-bonded and dangling O-H peak positions, their intensity ratio and the width of the hydrogen-bonded band."},{"id":"friction","label":"Friction","color":"#45347f","group":"dynamics","detail":"Solid-liquid friction, scored on the static force fluctuations ⟨F²⟩ on the sheet (the static part of the friction coefficient) and on the full Green-Kubo running integral λ(τ), which carries the friction coefficient itself."}],"families":[{"id":"RPA","marker":"star"},{"id":"Hybrids","marker":"diamond"},{"id":"Meta-GGAs","marker":"square"},{"id":"GGAs","marker":"circle"}],"dispersion_hatches":{"none":"","D3-0":"fwd","D3-BJ":"back","D3m-BJ":"back","D4":"fwd-dense","DRSLL":"horiz","rVV10":"horiz"},"panel_groups":[{"label":"Hybrids","members":["HSE06-D3-0","B3LYP-D3-0","revPBE0-D3-0"]},{"label":"Meta-GGAs","members":["M06L-D3-0","r2SCAN-D4","r2SCAN-D3-BJ","r2SCAN"]},{"label":"Meta-GGAs","members":["B97M-rV"]},{"label":"GGAs","members":["revPBE-D4","revPBE-D3-0","PBE-D3-BJ","PBE-rVV10","BLYP-D3-BJ","optB88-DRSLL"]}],"available_references":[{"id":"RPA-QZ","display":"RPA/QZ","status":"loaded"},{"id":"RPA","display":"RPA/TZ","file":"data/scores_RPA.json","status":"available"},{"id":"HSE06-D3-0","display":"HSE06-D3(0)","file":"data/scores_HSE06-D3-0.json","status":"available"},{"id":"B3LYP-D3-0","display":"B3LYP-D3(0)","file":"data/scores_B3LYP-D3-0.json","status":"available"},{"id":"revPBE0-D3-0","display":"revPBE0-D3(0)","file":"data/scores_revPBE0-D3-0.json","status":"available"},{"id":"M06L-D3-0","display":"M06-L-D3(0)","file":"data/scores_M06L-D3-0.json","status":"available"},{"id":"r2SCAN-D4","display":"r2SCAN-D4","file":"data/scores_r2SCAN-D4.json","status":"available"},{"id":"r2SCAN-D3-BJ","display":"r2SCAN-D3(BJ)","file":"data/scores_r2SCAN-D3-BJ.json","status":"available"},{"id":"r2SCAN","display":"r2SCAN","file":"data/scores_r2SCAN.json","status":"available"},{"id":"B97M-rV","display":"B97M-rV","file":"data/scores_B97M-rV.json","status":"available"},{"id":"revPBE-D4","display":"revPBE-D4","file":"data/scores_revPBE-D4.json","status":"available"},{"id":"revPBE-D3-BJ","display":"revPBE-D3(BJ)","file":"data/scores_revPBE-D3-BJ.json","status":"available"},{"id":"revPBE-D3-0","display":"revPBE-D3(0)","file":"data/scores_revPBE-D3-0.json","status":"available"},{"id":"revPBE-DRSLL","display":"revPBE-DRSLL","file":"data/scores_revPBE-DRSLL.json","status":"available"},{"id":"revPBE-rVV10","display":"revPBE-rVV10","file":"data/scores_revPBE-rVV10.json","status":"available"},{"id":"PBE-D4","display":"PBE-D4","file":"data/scores_PBE-D4.json","status":"available"},{"id":"PBE-D3-BJ","display":"PBE-D3(BJ)","file":"data/scores_PBE-D3-BJ.json","status":"available"},{"id":"PBE-D3m-BJ","display":"PBE-D3M(BJ)","file":"data/scores_PBE-D3m-BJ.json","status":"available"},{"id":"PBE-D3-0","display":"PBE-D3(0)","file":"data/scores_PBE-D3-0.json","status":"available"},{"id":"PBE-rVV10","display":"PBE-rVV10","file":"data/scores_PBE-rVV10.json","status":"available"},{"id":"BLYP-D4","display":"BLYP-D4","file":"data/scores_BLYP-D4.json","status":"available"},{"id":"BLYP-D3-BJ","display":"BLYP-D3(BJ)","file":"data/scores_BLYP-D3-BJ.json","status":"available"},{"id":"BLYP-D3-0","display":"BLYP-D3(0)","file":"data/scores_BLYP-D3-0.json","status":"available"},{"id":"optB88-DRSLL","display":"optB88-vdW","file":"data/scores_optB88-DRSLL.json","status":"available"},{"id":"Experimental","display":"Experiment (VSFG)","file":"data/scores_Experimental.json","status":"available","metrics":["sfg"]}],"functionals":[{"id":"B3LYP-D3-0","display":"B3LYP-D3(0)","color":"#b22222","family":"Hybrids","dispersion":"D3-0","d":{"rdf":0.956013,"density":0.932579,"orientation":0.752123,"vdos":0.880394,"sfg":0.82092,"friction":0.888243},"sem":{"rdf":6.1e-05,"density":0.002208,"orientation":0.011424,"vdos":0.000182,"sfg":0.002133,"friction":0.002559},"kappa":{"rdf":1.0505,"density":1.1433,"orientation":1.756,"vdos":1.2617,"sfg":3.0984,"friction":0.7649},"sem_is_estimated":false,"overall_equal_weight":87.1712},{"id":"B97M-rV","display":"B97M-rV","color":"#3f007d","family":"Meta-GGAs","dispersion":"rVV10","d":{"rdf":0.946693,"density":0.862115,"orientation":0.662203,"vdos":0.918502,"sfg":0.795558,"friction":0.854209},"sem":{"rdf":5.1e-05,"density":0.00182,"orientation":0.009293,"vdos":0.000214,"sfg":0.001153,"friction":0.00257},"kappa":{"rdf":1.2731,"density":2.3382,"orientation":2.393,"vdos":0.8597,"sfg":3.5372,"friction":0.9978},"sem_is_estimated":false,"overall_equal_weight":83.988},{"id":"BLYP-D3-0","display":"BLYP-D3(0)","color":"#d94801","family":"GGAs","dispersion":"D3-0","d":{"rdf":0.930115,"density":0.874928,"orientation":0.698211,"vdos":0.794974,"sfg":0.851316,"friction":0.710911},"sem":{"rdf":9e-05,"density":0.002727,"orientation":0.008056,"vdos":0.000334,"sfg":0.002062,"friction":0.003106},"kappa":{"rdf":1.669,"density":2.1209,"orientation":2.1379,"vdos":2.1628,"sfg":2.5725,"friction":1.9785},"sem_is_estimated":false,"overall_equal_weight":81.00758333333333},{"id":"BLYP-D3-BJ","display":"BLYP-D3(BJ)","color":"#a63603","family":"GGAs","dispersion":"D3-BJ","d":{"rdf":0.896446,"density":0.963774,"orientation":0.633972,"vdos":0.71993,"sfg":0.868838,"friction":0.810796},"sem":{"rdf":0.000192,"density":0.005884,"orientation":0.032733,"vdos":0.00045,"sfg":0.002569,"friction":0.003347},"kappa":{"rdf":2.4731,"density":0.6143,"orientation":2.593,"vdos":2.9544,"sfg":2.2693,"friction":1.2949},"sem_is_estimated":false,"overall_equal_weight":81.5626},{"id":"BLYP-D4","display":"BLYP-D4","color":"#7f2704","family":"GGAs","dispersion":"D4","d":{"rdf":0.907311,"density":0.971663,"orientation":0.547749,"vdos":0.704797,"sfg":0.87567,"friction":0.826201},"sem":{"rdf":0.000601,"density":0.005406,"orientation":0.021816,"vdos":0.001135,"sfg":0.0036,"friction":0.003127},"kappa":{"rdf":2.2136,"density":0.4805,"orientation":3.2038,"vdos":3.1141,"sfg":2.1511,"friction":1.1895},"sem_is_estimated":false,"overall_equal_weight":80.55651666666667},{"id":"HSE06-D3-0","display":"HSE06-D3(0)","color":"#8c1d18","family":"Hybrids","dispersion":"D3-0","d":{"rdf":0.917257,"density":0.972529,"orientation":0.543739,"vdos":0.809082,"sfg":0.688216,"friction":0.882646},"sem":{"rdf":0.000175,"density":0.004889,"orientation":0.0182,"vdos":0.000325,"sfg":0.002533,"friction":0.002722},"kappa":{"rdf":1.9761,"density":0.4659,"orientation":3.2322,"vdos":2.014,"sfg":5.3944,"friction":0.8032},"sem_is_estimated":false,"overall_equal_weight":80.22448333333334},{"id":"M06L-D3-0","display":"M06-L-D3(0)","color":"#6a1b9a","family":"Meta-GGAs","dispersion":"D3-0","d":{"rdf":0.932791,"density":0.800763,"orientation":0.607135,"vdos":0.922202,"sfg":0.787115,"friction":0.682716},"sem":{"rdf":4.7e-05,"density":0.001739,"orientation":0.006086,"vdos":0.000186,"sfg":0.002018,"friction":0.002549},"kappa":{"rdf":1.6051,"density":3.3786,"orientation":2.7831,"vdos":0.8207,"sfg":3.6833,"friction":2.1715},"sem_is_estimated":false,"overall_equal_weight":78.8787},{"id":"PBE-D3-0","display":"PBE-D3(0)","color":"#41ab5d","family":"GGAs","dispersion":"D3-0","d":{"rdf":0.852191,"density":0.935103,"orientation":0.465997,"vdos":0.656539,"sfg":0.84005,"friction":0.888858},"sem":{"rdf":0.000312,"density":0.007493,"orientation":0.019685,"vdos":0.000577,"sfg":0.002412,"friction":0.002719},"kappa":{"rdf":3.53,"density":1.1005,"orientation":3.783,"vdos":3.6231,"sfg":2.7674,"friction":0.7606},"sem_is_estimated":false,"overall_equal_weight":77.3123},{"id":"PBE-D3-BJ","display":"PBE-D3(BJ)","color":"#006d2c","family":"GGAs","dispersion":"D3-BJ","d":{"rdf":0.844651,"density":0.920925,"orientation":0.362889,"vdos":0.644277,"sfg":0.818531,"friction":0.923518},"sem":{"rdf":0.000333,"density":0.009052,"orientation":0.02425,"vdos":0.000832,"sfg":0.00344,"friction":0.003596},"kappa":{"rdf":3.7101,"density":1.3409,"orientation":4.5134,"vdos":3.7525,"sfg":3.1397,"friction":0.5234},"sem_is_estimated":false,"overall_equal_weight":75.24651666666666},{"id":"PBE-D3m-BJ","display":"PBE-D3M(BJ)","color":"#238b45","family":"GGAs","dispersion":"D3m-BJ","d":{"rdf":0.847849,"density":0.931162,"orientation":0.28901,"vdos":0.645825,"sfg":0.820732,"friction":0.93143},"sem":{"rdf":0.000203,"density":0.011388,"orientation":0.024764,"vdos":0.000434,"sfg":0.005528,"friction":0.004872},"kappa":{"rdf":3.6337,"density":1.1673,"orientation":5.0368,"vdos":3.7361,"sfg":3.1016,"friction":0.4693},"sem_is_estimated":false,"overall_equal_weight":74.43346666666666},{"id":"PBE-D4","display":"PBE-D4","color":"#00441b","family":"GGAs","dispersion":"D4","d":{"rdf":0.87714,"density":0.911893,"orientation":0.347527,"vdos":0.657587,"sfg":0.83788,"friction":0.907901},"sem":{"rdf":0.000698,"density":0.008714,"orientation":0.040863,"vdos":0.001655,"sfg":0.004374,"friction":0.00349},"kappa":{"rdf":2.9342,"density":1.4941,"orientation":4.6222,"vdos":3.6121,"sfg":2.805,"friction":0.6303},"sem_is_estimated":false,"overall_equal_weight":75.66546666666666},{"id":"PBE-rVV10","display":"PBE-rVV10","color":"#c7e9c0","family":"GGAs","dispersion":"rVV10","d":{"rdf":0.849676,"density":0.902313,"orientation":0.481372,"vdos":0.653026,"sfg":0.806546,"friction":0.750651},"sem":{"rdf":0.000206,"density":0.009152,"orientation":0.022868,"vdos":0.000445,"sfg":0.003606,"friction":0.004224},"kappa":{"rdf":3.5901,"density":1.6566,"orientation":3.674,"vdos":3.6602,"sfg":3.3471,"friction":1.7065},"sem_is_estimated":false,"overall_equal_weight":74.05973333333333},{"id":"RPA","display":"RPA/TZ","color":"#8a8a8a","family":"RPA","dispersion":"none","d":{"rdf":0.962768,"density":0.944893,"orientation":0.803048,"vdos":0.894468,"sfg":0.903156,"friction":0.839277},"sem":{"rdf":6.6e-05,"density":0.00223,"orientation":0.015061,"vdos":0.000133,"sfg":0.002453,"friction":0.002431},"kappa":{"rdf":0.8892,"density":0.9345,"orientation":1.3952,"vdos":1.1132,"sfg":1.6756,"friction":1.1},"sem_is_estimated":false,"overall_equal_weight":89.12683333333334},{"id":"optB88-DRSLL","display":"optB88-vdW","color":"#3182bd","family":"GGAs","dispersion":"DRSLL","d":{"rdf":0.903246,"density":0.855535,"orientation":0.620788,"vdos":0.76105,"sfg":0.826313,"friction":0.808577},"sem":{"rdf":6.3e-05,"density":0.002275,"orientation":0.009508,"vdos":0.000242,"sfg":0.002286,"friction":0.003073},"kappa":{"rdf":2.3107,"density":2.4498,"orientation":2.6864,"vdos":2.5206,"sfg":3.0051,"friction":1.3101},"sem_is_estimated":false,"overall_equal_weight":79.59181666666666},{"id":"r2SCAN","display":"r2SCAN","color":"#c5cae9","family":"Meta-GGAs","dispersion":"none","d":{"rdf":0.931006,"density":0.936089,"orientation":0.599336,"vdos":0.831996,"sfg":0.801894,"friction":0.92726},"sem":{"rdf":7.7e-05,"density":0.00411,"orientation":0.014844,"vdos":0.000223,"sfg":0.002919,"friction":0.003032},"kappa":{"rdf":1.6477,"density":1.0838,"orientation":2.8384,"vdos":1.7723,"sfg":3.4276,"friction":0.4978},"sem_is_estimated":false,"overall_equal_weight":83.79301666666666},{"id":"r2SCAN-D3-BJ","display":"r2SCAN-D3(BJ)","color":"#9fa8da","family":"Meta-GGAs","dispersion":"D3-BJ","d":{"rdf":0.911322,"density":0.870123,"orientation":0.714806,"vdos":0.817052,"sfg":0.763751,"friction":0.65829},"sem":{"rdf":0.000131,"density":0.001993,"orientation":0.010076,"vdos":0.000454,"sfg":0.001641,"friction":0.0028},"kappa":{"rdf":2.1178,"density":2.2024,"orientation":2.0204,"vdos":1.9299,"sfg":4.0875,"friction":2.3386},"sem_is_estimated":false,"overall_equal_weight":78.9224},{"id":"r2SCAN-D4","display":"r2SCAN-D4","color":"#5e60ce","family":"Meta-GGAs","dispersion":"D4","d":{"rdf":0.91275,"density":0.878574,"orientation":0.69692,"vdos":0.813565,"sfg":0.761478,"friction":0.706723},"sem":{"rdf":0.000103,"density":0.003011,"orientation":0.013077,"vdos":0.000319,"sfg":0.002321,"friction":0.002704},"kappa":{"rdf":2.0837,"density":2.0591,"orientation":2.1471,"vdos":1.9667,"sfg":4.1268,"friction":2.0072},"sem_is_estimated":false,"overall_equal_weight":79.50016666666667},{"id":"revPBE-D3-0","display":"revPBE-D3(0)","color":"#2171b5","family":"GGAs","dispersion":"D3-0","d":{"rdf":0.961973,"density":0.949265,"orientation":0.680889,"vdos":0.852681,"sfg":0.849512,"friction":0.857876},"sem":{"rdf":6.4e-05,"density":0.002548,"orientation":0.01308,"vdos":0.000163,"sfg":0.001531,"friction":0.002535},"kappa":{"rdf":0.9082,"density":0.8603,"orientation":2.2606,"vdos":1.554,"sfg":2.6037,"friction":0.9727},"sem_is_estimated":false,"overall_equal_weight":85.86993333333334},{"id":"revPBE-D3-BJ","display":"revPBE-D3(BJ)","color":"#08519c","family":"GGAs","dispersion":"D3-BJ","d":{"rdf":0.925011,"density":0.980016,"orientation":0.594046,"vdos":0.78839,"sfg":0.856254,"friction":0.97774},"sem":{"rdf":0.000111,"density":0.003009,"orientation":0.024005,"vdos":0.00026,"sfg":0.002685,"friction":0.002384},"kappa":{"rdf":1.7909,"density":0.3389,"orientation":2.8758,"vdos":2.2322,"sfg":2.487,"friction":0.1523},"sem_is_estimated":false,"overall_equal_weight":85.35761666666667},{"id":"revPBE-D4","display":"revPBE-D4","color":"#08306b","family":"GGAs","dispersion":"D4","d":{"rdf":0.91783,"density":0.96984,"orientation":0.517047,"vdos":0.750466,"sfg":0.863637,"friction":0.892099},"sem":{"rdf":0.000402,"density":0.003612,"orientation":0.02491,"vdos":0.00094,"sfg":0.002495,"friction":0.002485},"kappa":{"rdf":1.9624,"density":0.5115,"orientation":3.4213,"vdos":2.6323,"sfg":2.3593,"friction":0.7385},"sem_is_estimated":false,"overall_equal_weight":81.84865},{"id":"revPBE-DRSLL","display":"revPBE-DRSLL","color":"#6baed6","family":"GGAs","dispersion":"DRSLL","d":{"rdf":0.887086,"density":0.855751,"orientation":0.707433,"vdos":0.738019,"sfg":0.806816,"friction":0.668912},"sem":{"rdf":4.7e-05,"density":0.00272,"orientation":0.017741,"vdos":0.000203,"sfg":0.002631,"friction":0.002572},"kappa":{"rdf":2.6967,"density":2.4462,"orientation":2.0726,"vdos":2.7636,"sfg":3.3424,"friction":2.2659},"sem_is_estimated":false,"overall_equal_weight":77.73361666666668},{"id":"revPBE-rVV10","display":"revPBE-rVV10","color":"#c6dbef","family":"GGAs","dispersion":"rVV10","d":{"rdf":0.908273,"density":0.902397,"orientation":0.527378,"vdos":0.77371,"sfg":0.869932,"friction":0.56031},"sem":{"rdf":0.00024,"density":0.003222,"orientation":0.015256,"vdos":0.000536,"sfg":0.002541,"friction":0.002045},"kappa":{"rdf":2.1907,"density":1.6551,"orientation":3.3481,"vdos":2.3871,"sfg":2.2504,"friction":3.0092},"sem_is_estimated":false,"overall_equal_weight":75.7},{"id":"revPBE0-D3-0","display":"revPBE0-D3(0)","color":"#e34a33","family":"Hybrids","dispersion":"D3-0","d":{"rdf":0.982659,"density":0.96803,"orientation":0.64763,"vdos":0.913136,"sfg":0.681326,"friction":0.799252},"sem":{"rdf":6.4e-05,"density":0.001984,"orientation":0.010767,"vdos":0.000104,"sfg":0.001422,"friction":0.002275},"kappa":{"rdf":0.4141,"density":0.5421,"orientation":2.4962,"vdos":0.9163,"sfg":5.5136,"friction":1.3739},"sem_is_estimated":false,"overall_equal_weight":83.20055}]};
 
 let DATA = BASELINE;
 
@@ -651,7 +695,7 @@ function validatePayload(j){
 function adoptPayload(j, note){
   DATA = validatePayload(j);
   refCache.set(DATA.reference.id, DATA);
-  initState(); computeHeatLo(); computeBaselineRanks(); buildConsole(); render();
+  initState(); computeSigma(); computeHeatLo(); computeBaselineRanks(); buildConsole(); render();
   setRefStatus((note || "") + subsetNote() + refNote(), false);
 }
 
@@ -742,7 +786,9 @@ const state = {
   group:{},        // metric id -> "structure" | "dynamics"
   labels:false,    // scatter point labels
   errbars:true,
+  mode:"d",        // "d" (similarity, higher is better) | "kappa" (lower is better)
 };
+const isK = () => state.mode === "kappa";
 
 const PRESETS = [
   {id:"equal",  label:"Equal weighting",  w:{rdf:1,vdos:1,density:1,orientation:1,sfg:1,friction:1}},
@@ -834,32 +880,98 @@ function computeHeatLo(){
 /* The overall-score bar in the table is a separate scale that happened to
    share the old constant; it keeps its own origin so the ramp can move. */
 const OBAR_LO = 50;
+/* In kappa mode the ramp runs the other way: 0 (the reference) is the darkest
+   green and KAPPA_HI, the first round number above the worst individual
+   kappa, the palest. */
+let KAPPA_HI = 4;
+function heatT(v){
+  return isK() ? 1 - Math.max(0, Math.min(KAPPA_HI, v))/KAPPA_HI
+               : (Math.max(HEAT_LO,Math.min(HEAT_HI,v))-HEAT_LO)/(HEAT_HI-HEAT_LO);
+}
 function heatFill(v){
   if(!isFinite(v)) return "var(--nodata)";
-  return rgb2css(ylgn((Math.max(HEAT_LO,Math.min(HEAT_HI,v))-HEAT_LO)/(HEAT_HI-HEAT_LO)));
+  return rgb2css(ylgn(heatT(v)));
 }
 function heatText(v){
   if(!isFinite(v)) return "var(--faint)";
-  const c = ylgn((Math.max(HEAT_LO,Math.min(HEAT_HI,v))-HEAT_LO)/(HEAT_HI-HEAT_LO)).map(x=>x/255);
+  const c = ylgn(heatT(v)).map(x=>x/255);
   return (0.299*c[0]+0.587*c[1]+0.114*c[2]) < 0.55 ? "#ffffff" : "#222222";
+}
+function syncRamp(){
+  document.getElementById("ramplo").textContent = isK() ? fmtTick(KAPPA_HI) : HEAT_LO;
+  document.getElementById("ramphi").textContent = isK() ? "0" : HEAT_HI;
 }
 
 /* ---------- scoring ---------- */
+/* kappa = (1 - d) / sigma_d, with sigma_d the sample standard deviation of
+   one observable's d over every approximation scored against the active
+   reference (the payload's functionals, including any model added with
+   scripts/score_method.py). It is recomputed here from the d values on the
+   page, so it always matches what is plotted whatever the reference. */
+let SIGMA = {};
+function computeSigma(){
+  SIGMA = {};
+  for(const m of DATA.metrics){
+    const v = DATA.functionals.map(f=>f.d[m.id]).filter(isFinite);
+    if(v.length < 2){ SIGMA[m.id] = NaN; continue; }
+    const mu = v.reduce((a,b)=>a+b,0)/v.length;
+    SIGMA[m.id] = Math.sqrt(v.reduce((a,b)=>a+(b-mu)**2,0)/(v.length-1));
+  }
+  let mx = 0;
+  for(const f of DATA.functionals)
+    for(const m of DATA.metrics){
+      const k = metricVal(f, m.id, "kappa");
+      if(isFinite(k)) mx = Math.max(mx, k);
+    }
+  KAPPA_HI = niceTop(mx);
+}
+/** One observable on the active scale: d in % or kappa. */
+function metricVal(f, mid, mode = state.mode){
+  const d = f.d[mid];
+  if(!isFinite(d)) return NaN;
+  if(mode !== "kappa") return d*100;
+  if(d >= 1) return 0;                       // the reference itself
+  return SIGMA[mid] > 0 ? (1 - d)/SIGMA[mid] : NaN;
+}
+function metricSem(f, mid, mode = state.mode){
+  const s = (f.sem && f.sem[mid]) || 0;
+  if(mode !== "kappa") return s*100;
+  return SIGMA[mid] > 0 ? s/SIGMA[mid] : 0;
+}
+/** Higher-is-better for d, lower-is-better for kappa. */
+const better = (a, b) => isK() ? a - b : b - a;
+const fmtV = v => !isFinite(v) ? "n/a" : (isK() ? v.toFixed(2) : v.toFixed(1));
+const fmtCell = v => !isFinite(v) ? "—" : (isK() ? v.toFixed(1) : v.toFixed(0));
+const scoreName = () => isK() ? "κ" : "score";
+/** Tick step and the first tick at or above v, for a kappa axis from 0. */
+function kStep(top){ return top <= 1.5 ? 0.25 : top <= 4 ? 0.5 : top <= 8 ? 1 : 2; }
+function niceTop(v){
+  if(!(v > 0)) return 1;
+  const st = kStep(v*1.02);
+  return Math.ceil(v*1.02/st)*st;
+}
+function fmtTick(v){ return Number.isInteger(v) ? String(v) : v.toFixed(v*4 % 2 ? 2 : 1); }
+function kTicks(top){
+  const st = kStep(top), out = [];
+  for(let v = 0; v <= top + 1e-9; v += st) out.push(+v.toFixed(4));
+  return out;
+}
+
 function normWeights(){
   const tot = DATA.metrics.reduce((s,m)=>s+state.weights[m.id],0);
   const out = {};
   for(const m of DATA.metrics) out[m.id] = tot > 0 ? state.weights[m.id]/tot : 1/DATA.metrics.length;
   return out;
 }
-function weightedScore(f, w){
+function weightedScore(f, w, mode = state.mode){
   let s = 0, v = 0, tot = 0;
   for(const m of DATA.metrics){
     const wm = w[m.id]; if(wm <= 0) continue;
-    const d = f.d[m.id]; if(!isFinite(d)) return {score:NaN, sem:NaN};
-    s += wm*d; v += (wm*(f.sem[m.id]||0))**2; tot += wm;
+    const x = metricVal(f, m.id, mode); if(!isFinite(x)) return {score:NaN, sem:NaN};
+    s += wm*x; v += (wm*metricSem(f, m.id, mode))**2; tot += wm;
   }
   if(tot <= 0) return {score:NaN, sem:NaN};
-  return {score:s/tot*100, sem:Math.sqrt(v)/tot*100};
+  return {score:s/tot, sem:Math.sqrt(v)/tot};
 }
 function groupScore(f, w, g){
   const sub = {};
@@ -878,7 +990,7 @@ function refRow(){
 let baselineRanks = null;
 function computeBaselineRanks(){
   const w = {}; for(const m of DATA.metrics) w[m.id] = 1/DATA.metrics.length;
-  const rows = DATA.functionals.map(f=>({id:f.id, s:weightedScore(f,w).score}))
+  const rows = DATA.functionals.map(f=>({id:f.id, s:weightedScore(f,w,"d").score}))
                  .filter(r=>isFinite(r.s)).sort((a,b)=>b.s-a.s);
   baselineRanks = {}; rows.forEach((r,i)=>baselineRanks[r.id] = i+1);
 }
@@ -890,7 +1002,7 @@ function computeRows(){
     return {...f, overall:o.score, overallSem:o.sem,
             struct:st.score, structSem:st.sem, dyn:dy.score, dynSem:dy.sem};
   });
-  const ok = rows.filter(r=>isFinite(r.overall)).sort((a,b)=>b.overall-a.overall);
+  const ok = rows.filter(r=>isFinite(r.overall)).sort((a,b)=>better(a.overall,b.overall));
   const bad = rows.filter(r=>!isFinite(r.overall)).sort((a,b)=>a.display.localeCompare(b.display));
   const ref = refRow();
   const ro = weightedScore(ref,w), rs = groupScore(ref,w,"structure"), rd = groupScore(ref,w,"dynamics");
@@ -911,18 +1023,16 @@ function showTip(e, html){
 function hideTip(){ tip.style.opacity = "0"; }
 function tipRows(r, w){
   const lines = DATA.metrics.map(m=>{
-    const d = r.d[m.id];
+    const v = metricVal(r, m.id);
     return `<div class="r"><span style="color:${m.color}">${m.label}`+
            `${w[m.id]>0?` ·${(w[m.id]*100).toFixed(0)}%`:" ·off"}</span>`+
-           `<span>${isFinite(d)?(d*100).toFixed(1):"n/a"}</span></div>`;
+           `<span>${fmtV(v)}</span></div>`;
   }).join("");
   return `<div class="t">${r.display}</div>${lines}`+
     `<div class="r" style="margin-top:4px;border-top:1px solid rgba(255,255,255,.25);padding-top:3px">`+
-    `<span>Overall score</span><span>${isFinite(r.overall)?r.overall.toFixed(1):"n/a"}</span></div>`+
-    `<div class="r"><span>Structure</span>`+
-    `<span>${isFinite(r.struct)?r.struct.toFixed(1):"n/a"}</span></div>`+
-    `<div class="r"><span>Dynamics</span>`+
-    `<span>${isFinite(r.dyn)?r.dyn.toFixed(1):"n/a"}</span></div>`;
+    `<span>Overall ${scoreName()}</span><span>${fmtV(r.overall)}</span></div>`+
+    `<div class="r"><span>Structure</span><span>${fmtV(r.struct)}</span></div>`+
+    `<div class="r"><span>Dynamics</span><span>${fmtV(r.dyn)}</span></div>`;
 }
 
 /* ---------- small SVG helpers ---------- */
@@ -979,20 +1089,30 @@ function drawOverall(ctx){
   svg.setAttribute("width", W); svg.setAttribute("height", H);
   svg.style.maxWidth = "100%"; svg.style.height = "auto";
 
-  const lo = Math.min(...rows.map(r=>r.overall - (r.overallSem||0)));
-  const yMin = Math.max(0, Math.floor((lo - 3)/10)*10);
-  const yMax = 102;
+  /* d: the axis floor follows the worst bar and the top is pinned at 100.
+     kappa: bars grow from 0 (the reference) and the top follows the worst. */
+  let yMin, yMax, ticks;
+  if(isK()){
+    const hi = Math.max(...rows.map(r=>r.overall + (r.overallSem||0)));
+    yMin = 0; yMax = niceTop(hi); ticks = kTicks(yMax);
+  } else {
+    const lo = Math.min(...rows.map(r=>r.overall - (r.overallSem||0)));
+    yMin = Math.max(0, Math.floor((lo - 3)/10)*10); yMax = 102;
+    ticks = []; for(let v = yMin; v <= 100; v += 10) ticks.push(v);
+  }
   const y = v => MT + PH - (v - yMin)/(yMax - yMin)*PH;
+  const semMin = isK() ? 0.002 : 0.01;
 
   const defs = el("defs", {}, svg);
   hatchDefs(defs, rows);
 
   // gridlines + y ticks
-  for(let v = yMin; v <= 100; v += 10){
+  for(const v of ticks){
     el("line", {x1:ML-6, x2:W-MR, y1:y(v), y2:y(v), class:"gridline"}, svg);
-    txt(svg, ML-10, y(v)+3.5, String(v), {class:"ticklab", "text-anchor":"end"});
+    txt(svg, ML-10, y(v)+3.5, isK() ? fmtTick(v) : String(v), {class:"ticklab", "text-anchor":"end"});
   }
-  const lab = txt(svg, 0, 0, "Overall score  [%]", {class:"axislab", "text-anchor":"middle"});
+  const lab = txt(svg, 0, 0, isK() ? "Overall κ  (lower is better)" : "Overall score  [%]",
+                  {class:"axislab", "text-anchor":"middle"});
   lab.setAttribute("transform", `translate(14,${MT+PH/2}) rotate(-90)`);
 
   rows.forEach((r,i)=>{
@@ -1005,7 +1125,7 @@ function drawOverall(ctx){
     const hu = hatchUrl(r);
     if(hu) el("rect", {x:x0, y:top, width:bw, height:Math.max(0,bot-top), fill:hu}, g);
 
-    if(state.errbars && r.overallSem > 0.01){
+    if(state.errbars && r.overallSem > semMin){
       const c = edgeOf(r.color), yh = y(r.overall + r.overallSem), yl = y(r.overall - r.overallSem);
       el("line", {x1:BW/2, x2:BW/2, y1:yh, y2:yl, stroke:c, "stroke-width":1.5}, g);
       el("line", {x1:BW/2-4, x2:BW/2+4, y1:yh, y2:yh, stroke:c, "stroke-width":1.5}, g);
@@ -1014,7 +1134,7 @@ function drawOverall(ctx){
 
     // value label, rotated inside the bar foot (as in fig 4c)
     if(bot - top > 34){
-      const t = txt(g, 0, 0, r.overall.toFixed(1), {class:"barval", "text-anchor":"start"});
+      const t = txt(g, 0, 0, isK() ? r.overall.toFixed(2) : r.overall.toFixed(1), {class:"barval", "text-anchor":"start"});
       t.setAttribute("transform", `translate(${BW/2+3.2},${bot-6}) rotate(-90)`);
       // keep the in-bar label legible on the very palest family colours
       if(fillLum(r.color) > 0.70) t.setAttribute("fill", "#33403f");
@@ -1087,35 +1207,48 @@ function drawScatter(ctx){
      field zooms in on it. At the weightings the page opens with it lands on
      65. Only the pinned reference in view leaves nothing to scale to, so
      that case keeps the default window. */
-  let lo = 65;
-  if(pts.length > 1){
-    const mn = Math.min(...pts.map(p=>Math.min(p.struct, p.dyn)));
-    lo = Math.max(0, Math.floor((mn - 2)/5)*5);
+  /* kappa: both axes run from the worst value down to 0, i.e. reversed, so
+     the best approximations still sit at the top right as they do for d. */
+  let lo, hi, ticks, X, Y;
+  if(isK()){
+    lo = 0; hi = 2;
+    if(pts.length > 1) hi = niceTop(Math.max(...pts.map(p=>Math.max(p.struct, p.dyn))));
+    ticks = kTicks(hi);
+    X = v => ML + (hi-v)/(hi-lo)*S;
+    Y = v => MT + (hi-v)/(hi-lo)*S;
+  } else {
+    lo = 65; hi = 100;
+    if(pts.length > 1){
+      const mn = Math.min(...pts.map(p=>Math.min(p.struct, p.dyn)));
+      lo = Math.max(0, Math.floor((mn - 2)/5)*5);
+    }
+    // a narrow window would show one or two decade ticks, so it gets fives
+    const step = (hi - lo) <= 20 ? 5 : 10;
+    ticks = []; for(let v = Math.ceil((lo+1)/step)*step; v <= hi; v += step) ticks.push(v);
+    X = v => ML + (v-lo)/(hi-lo)*S;
+    Y = v => MT + S - (v-lo)/(hi-lo)*S;
   }
-  const hi = 100;
-  const X = v => ML + (v-lo)/(hi-lo)*S;
-  const Y = v => MT + S - (v-lo)/(hi-lo)*S;
   const cl = v => Math.max(lo, Math.min(hi, v));
+  const semMin = isK() ? 0.002 : 0.01;
 
-  // a narrow window would show one or two decade ticks, so it gets fives
-  const step = (hi - lo) <= 20 ? 5 : 10;
-  const tick0 = Math.ceil((lo+1)/step)*step;
-  for(let v = tick0; v <= hi; v += step){
+  for(const v of ticks){
+    const s = isK() ? fmtTick(v) : String(v);
     el("line", {x1:ML, x2:ML+S, y1:Y(v), y2:Y(v), class:"gridline"}, svg);
     el("line", {x1:X(v), x2:X(v), y1:MT, y2:MT+S, class:"gridline"}, svg);
-    txt(svg, ML-9, Y(v)+3.5, String(v), {class:"ticklab", "text-anchor":"end"});
-    txt(svg, X(v), MT+S+16, String(v), {class:"ticklab", "text-anchor":"middle"});
+    txt(svg, ML-9, Y(v)+3.5, s, {class:"ticklab", "text-anchor":"end"});
+    txt(svg, X(v), MT+S+16, s, {class:"ticklab", "text-anchor":"middle"});
   }
   el("line", {x1:X(lo), y1:Y(lo), x2:X(hi), y2:Y(hi),
               stroke:"var(--rule)", "stroke-width":2, "stroke-dasharray":"7 5"}, svg);
   el("rect", {x:ML, y:MT, width:S, height:S, fill:"none",
               stroke:"var(--rule)", "stroke-width":1.2}, svg);
 
-  txt(svg, ML+S/2, MT+S+40, emptyS ? "Structure score, no observables assigned"
-                                   : "Structure score  [%]",
+  const unit = isK() ? "κ  (reversed, lower is better)" : "score  [%]";
+  txt(svg, ML+S/2, MT+S+40, emptyS ? `Structure ${scoreName()}, no observables assigned`
+                                   : `Structure ${unit}`,
       {class:"axislab", "text-anchor":"middle"});
-  const yl = txt(svg, 0, 0, emptyD ? "Dynamics score, no observables assigned"
-                                   : "Dynamics score  [%]",
+  const yl = txt(svg, 0, 0, emptyD ? `Dynamics ${scoreName()}, no observables assigned`
+                                   : `Dynamics ${unit}`,
       {class:"axislab", "text-anchor":"middle"});
   yl.setAttribute("transform", `translate(16,${MT+S/2}) rotate(-90)`);
 
@@ -1123,11 +1256,11 @@ function drawScatter(ctx){
     const g = el("g", {}, svg);
     const edge = ptEdge(p.color), fill = ptFill(p.color);
     const cx = X(cl(p.struct)), cy = Y(cl(p.dyn));
-    if(state.errbars && (p.structSem > 0.01 || p.dynSem > 0.01)){
-      if(p.structSem > 0.01)
+    if(state.errbars && (p.structSem > semMin || p.dynSem > semMin)){
+      if(p.structSem > semMin)
         el("line", {x1:X(p.struct-p.structSem), x2:X(p.struct+p.structSem), y1:cy, y2:cy,
                     stroke:edge, "stroke-width":1.6}, g);
-      if(p.dynSem > 0.01)
+      if(p.dynSem > semMin)
         el("line", {x1:cx, x2:cx, y1:Y(p.dyn-p.dynSem), y2:Y(p.dyn+p.dynSem),
                     stroke:edge, "stroke-width":1.6}, g);
     }
@@ -1220,15 +1353,29 @@ function drawIndiv(ctx){
   for(const m of DATA.metrics)
     bw[m.id] = ctx.w[m.id] > 0 ? Math.max(3, avail*(ctx.w[m.id]/wsum)) : HAIR;
 
+  /* d: 0 to 100 with headroom. kappa: 0 to the first round number above the
+     largest value drawn, shared by both bands so they read on one scale. */
+  let yTop, ticks;
+  if(isK()){
+    let mx = 0;
+    for(const g of groups) for(const id of g.members) for(const m of DATA.metrics){
+      const v = metricVal(byId[id], m.id); if(isFinite(v)) mx = Math.max(mx, v);
+    }
+    const t = niceTop(mx); ticks = kTicks(t); yTop = t*1.08;
+  } else {
+    yTop = 110; ticks = [0,20,40,60,80,100];
+  }
+
   bands.forEach((band, bi)=>{
     const top = bi*(BH + ROWGAP), RW = bandW(band);
-    const y = v => top + MT + PH - v/110*PH;
+    const y = v => top + MT + PH - v/yTop*PH;
 
-    for(let v = 0; v <= 100; v += 20){
+    for(const v of ticks){
       el("line", {x1:ML-6, x2:RW-MR, y1:y(v), y2:y(v), class:"gridline"}, svg);
-      txt(svg, ML-10, y(v)+3.5, String(v), {class:"ticklab", "text-anchor":"end"});
+      txt(svg, ML-10, y(v)+3.5, isK() ? fmtTick(v) : String(v), {class:"ticklab", "text-anchor":"end"});
     }
-    const lab = txt(svg, 0, 0, "Individual score  [%]", {class:"axislab", "text-anchor":"middle"});
+    const lab = txt(svg, 0, 0, isK() ? "Individual κ  (lower is better)" : "Individual score  [%]",
+                    {class:"axislab", "text-anchor":"middle"});
     lab.setAttribute("transform", `translate(13,${top+MT+PH/2}) rotate(-90)`);
 
     let x = ML;
@@ -1238,13 +1385,13 @@ function drawIndiv(ctx){
         const r = byId[id];
         let bx = x;
         for(const m of DATA.metrics){
-          const d = r.d[m.id], w = bw[m.id];
+          const d = metricVal(r, m.id), w = bw[m.id];
           if(isFinite(d)){
-            const h = Math.max(0, y(0) - y(d*100));
-            el("rect", {x:bx, y:y(d*100), width:w, height:h, fill:m.color,
+            const h = Math.max(0, y(0) - y(d));
+            el("rect", {x:bx, y:y(d), width:w, height:h, fill:m.color,
                         "fill-opacity": ctx.w[m.id] > 0 ? 1 : .3}, svg);
             if(w > 14 && h > 30){
-              const t = txt(svg, 0, 0, (d*100).toFixed(1),
+              const t = txt(svg, 0, 0, isK() ? d.toFixed(2) : d.toFixed(1),
                 {class:"barval", "text-anchor":"start", "font-size":9.5});
               t.setAttribute("transform", `translate(${bx+w/2+3.4},${y(0)-6}) rotate(-90)`);
             }
@@ -1255,9 +1402,11 @@ function drawIndiv(ctx){
           hit.addEventListener("mousemove", e=>showTip(e,
             `<div class="t">${r.display}</div>`+
             `<div class="r"><span style="color:${m.color}">${m.label}</span>`+
-            `<span>${isFinite(d)?(d*100).toFixed(2):"—"}</span></div>`+
+            `<span>${isFinite(d)?d.toFixed(2):"—"}</span></div>`+
+            (isK() && isFinite(r.d[m.id]) ? `<div class="r"><span>d</span><span>${(r.d[m.id]*100).toFixed(2)}</span></div>`+
+              `<div class="r"><span>σ<sub>d</sub></span><span>${(SIGMA[m.id]*100).toFixed(2)}</span></div>` : "")+
             `<div class="r"><span>Weight</span><span>${(ctx.w[m.id]*100).toFixed(1)}%</span></div>`+
-            `<div class="r"><span>Overall score</span><span>${isFinite(r.overall)?r.overall.toFixed(1):"n/a"}</span></div>`));
+            `<div class="r"><span>Overall ${scoreName()}</span><span>${fmtV(r.overall)}</span></div>`));
           hit.addEventListener("mouseleave", hideTip);
           bx += w;
         }
@@ -1288,6 +1437,7 @@ function drawTable(ctx){
   const D = DATA.metrics.filter(m=>state.group[m.id] === "dynamics");
   const cols = [...S, ...D];
   const maxOverall = 102;
+  const kTopO = niceTop(Math.max(0, ...ctx.scored.map(r=>r.overall)));
 
   /* Both header rows and every body row must lay down the same column count,
      so the cells are built element-by-element rather than by string-appending
@@ -1316,7 +1466,7 @@ function drawTable(ctx){
   th(gr, {cls:"sep"});
   th(gr, {text:"Group mean", cls:"hdr-sum", span:2});
   th(gr, {cls:"sep"});
-  th(gr, {text:"Overall score", cls:"hdr-sum"});
+  th(gr, {text:isK() ? "Overall κ" : "Overall score", cls:"hdr-sum"});
   th(gr, {text:"Δ", cls:"hdr-sum"});
   thead.appendChild(gr);
 
@@ -1349,10 +1499,10 @@ function drawTable(ctx){
                `<td class="name" style="color:${nameCol}">${r.display}</td>`;
 
     cols.forEach((m,i)=>{
-      const v = isFinite(r.d[m.id]) ? r.d[m.id]*100 : NaN;
+      const v = metricVal(r, m.id);
       const off = ctx.w[m.id] <= 0;
       html += `<td class="cell"><div style="background:${heatFill(v)};color:${heatText(v)};`+
-              `${off?"opacity:.34;":""}">${isFinite(v)?v.toFixed(0):"—"}</div></td>`;
+              `${off?"opacity:.34;":""}">${fmtCell(v)}</div></td>`;
       if(i === S.length-1) html += `<td class="sep"></td>`;
     });
     if(S.length === 0) html += `<td class="sep"></td>`;
@@ -1360,14 +1510,18 @@ function drawTable(ctx){
     html += `<td class="sep"></td>`;
     for(const v of [r.struct, r.dyn])
       html += `<td class="cell"><div style="background:${heatFill(v)};color:${heatText(v)}">`+
-              `${isFinite(v)?v.toFixed(0):"—"}</div></td>`;
+              `${fmtCell(v)}</div></td>`;
 
     html += `<td class="sep"></td>`;
     if(isFinite(r.overall)){
-      const pct = Math.max(0, Math.min(100, (r.overall - OBAR_LO)/(maxOverall - OBAR_LO)*100));
+      /* the bar always grows with agreement: for kappa it is the share of
+         the axis left between the value and the worst overall kappa */
+      const pct = isK()
+        ? Math.max(0, Math.min(100, (1 - r.overall/kTopO)*100))
+        : Math.max(0, Math.min(100, (r.overall - OBAR_LO)/(maxOverall - OBAR_LO)*100));
       html += `<td class="obar"><div class="ob">`+
               `<div class="track"><div class="fill" style="width:${pct}%;background:${fillOf(r.color)}"></div></div>`+
-              `<div class="val" style="color:${nameCol}">${r.overall.toFixed(1)}</div></div></td>`;
+              `<div class="val" style="color:${nameCol}">${isK() ? r.overall.toFixed(2) : r.overall.toFixed(1)}</div></div></td>`;
     } else {
       html += `<td class="obar"><div class="ob"><div class="track"></div>`+
               `<div class="val" style="color:var(--faint)">—</div></div></td>`;
@@ -1477,6 +1631,18 @@ function buildConsole(){
   buildRefs();
   syncRefNames();
 
+  // scoring metric
+  const mb = document.getElementById("modes");
+  mb.innerHTML = "";
+  for(const [id, label, title] of [
+      ["d", "Score d", "Similarity score of the paper: 100 = identical to the reference, higher is better."],
+      ["kappa", "Normalised κ", "κ = (1 − d)/σ_d: distance from the reference in units of the field's spread, lower is better."]]){
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = label; b.title = title; b.dataset.mode = id;
+    b.addEventListener("click", ()=>{ if(state.mode !== id){ state.mode = id; render(); } });
+    mb.appendChild(b);
+  }
+
   // panel tools
   const tools = [
     ["overalltools", [["errbars","Error bars"]]],
@@ -1518,8 +1684,7 @@ function buildConsole(){
   for(let i = 0; i <= 10; i++) stops.push(rgb2css(ylgn(i/10)));
   document.getElementById("ramp").style.background =
     `linear-gradient(90deg,${stops.join(",")})`;
-  document.getElementById("ramplo").textContent = HEAT_LO;
-  document.getElementById("ramphi").textContent = HEAT_HI;
+  syncRamp();
 
   drawGroups();
 
@@ -1582,12 +1747,58 @@ function syncConsole(w){
   }
   for(const b of document.querySelectorAll("[data-toggle]"))
     b.setAttribute("aria-pressed", state[b.dataset.toggle] ? "true" : "false");
+  syncMode(w);
+}
+
+/** The scoring-metric block: which one is on, and what kappa does to the weights. */
+function syncMode(w){
+  for(const b of document.querySelectorAll("[data-mode]"))
+    b.setAttribute("aria-pressed", b.dataset.mode === state.mode ? "true" : "false");
+  document.getElementById("modetag").textContent = isK() ? "lower is better" : "higher is better";
+  const note = document.getElementById("modenote");
+  if(!isK()){
+    note.innerHTML = `<b>d</b> is the paper's similarity score: 100 means identical `+
+      `to the reference. <b>κ</b> = (1 − d)/σ<sub>d</sub> instead counts how many `+
+      `spreads of the field an approximation sits from the reference, so 0 is the `+
+      `reference and lower is better.`;
+    return;
+  }
+  /* Averaging kappa = averaging d with each weight divided by sigma_d. Show
+     the weights the observables effectively get once that is folded in. */
+  const act = DATA.metrics.filter(m=>w[m.id] > 0 && SIGMA[m.id] > 0);
+  const raw = {}; let tot = 0;
+  for(const m of act){ raw[m.id] = w[m.id]/SIGMA[m.id]; tot += raw[m.id]; }
+  const eff = DATA.metrics.map(m=>
+    `<span style="flex:${Math.max(0.0001, tot ? (raw[m.id]||0)/tot : 0)} 0 0;background:${m.color}"></span>`).join("");
+  const lab = act.map(m=>`${m.label} ${(raw[m.id]/tot*100).toFixed(0)}%`).join(" · ");
+
+  /* how far the current kappa ranking sits from the paper's (equal-weight d) */
+  const ctx = computeRows();
+  let same = 0, maxShift = 0;
+  ctx.scored.forEach((r,i)=>{
+    const b = baselineRanks && baselineRanks[r.id];
+    if(!b) return;
+    if(b === i+1 && same === i) same++;
+    maxShift = Math.max(maxShift, Math.abs(b - (i+1)));
+  });
+  note.innerHTML =
+    `κ = (1 − d)/σ<sub>d</sub>, with σ<sub>d</sub> the spread of each observable's d `+
+    `over the ${DATA.functionals.length} approximations scored against `+
+    `${DATA.reference.display}. Lower is better and the reference sits at 0. `+
+    `Averaging κ reweights each observable by 1/σ<sub>d</sub>, so the weights above act as:`+
+    `<div class="keff">${eff}</div><div class="kefflab">${lab}</div>`+
+    `<p style="margin:8px 0 0">Against ${DATA.reference.display}, the first ${same} `+
+    `place${same === 1 ? "" : "s"} match the paper's ranking and no approximation `+
+    `moves more than ${maxShift} place${maxShift === 1 ? "" : "s"} (Δ in the full breakdown). `+
+    `κ depends on which approximations are in the pool and has no fixed upper bound.</p>`;
 }
 
 /* =========================================================================
    Render
    ========================================================================= */
 function render(){
+  document.body.classList.toggle("kappa", isK());
+  syncRamp();
   const ctx = computeRows();
   syncConsole(ctx.w);
   drawGroups();
@@ -1631,6 +1842,7 @@ document.getElementById("reffilter").addEventListener("input", ev=>{
 
 /* ---------- boot ---------- */
 initState();
+computeSigma();
 computeHeatLo();
 computeBaselineRanks();
 buildConsole();

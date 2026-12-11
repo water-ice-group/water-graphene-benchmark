@@ -32,7 +32,7 @@ VSFG                  ssVVCF (Ohto et al., JCP 143, 124702 (2015)) as in
                       finite-difference velocities, slab centred on the mean
                       O height, a sine-ramp surface window, 1 ps of
                       correlation, sin^2 time window, cosine transform.
-                      (The non-Condon factor, the Q(w)/w^2 prefactor and the
+                      (The non-Condon factor, the 1/omega prefactor and the
                       normalisation are applied at scoring time, in
                       benchmark_all_references._preprocess_simulated.)
 friction              Green-Kubo, from the total in-plane force on the wall

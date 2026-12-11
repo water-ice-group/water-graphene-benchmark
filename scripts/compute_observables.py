@@ -133,7 +133,7 @@ def check_vdos_dt(vdos, dt, where, threshold=0.8):
 def _write_ft(path, freq, sig):
     np.savetxt(path, np.column_stack([freq, sig]),
                header="freq_cm-1 ImChi2 (cosine transform of the ssVVCF, "
-                      "before the non-Condon factor, the Q(w)/w^2 prefactor "
+                      "before the non-Condon factor, the 1/omega prefactor "
                       "and the normalisation, which the scoring applies)")
 
 

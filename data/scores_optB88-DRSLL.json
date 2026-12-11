@@ -7,7 +7,7 @@
  },
  "provenance": {
   "source": "benchmark_all_references.py, read back from benchmark_all_references",
-  "generated": "2026-12-08",
+  "generated": "2026-12-11",
   "system": "19A",
   "n_tag": "n100",
   "graphene": "frozen",
@@ -2067,7 +2067,7 @@
       "sem": 0.013314
      },
      "mode2:width": {
-      "value": 0.906093,
+      "value": 0.906094,
       "sem": 0.006617
      },
      "mode3": {
@@ -3261,7 +3261,7 @@
       "sem": 0.000506
      },
      "mode2:ratio": {
-      "value": 0.939117,
+      "value": 0.939116,
       "sem": 0.013796
      },
      "mode2:width": {
@@ -4472,7 +4472,7 @@
     "density": 0.86257,
     "orientation": 0.616248,
     "vdos": 0.948131,
-    "sfg": 0.919988,
+    "sfg": 0.919989,
     "friction": 0.419723
    },
    "sem": {
@@ -4610,7 +4610,7 @@
     },
     "sfg": {
      "combined": {
-      "value": 0.919988,
+      "value": 0.919989,
       "sem": 0.002763
      },
      "mode2": {
@@ -4662,7 +4662,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 78.43743333333335
+   "overall_equal_weight": 78.43745000000001
   },
   {
    "id": "revPBE0-D3-0",
@@ -4841,7 +4841,7 @@
       "sem": 0.000409
      },
      "mode3:ratio": {
-      "value": 0.395198,
+      "value": 0.395197,
       "sem": 0.005001
      },
      "mode3:width": {

@@ -7,7 +7,7 @@
  },
  "provenance": {
   "source": "benchmark_all_references.py, read back from benchmark_all_references",
-  "generated": "2026-12-08",
+  "generated": "2026-12-11",
   "system": "19A",
   "n_tag": "n100",
   "graphene": "frozen",
@@ -301,7 +301,7 @@
       "sem": 0.000469
      },
      "mode3:ratio": {
-      "value": 0.757561,
+      "value": 0.757562,
       "sem": 0.006562
      },
      "mode3:width": {
@@ -475,11 +475,11 @@
       "sem": 0.001046
      },
      "mode3:ratio": {
-      "value": 0.922013,
+      "value": 0.922012,
       "sem": 0.013362
      },
      "mode3:width": {
-      "value": 0.890289,
+      "value": 0.89029,
       "sem": 0.006819
      }
     }
@@ -668,7 +668,7 @@
    "family": "GGAs",
    "dispersion": "D3-0",
    "d": {
-    "sfg": 0.931604
+    "sfg": 0.931605
    },
    "sem": {
     "sfg": 0.003038
@@ -679,7 +679,7 @@
    "submetrics": {
     "sfg": {
      "combined": {
-      "value": 0.931604,
+      "value": 0.931605,
       "sem": 0.003038
      },
      "mode2": {
@@ -717,7 +717,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 93.1604
+   "overall_equal_weight": 93.1605
   },
   {
    "id": "PBE-D3-BJ",
@@ -827,7 +827,7 @@
       "sem": 0.020776
      },
      "mode3:width": {
-      "value": 0.775233,
+      "value": 0.775234,
       "sem": 0.007733
      }
     }

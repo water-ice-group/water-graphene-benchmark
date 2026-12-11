@@ -7,7 +7,7 @@
  },
  "provenance": {
   "source": "benchmark_all_references.py, read back from benchmark_all_references",
-  "generated": "2026-12-08",
+  "generated": "2026-12-11",
   "system": "19A",
   "n_tag": "n100",
   "graphene": "frozen",
@@ -1860,7 +1860,7 @@
       "sem": 0.001433
      },
      "mode2:ratio": {
-      "value": 0.961612,
+      "value": 0.961611,
       "sem": 0.012447
      },
      "mode2:width": {
@@ -2270,7 +2270,7 @@
       "sem": 0.00907
      },
      "mode2:width": {
-      "value": 0.933731,
+      "value": 0.933732,
       "sem": 0.008962
      },
      "mode3": {
@@ -2668,7 +2668,7 @@
       "sem": 0.000954
      },
      "mode3:ratio": {
-      "value": 0.89221,
+      "value": 0.892211,
       "sem": 0.012695
      },
      "mode3:width": {

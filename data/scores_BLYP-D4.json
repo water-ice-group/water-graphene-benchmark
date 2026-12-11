@@ -7,7 +7,7 @@
  },
  "provenance": {
   "source": "benchmark_all_references.py, read back from benchmark_all_references",
-  "generated": "2026-12-08",
+  "generated": "2026-12-11",
   "system": "19A",
   "n_tag": "n100",
   "graphene": "frozen",
@@ -675,7 +675,7 @@
     "density": 0.875026,
     "orientation": 0.668189,
     "vdos": 0.901177,
-    "sfg": 0.918365,
+    "sfg": 0.918366,
     "friction": 0.878568
    },
    "sem": {
@@ -793,7 +793,7 @@
     },
     "sfg": {
      "combined": {
-      "value": 0.918365,
+      "value": 0.918366,
       "sem": 0.002662
      },
      "mode2": {
@@ -845,7 +845,7 @@
     }
    },
    "sem_is_estimated": false,
-   "overall_equal_weight": 86.0889
+   "overall_equal_weight": 86.08891666666668
   },
   {
    "id": "BLYP-D3-BJ",

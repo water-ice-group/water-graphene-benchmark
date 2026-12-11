@@ -218,7 +218,7 @@ own analysis (checked against it; see [Validation](#how-we-know-the-numbers-are-
 | density | mass density of O and H along z, 0.1 Å bins, every 10 fs |
 | orientation | ⟨cos θ⟩ of the water dipole against the distance from the sheet, every 20 fs |
 | VDOS | Fourier transform of the O and H velocity autocorrelation (2 ps Hann window), normalised |
-| VSFG | Im χ⁽²⁾ from the surface-specific velocity–velocity correlation function (ssVVCF; Eq. S10), separately for the air–water (top) and graphene–water (bottom) interfaces. The non-Condon factor μ′(ω)α′(ω) and the Q(ω)/ω² prefactor are applied when scoring, followed by normalisation to the dangling O–H peak |
+| VSFG | Im χ⁽²⁾ from the surface-specific velocity–velocity correlation function (ssVVCF; Eq. S10), separately for the air–water (top) and graphene–water (bottom) interfaces. The non-Condon factor μ′(ω)α′(ω) and the 1/ω prefactor of Eq. S10 are applied when scoring, followed by normalisation to the dangling O–H peak |
 | friction | the Green–Kubo running integral λ(τ) of the in-plane force on the sheet, and its static part ⟨F²⟩, per replica and averaged |
 
 **The VSFG windows.** The VSFG counts only the water molecules near each
