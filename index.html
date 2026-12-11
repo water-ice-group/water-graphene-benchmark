@@ -322,6 +322,28 @@ td.delta{
 .cbar{display:flex;align-items:center;gap:10px;padding:8px 18px 16px;font-size:11px;color:var(--muted)}
 .cbar .ramp{height:9px;flex:0 0 220px;border-radius:1px;border:1px solid var(--rule)}
 
+/* observable explorer */
+.xtools{display:flex;flex-direction:column;gap:8px;padding:0 18px 10px}
+.xrow{display:flex;align-items:flex-start;gap:10px}
+.xlab{flex:0 0 84px;padding-top:5px;font-family:var(--font-num);font-size:9.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.xrow .chips{flex:1 1 auto}
+.xfns .chip{font-size:11px;padding:3px 8px}
+.xfns .chip[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--sel);
+  box-shadow:inset 0 0 0 1.5px var(--sel)}
+.xfns .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.xfns .chip.quick{border-style:dashed;color:var(--muted)}
+.xread{padding:0 18px 6px;overflow-x:auto}
+.xread table{border-collapse:collapse;font-size:11.5px;min-width:520px}
+.xread table th{text-transform:none;font-family:var(--font-num);font-size:10.5px;letter-spacing:.02em;
+  color:var(--faint);font-weight:500;text-align:right;padding:3px 10px}
+.xread th:first-child,.xread td:first-child{text-align:left}
+.xread td{font-family:var(--font-num);text-align:right;padding:3px 10px;border-top:1px solid var(--rule)}
+.xread td .sw{display:inline-block;width:14px;height:3px;border-radius:1px;margin-right:7px;vertical-align:3px}
+.xread tr.isref td{font-style:italic}
+.clickable,.hit.clickable{cursor:pointer}
+td.cell.clickable:hover div{outline:2px solid var(--accent);outline-offset:-1px}
+
 /* standard-error note under the overall-score panel */
 .semnote{
   padding:0 18px 15px;margin-top:-6px;font-size:11.5px;color:var(--faint);max-width:78ch;
@@ -382,6 +404,10 @@ svg text{font-family:var(--font-num)}
   .themebtn{position:absolute}
   .pbody{padding:0 10px 14px}
   #svg-overall{min-width:640px}
+  #svg-x{min-width:600px}
+  .xtools{padding:0 14px 10px}
+  .xrow{flex-direction:column;gap:4px}
+  .xlab{flex:none;padding-top:0}
   #svg-indiv{min-width:680px}
   .swipehint{
     display:block;padding:0 14px 6px;font-family:var(--font-num);
@@ -456,6 +482,17 @@ svg text{font-family:var(--font-num)}
         </div>
         <div class="modes" id="modes"></div>
         <div class="modenote" id="modenote"></div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <span class="block-title">Share</span>
+          <span class="block-note" id="sharenote"></span>
+        </div>
+        <div class="chips">
+          <button class="chip" id="copylink" title="The address bar always holds the current reference, metric, weights and explorer view">Copy link to this view</button>
+          <button class="chip" id="dlcsv" title="Every XC approximation as ranked on the page, with the current settings">Download table (CSV)</button>
+        </div>
       </div>
     </div>
   </aside>
@@ -567,13 +604,45 @@ svg text{font-family:var(--font-num)}
           approximations, grouped by family and decomposed by observable. Bar
           height gives the <span class="only-d">score</span><span class="only-k">&kappa; (lower is better)</span> and bar width gives the weight assigned to
           that observable, so an observable at zero weight collapses to a
-          hairline.</p>
+          hairline. Hovering a bar breaks its score into the channels it
+          averages; clicking it opens the curves in the Observable Explorer
+          below.</p>
         </div>
         <div class="ptools" id="indivtools"></div>
       </div>
       <div class="swipehint">swipe sideways to see the whole figure &rarr;</div>
       <div class="pbody"><svg id="svg-indiv" role="img"></svg></div>
       <div class="legend" id="leg-metric"></div>
+    </section>
+
+    <!-- ===== observable explorer ===== -->
+    <section class="panel" id="explorer">
+      <div class="bar" style="background:linear-gradient(90deg,var(--m-rdf),var(--m-friction))"></div>
+      <div class="phead">
+        <span class="plet">Curves</span>
+        <div class="ptitle">
+          <h3>Observable Explorer</h3>
+          <p class="cap">The curves behind the scores. Pick an observable and
+          a channel, then up to four XC approximations to overlay on
+          <span class="refname">RPA/QZ</span> (thick line). Shaded bands give the
+          standard error over replicas, the strip underneath the difference
+          from the reference. Clicking a bar in Fig. 4B or 4C, or a cell in
+          Fig. S11, opens it here. The scores in the table are the ones the
+          page uses: each replica is scored against the reference mean and the
+          results averaged, so they cannot be recomputed exactly from the two
+          mean curves drawn.</p>
+        </div>
+        <div class="ptools" id="xtools2"></div>
+      </div>
+      <div class="xtools">
+        <div class="xrow"><span class="xlab">Observable</span><div class="chips" id="xobs"></div></div>
+        <div class="xrow"><span class="xlab">Channel</span><div class="chips" id="xchan"></div></div>
+        <div class="xrow"><span class="xlab">Compare</span><div class="chips xfns" id="xfns"></div></div>
+      </div>
+      <div class="swipehint">swipe sideways to see the whole figure &rarr;</div>
+      <div class="pbody"><svg id="svg-x" role="img"></svg></div>
+      <div class="xread" id="xread"></div>
+      <p class="semnote" id="xstatus" style="margin-top:4px"></p>
     </section>
 
     <!-- ===== SI table ===== -->
@@ -586,7 +655,7 @@ svg text{font-family:var(--font-num)}
           <p class="cap">Heatmap of individual <span class="only-d">scores</span><span class="only-k">&kappa; values (darker is better)</span> for every XC
           approximation considered, together with the group mean for each
           category. Rows are sorted by overall <span class="only-d">score</span><span class="only-k">&kappa;</span>. Column headers carry the
-          current weight, and <b>Δ</b> gives how many places an XC
+          current weight, clicking a cell opens its curves, and <b>Δ</b> gives how many places an XC
           approximation has moved relative to the paper's ranking (equal
           weighting<span class="only-k">, scored with d</span>).</p>
         </div>
@@ -695,7 +764,9 @@ function validatePayload(j){
 function adoptPayload(j, note){
   DATA = validatePayload(j);
   refCache.set(DATA.reference.id, DATA);
-  initState(); computeSigma(); computeHeatLo(); computeBaselineRanks(); buildConsole(); render();
+  initState();
+  if(pendingHash){ applyHash(pendingHash); pendingHash = null; }
+  computeSigma(); computeHeatLo(); computeBaselineRanks(); buildConsole(); render();
   setRefStatus((note || "") + subsetNote() + refNote(), false);
 }
 
@@ -739,7 +810,7 @@ async function loadReference(r){
     adoptPayload(j, `Scoring against ${j.reference.display}, `+
                     `from <code>${refFile(r)}</code>.`);
   }catch(err){
-    refState[r.id] = "missing"; buildRefs();
+    refState[r.id] = "missing"; buildRefs(); pendingHash = null;
     setRefStatus(
       location.protocol === "file:"
         ? `This page is open straight from the filesystem, so it is not allowed `+
@@ -1144,7 +1215,8 @@ function drawOverall(ctx){
       {"text-anchor":"end", "font-size":10.5, fill:readable(r.color), "font-weight":600});
     xl.setAttribute("transform", `translate(${BW/2+3.6},${bot+8}) rotate(-90)`);
 
-    const hit = el("rect", {x:0, y:MT, width:BW, height:PH, class:"hit"}, g);
+    const hit = el("rect", {x:0, y:MT, width:BW, height:PH, class:"hit clickable"}, g);
+    hit.addEventListener("click", ()=>{ hideTip(); openExplorer(r.id); });
     hit.addEventListener("mousemove", e=>showTip(e, tipRows(r, ctx.w)));
     hit.addEventListener("mouseleave", hideTip);
   });
@@ -1398,15 +1470,18 @@ function drawIndiv(ctx){
           } else {
             txt(svg, bx+w/2, y(0)-4, "×", {"text-anchor":"middle", fill:"var(--faint)", "font-size":12});
           }
-          const hit = el("rect", {x:bx, y:top+MT, width:w, height:PH, class:"hit"}, svg);
+          const hit = el("rect", {x:bx, y:top+MT, width:w, height:PH, class:"hit clickable"}, svg);
+          hit.addEventListener("click", ()=>{ hideTip(); openExplorer(r.id, m.id); });
           hit.addEventListener("mousemove", e=>showTip(e,
             `<div class="t">${r.display}</div>`+
             `<div class="r"><span style="color:${m.color}">${m.label}</span>`+
             `<span>${isFinite(d)?d.toFixed(2):"—"}</span></div>`+
             (isK() && isFinite(r.d[m.id]) ? `<div class="r"><span>d</span><span>${(r.d[m.id]*100).toFixed(2)}</span></div>`+
               `<div class="r"><span>σ<sub>d</sub></span><span>${(SIGMA[m.id]*100).toFixed(2)}</span></div>` : "")+
+            subTipLines(r, m.id)+
             `<div class="r"><span>Weight</span><span>${(ctx.w[m.id]*100).toFixed(1)}%</span></div>`+
-            `<div class="r"><span>Overall ${scoreName()}</span><span>${fmtV(r.overall)}</span></div>`));
+            `<div class="r"><span>Overall ${scoreName()}</span><span>${fmtV(r.overall)}</span></div>`+
+            `<div class="r" style="opacity:.7"><span>click to see the curves</span><span></span></div>`));
           hit.addEventListener("mouseleave", hideTip);
           bx += w;
         }
@@ -1501,7 +1576,7 @@ function drawTable(ctx){
     cols.forEach((m,i)=>{
       const v = metricVal(r, m.id);
       const off = ctx.w[m.id] <= 0;
-      html += `<td class="cell"><div style="background:${heatFill(v)};color:${heatText(v)};`+
+      html += `<td class="cell clickable" data-x="${m.id}" title="See the ${m.label} curves"><div style="background:${heatFill(v)};color:${heatText(v)};`+
               `${off?"opacity:.34;":""}">${fmtCell(v)}</div></td>`;
       if(i === S.length-1) html += `<td class="sep"></td>`;
     });
@@ -1536,12 +1611,17 @@ function drawTable(ctx){
     html += dcell;
 
     tr.innerHTML = html;
+    tr.dataset.fn = r.id;
     tr.addEventListener("mousemove", e=>showTip(e, tipRows(r, ctx.w)));
     tr.addEventListener("mouseleave", hideTip);
     tbody.appendChild(tr);
   }
   tbl.appendChild(tbody);
 }
+document.getElementById("tbl").addEventListener("click", e=>{
+  const td = e.target.closest("td[data-x]"), tr = e.target.closest("tr[data-fn]");
+  if(td && tr){ hideTip(); openExplorer(tr.dataset.fn, td.dataset.x); }
+});
 
 /* =========================================================================
    Console
@@ -1806,7 +1886,522 @@ function render(){
   drawScatter(ctx);
   drawIndiv(ctx);
   drawTable(ctx);
+  buildExplorerControls();
+  drawExplorer();
+  writeHash();
 }
+
+/* =========================================================================
+   Observable explorer: the curves behind the scores
+   -------------------------------------------------------------------------
+   data/curves/<id>.json (export_curves.py) holds, per level of theory, every
+   curve prepared exactly as benchmark_all_references.py prepares it before
+   scoring. Every number printed here comes from the scores payload; the
+   curves are only drawn.
+   ========================================================================= */
+const XCHANNELS = {
+  rdf: [["interfacial:O-O","O–O, interface"],["interfacial:H-O","O–H, interface"],
+        ["interfacial:H-H","H–H, interface"],["bulk:O-O","O–O, bulk"],
+        ["bulk:H-O","O–H, bulk"],["bulk:H-H","H–H, bulk"]],
+  density: [["O","Oxygen"],["H","Hydrogen"]],
+  orientation: [["water","Water dipole"]],
+  vdos: [["interfacial:O","O, interface"],["interfacial:H","H, interface"],
+         ["bulk:O","O, bulk"],["bulk:H","H, bulk"]],
+  sfg: [["mode2","Air–water"],["mode3","Graphene–water"]],
+  friction: [["curve","λ(τ)"]],
+};
+/* the sub-scores the Fig. 4B tooltip breaks an observable into */
+const XSUBS = {
+  rdf: XCHANNELS.rdf,
+  density: [["O","O profile"],["H","H profile"],["ratio","ρ₂/ρ₁"]],
+  orientation: [],
+  vdos: XCHANNELS.vdos,
+  sfg: [["mode2","Air–water"],["mode3","Graphene–water"]],
+  friction: [["curve","λ(τ)"],["scalar","λ static"]],
+};
+const XAXES = {
+  rdf:         {x:"r  [Å]",                       y:"g(r)"},
+  density:     {x:"Distance from the sheet  [Å]", y:"ρ(z)  [g cm⁻³]"},
+  orientation: {x:"Distance from the sheet  [Å]", y:"⟨cos θ⟩"},
+  vdos:        {x:"Frequency  [cm⁻¹]",            y:"VDOS  (normalised)"},
+  sfg:         {x:"Frequency  [cm⁻¹]",            y:"Im χ⁽²⁾  (normalised)"},
+  friction:    {x:"τ  [ps]",                      y:"λ(τ)  [10⁴ N s m⁻³]"},
+};
+const XDASH = ["", "7 4", "2 3", "9 3 2 3"];
+const XMAX_SEL = 4;
+const xstate = {obs:"rdf", chan:{}, sel:[], picked:false};
+
+const curveCache = new Map();          // id -> Promise<json | null>
+function loadCurves(id){
+  if(!curveCache.has(id))
+    curveCache.set(id, fetch(`data/curves/${id}.json`, {cache:"no-store"})
+      .then(r=>r.ok ? r.json() : null).catch(()=>null));
+  return curveCache.get(id);
+}
+
+/* The inline baseline drops the sub-scores to stay small; fetch them from the
+   reference's own payload the first time they are wanted. */
+const subFetch = new Map();
+function ensureSubmetrics(){
+  if(DATA.functionals.some(f=>f.submetrics)) return Promise.resolve(true);
+  const id = DATA.reference.id;
+  if(!subFetch.has(id))
+    subFetch.set(id, fetch(refFile(refEntry(id)), {cache:"no-store"})
+      .then(r=>r.ok ? r.json() : null)
+      .then(j=>{
+        if(!j || !j.reference || j.reference.id !== id) return false;
+        const by = new Map(j.functionals.map(f=>[f.id, f]));
+        const target = refCache.get(id) || DATA;
+        for(const f of target.functionals){
+          const g = by.get(f.id);
+          if(g && g.submetrics) f.submetrics = g.submetrics;
+        }
+        return true;
+      }).catch(()=>false));
+  return subFetch.get(id);
+}
+function subScore(f, obs, key){
+  // rows drawn before the sub-scores arrived are copies: look the id up
+  if(f && !f.submetrics) f = DATA.functionals.find(x=>x.id === f.id) || f;
+  const s = f && f.submetrics && f.submetrics[obs] && f.submetrics[obs][key];
+  return s && isFinite(s.value) ? s.value : NaN;
+}
+function subTipLines(f, obs){
+  const subs = XSUBS[obs] || [];
+  const lines = subs.map(([k, lab])=>{
+    const v = subScore(f, obs, k);
+    return isFinite(v)
+      ? `<div class="r" style="opacity:.85"><span>&nbsp;&nbsp;${lab}</span><span>${(v*100).toFixed(1)}</span></div>`
+      : "";
+  }).join("");
+  return lines;
+}
+
+function xChannels(){ return XCHANNELS[xstate.obs] || []; }
+function xChan(){
+  const ch = xChannels();
+  const c = xstate.chan[xstate.obs];
+  return ch.some(x=>x[0] === c) ? c : (ch[0] ? ch[0][0] : null);
+}
+/** The score of one channel, or of the observable when it has one channel. */
+function chanScore(f, obs, chan){
+  if(obs === "orientation") return subScore(f, obs, "water");
+  if(obs === "friction") return subScore(f, obs, "curve");
+  return subScore(f, obs, chan);
+}
+/** Unless the reader has picked, show the best and the worst on this channel. */
+function xDefaultSel(){
+  const obs = xstate.obs, chan = xChan();
+  const all = DATA.functionals.map(f=>({id:f.id, v:chanScore(f, obs, chan), h:f.d[obs]}));
+  // rank on the channel's own score; fall back to the observable's only when
+  // no sub-scores are loaded (file:// without the payload)
+  const haveSub = all.some(r=>isFinite(r.v));
+  const rows = all.map(r=>({...r, s:haveSub ? r.v : r.h}))
+    .filter(r=>isFinite(r.s)).sort((a,b)=>b.s-a.s);
+  if(!rows.length) return [];
+  return rows.length > 1 ? [rows[0].id, rows[rows.length-1].id] : [rows[0].id];
+}
+
+function openExplorer(id, obs){
+  if(obs && DATA.metrics.some(m=>m.id === obs)) xstate.obs = obs;
+  if(id && id !== DATA.reference.id){
+    xstate.sel = [id, ...xstate.sel.filter(x=>x !== id)].slice(0, 2);
+    xstate.picked = true;
+  }
+  buildExplorerControls(); drawExplorer();
+  document.getElementById("explorer").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function buildExplorerControls(){
+  if(!DATA.metrics.some(m=>m.id === xstate.obs)) xstate.obs = DATA.metrics[0].id;
+  const ob = document.getElementById("xobs"); ob.innerHTML = "";
+  for(const m of DATA.metrics){
+    const b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("aria-pressed", m.id === xstate.obs ? "true" : "false");
+    b.innerHTML = `<span style="display:inline-block;width:8px;height:8px;border-radius:1px;`+
+                  `background:${m.color};margin-right:6px"></span>${m.label}`;
+    b.addEventListener("click", ()=>{ xstate.obs = m.id; buildExplorerControls(); drawExplorer(); });
+    ob.appendChild(b);
+  }
+  const cb = document.getElementById("xchan"); cb.innerHTML = "";
+  const cur = xChan();
+  for(const [k, lab] of xChannels()){
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = lab;
+    b.setAttribute("aria-pressed", k === cur ? "true" : "false");
+    b.addEventListener("click", ()=>{ xstate.chan[xstate.obs] = k; buildExplorerControls(); drawExplorer(); });
+    cb.appendChild(b);
+  }
+
+  const ids = new Set(DATA.functionals.map(f=>f.id));
+  xstate.sel = xstate.sel.filter(id=>ids.has(id));
+  if(!xstate.picked || !xstate.sel.length) xstate.sel = xDefaultSel();
+
+  const fb = document.getElementById("xfns"); fb.innerHTML = "";
+  const quick = (label, fn, title)=>{
+    const b = document.createElement("button");
+    b.className = "chip quick"; b.textContent = label; b.title = title;
+    b.addEventListener("click", ()=>{ fn(); buildExplorerControls(); drawExplorer(); });
+    fb.appendChild(b);
+  };
+  quick("Best and worst", ()=>{ xstate.picked = false; },
+        "The best and the worst XC approximation on this channel");
+  quick("Clear", ()=>{ xstate.sel = []; xstate.picked = true; }, "Reference only");
+  const order = [...DATA.functionals].sort((a,b)=>{
+    const fa = REF_ROSTER.findIndex(r=>r.id === a.id), fb2 = REF_ROSTER.findIndex(r=>r.id === b.id);
+    return (fa < 0 ? 999 : fa) - (fb2 < 0 ? 999 : fb2);
+  });
+  for(const f of order){
+    const on = xstate.sel.includes(f.id);
+    const b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.style.setProperty("--sel", readable(f.color));
+    const hasSub = DATA.functionals.some(g=>isFinite(chanScore(g, xstate.obs, xChan())));
+    if(hasSub && !isFinite(chanScore(f, xstate.obs, xChan()))){
+      b.style.opacity = .45;
+      b.title = `${f.display} has no ${(xChannels().find(c=>c[0] === xChan())||["",""])[1]} data`;
+    }
+    b.innerHTML = `<span class="sw" style="background:${fillOf(f.color)};border:1px solid ${edgeOf(f.color)}"></span>${f.display}`;
+    b.addEventListener("click", ()=>{
+      xstate.picked = true;
+      xstate.sel = on ? xstate.sel.filter(x=>x !== f.id)
+                      : [...xstate.sel, f.id].slice(-XMAX_SEL);
+      buildExplorerControls(); drawExplorer();
+    });
+    fb.appendChild(b);
+  }
+}
+
+function niceTicks(lo, hi, n = 5){
+  const span = hi - lo; if(!(span > 0)) return [lo];
+  const raw = span/n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const st = [1,2,2.5,5,10].map(k=>k*mag).find(k=>k >= raw) || 10*mag;
+  const out = [];
+  for(let v = Math.ceil(lo/st - 1e-9)*st; v <= hi + 1e-9*st; v += st) out.push(+v.toPrecision(10));
+  return out;
+}
+function fmtTickX(v){ return Math.abs(v) >= 100 ? v.toFixed(0) : +v.toPrecision(4) + ""; }
+function interp(xs, ys, x){
+  if(x <= xs[0]) return ys[0];
+  if(x >= xs[xs.length-1]) return ys[ys.length-1];
+  let lo = 0, hi = xs.length-1;
+  while(hi - lo > 1){ const mid = (lo+hi) >> 1; if(xs[mid] <= x) lo = mid; else hi = mid; }
+  const t = (x - xs[lo])/(xs[hi] - xs[lo]);
+  return ys[lo] + t*(ys[hi] - ys[lo]);
+}
+
+let xToken = 0;
+async function drawExplorer(){
+  const tok = ++xToken;
+  writeHash();
+  const obs = xstate.obs, chan = xChan();
+  const refId = DATA.reference.id;
+  const sel = xstate.sel.slice();
+  const status = document.getElementById("xstatus");
+  const [refC, ...selC] = await Promise.all([loadCurves(refId), ...sel.map(loadCurves)]);
+  await ensureSubmetrics();
+  if(tok !== xToken) return;                                  // superseded
+
+  const svg = document.getElementById("svg-x");
+  clear(svg);
+  const read = document.getElementById("xread");
+  read.innerHTML = "";
+
+  const refCurve = getCurveOf(refC, obs, chan);
+  if(!refCurve){
+    svg.setAttribute("viewBox", "0 0 10 1"); svg.setAttribute("height", 0);
+    status.innerHTML = location.protocol === "file:"
+      ? `The curves are read from <code>data/curves/</code>, which a page opened `+
+        `straight from the filesystem is not allowed to fetch. Serve the folder `+
+        `(<code>python -m http.server</code>) to see them.`
+      : `No curves for ${DATA.reference.display} on this channel. `+
+        `Write them with <code>python export_curves.py</code>.`;
+    return;
+  }
+  const missing = [];
+  const series = [];
+  sel.forEach((id, i)=>{
+    const f = DATA.functionals.find(x=>x.id === id);
+    const c = getCurveOf(selC[i], obs, chan);
+    if(!f) return;
+    if(!c){ missing.push(f.display); return; }
+    series.push({f, c, cfull:selC[i], dash:XDASH[series.length % XDASH.length]});
+  });
+  const chLab = (xChannels().find(c=>c[0] === chan)||["",""])[1];
+  status.innerHTML = missing.length
+    ? `No ${chLab} curve for ${missing.join(", ")}`+
+      (/bulk/.test(chan) ? " (no bulk-water simulation at this level of theory)." : ".") : "";
+
+  /* ---- ranges ---- */
+  const xr = xRange(obs, refCurve, refC);
+  const inX = (c)=>c.x.map((x,i)=>[x, c.y[i], c.s ? c.s[i] : 0])
+                       .filter(p=>p[0] >= xr[0] && p[0] <= xr[1] && p[1] !== null);
+  let ylo = Infinity, yhi = -Infinity;
+  for(const c of [refCurve, ...series.map(s=>s.c)])
+    for(const [, y, s] of inX(c)){ ylo = Math.min(ylo, y - (s||0)); yhi = Math.max(yhi, y + (s||0)); }
+  if(obs === "sfg" || obs === "orientation" || obs === "friction") { ylo = Math.min(ylo, 0); yhi = Math.max(yhi, 0); }
+  else ylo = Math.min(ylo, 0);
+  const pad = (yhi - ylo)*0.06; ylo -= (ylo < 0 ? pad : 0); yhi += pad;
+
+  const W = 1000, ML = 66, MR = 18, MT = 12, PH = 300, GAP = 16, RH = 100, MB = 46;
+  const H = MT + PH + GAP + RH + MB;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.style.width = "100%"; svg.style.maxWidth = W + "px"; svg.style.height = "auto";
+  const PW = W - ML - MR;
+  const X = v => ML + (v - xr[0])/(xr[1] - xr[0])*PW;
+  const Y = v => MT + PH - (v - ylo)/(yhi - ylo)*PH;
+  const clipId = "xclip";
+  const defs = el("defs", {}, svg);
+  const cp = el("clipPath", {id:clipId}, defs);
+  el("rect", {x:ML, y:MT, width:PW, height:PH}, cp);
+  const cp2 = el("clipPath", {id:clipId+"r"}, defs);
+  el("rect", {x:ML, y:MT+PH+GAP, width:PW, height:RH}, cp2);
+
+  /* ---- decorations specific to an observable ---- */
+  const deco = el("g", {"clip-path":`url(#${clipId})`}, svg);
+  if(obs === "orientation" && refCurve.w){
+    // the reference's population N(z): what weights each bin in the score
+    const top = ylo + 0.33*(yhi - ylo);
+    let d = `M${X(refCurve.x[0])},${Y(ylo)}`;
+    refCurve.x.forEach((x,i)=>{ d += `L${X(x)},${Y(ylo + (refCurve.w[i]||0)*(top - ylo))}`; });
+    d += `L${X(refCurve.x[refCurve.x.length-1])},${Y(ylo)}Z`;
+    el("path", {d, fill:"var(--ink-2)", "fill-opacity":.08, stroke:"none"}, deco);
+    txt(deco, X(Math.min(refCurve.x_max || xr[1], xr[1])) - 8, Y(ylo) - 7,
+        "shaded: N(z) of the reference, the weight of each bin",
+        {"font-size":9.5, fill:"var(--faint)", "text-anchor":"end"});
+    if(refCurve.x_max && refCurve.x_max < xr[1]){
+      el("rect", {x:X(refCurve.x_max), y:MT, width:X(xr[1]) - X(refCurve.x_max), height:PH,
+                  fill:"var(--surface-sunk)", "fill-opacity":.85}, deco);
+      txt(deco, X(refCurve.x_max)+6, MT+14, "not scored", {"font-size":9.5, fill:"var(--faint)"});
+    }
+  }
+  if(obs === "density" && chan === "O" && refC.density && refC.density.windows){
+    const w = refC.density.windows;
+    for(const [k, [a, b]] of [["ρ₁", w.x1], ["ρ₂", w.x2]]){
+      el("rect", {x:X(a), y:MT, width:X(b)-X(a), height:PH,
+                  fill:"var(--accent)", "fill-opacity":k === "ρ₁" ? .06 : .035}, deco);
+      txt(deco, (X(a)+X(b))/2, MT+14, `${k} window`, {"font-size":9.5, fill:"var(--faint)", "text-anchor":"middle"});
+    }
+  }
+
+  /* ---- grid + axes ---- */
+  for(const v of niceTicks(xr[0], xr[1], 7)){
+    el("line", {x1:X(v), x2:X(v), y1:MT, y2:MT+PH+GAP+RH, class:"gridline"}, svg);
+    txt(svg, X(v), MT+PH+GAP+RH+15, fmtTickX(v), {class:"ticklab", "text-anchor":"middle"});
+  }
+  for(const v of niceTicks(ylo, yhi, 5)){
+    el("line", {x1:ML, x2:ML+PW, y1:Y(v), y2:Y(v), class:"gridline"}, svg);
+    txt(svg, ML-8, Y(v)+3.5, fmtTickX(v), {class:"ticklab", "text-anchor":"end"});
+  }
+  if(ylo < 0) el("line", {x1:ML, x2:ML+PW, y1:Y(0), y2:Y(0), stroke:"var(--rule)", "stroke-width":1}, svg);
+  el("rect", {x:ML, y:MT, width:PW, height:PH, fill:"none", stroke:"var(--rule)", "stroke-width":1.1}, svg);
+  txt(svg, ML+PW/2, H-8, XAXES[obs].x, {class:"axislab", "text-anchor":"middle"});
+  const yl = txt(svg, 0, 0, XAXES[obs].y, {class:"axislab", "text-anchor":"middle"});
+  yl.setAttribute("transform", `translate(15,${MT+PH/2}) rotate(-90)`);
+
+  /* ---- curves ---- */
+  const plot = el("g", {"clip-path":`url(#${clipId})`}, svg);
+  const pathOf = (pts, Yf) => pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Yf(p[1]).toFixed(1)}`).join("");
+  const band = (pts, col) => {
+    if(!pts.some(p=>p[2] > 0)) return;
+    const up = pts.map(p=>[p[0], p[1]+p[2]]), dn = pts.map(p=>[p[0], p[1]-p[2]]).reverse();
+    el("path", {d:pathOf(up, Y) + pathOf(dn, Y).replace(/^M/, "L") + "Z",
+                fill:col, "fill-opacity":.18, stroke:"none"}, plot);
+  };
+  const refCol = "var(--ink)";
+  const refPts = inX(refCurve);
+  band(refPts, refCol);
+  series.forEach(s=>{ s.pts = inX(s.c); s.col = readable(s.f.color); band(s.pts, s.col); });
+  el("path", {d:pathOf(refPts, Y), fill:"none", stroke:refCol, "stroke-width":2.6,
+              "stroke-linejoin":"round"}, plot);
+  series.forEach(s=>{
+    el("path", {d:pathOf(s.pts, Y), fill:"none", stroke:s.col, "stroke-width":1.9,
+                "stroke-dasharray":s.dash || null, "stroke-linejoin":"round"}, plot);
+  });
+  if(obs === "friction"){
+    for(const s of [{pts:refPts, col:refCol}, ...series])
+      for(const p of s.pts) el("circle", {cx:X(p[0]), cy:Y(p[1]), r:2.2, fill:s.col}, plot);
+  }
+  if(obs === "sfg"){
+    // the two peak positions the score compares, marked on every spectrum
+    for(const s of [{c:refCurve, col:refCol}, ...series]){
+      const dsc = s.c.desc || {};
+      for(const k of ["hbond_pos", "freeoh_pos"]){
+        const x = dsc[k]; if(!isFinite(x)) continue;
+        const y = interp(s.c.x, s.c.y, x);
+        el("circle", {cx:X(x), cy:Y(y), r:4, fill:"var(--surface)", stroke:s.col, "stroke-width":1.8}, plot);
+      }
+    }
+  }
+
+  /* ---- residual strip ---- */
+  const R0 = MT + PH + GAP;
+  const resid = series.map(s=>({s, pts:refPts.map(([x, y])=>[x, interp(s.c.x, s.c.y, x) - y])}));
+  const rmax = Math.max(1e-12, ...resid.flatMap(r=>r.pts.map(p=>Math.abs(p[1]))));
+  const RY = v => R0 + RH/2 - v/(rmax*1.1)*(RH/2);
+  el("rect", {x:ML, y:R0, width:PW, height:RH, fill:"none", stroke:"var(--rule)", "stroke-width":1.1}, svg);
+  el("line", {x1:ML, x2:ML+PW, y1:RY(0), y2:RY(0), stroke:refCol, "stroke-width":1.4}, svg);
+  const rt = niceTicks(-rmax*1.05, rmax*1.05, 4).filter(v=>Math.abs(v) <= rmax*1.1);
+  for(const v of rt) txt(svg, ML-8, RY(v)+3.5, fmtTickX(v), {class:"ticklab", "text-anchor":"end"});
+  const rl = txt(svg, 0, 0, "Δ vs ref.", {class:"axislab", "text-anchor":"middle"});
+  rl.setAttribute("transform", `translate(15,${R0+RH/2}) rotate(-90)`);
+  const rg = el("g", {"clip-path":`url(#${clipId}r)`}, svg);
+  resid.forEach(r=>el("path", {d:pathOf(r.pts, RY), fill:"none", stroke:r.s.col, "stroke-width":1.6,
+                              "stroke-dasharray":r.s.dash || null}, rg));
+  if(!series.length)
+    txt(svg, ML+PW/2, R0+RH/2+4, "pick an XC approximation above to compare",
+        {"font-size":10.5, fill:"var(--faint)", "text-anchor":"middle"});
+
+  /* ---- read-out table ---- */
+  drawExplorerTable(obs, chan, refC, refCurve, series);
+}
+function getCurveOf(c, obs, chan){
+  if(!c || !c[obs]) return null;
+  const o = c[obs];
+  if(obs === "rdf" || obs === "vdos"){
+    const [cond, sp] = chan.split(":");
+    return (o[cond] && o[cond][sp]) || null;
+  }
+  if(obs === "density" || obs === "sfg") return o[chan] || null;
+  return o.x ? o : null;
+}
+function xRange(obs, ref){
+  const xs = ref.x, ys = ref.y;
+  const last = xs[xs.length-1];
+  if(obs === "vdos") return [0, Math.min(4200, last)];
+  if(obs === "sfg") return [Math.max(2600, xs[0]), Math.min(4000, last)];
+  if(obs === "friction") return [0, last];
+  if(obs === "orientation") return [Math.floor(xs[0]), Math.min(last, Math.max(14, (ref.x_max||11) + 3))];
+  if(obs === "density"){
+    let hi = 0; ys.forEach((y,i)=>{ if(y > 0.005) hi = xs[i]; });
+    return [0, Math.ceil(hi + 1)];
+  }
+  // rdf: start just before the first rise
+  let lo = 0; for(let i = 0; i < xs.length; i++) if(ys[i] > 0.02){ lo = xs[i]; break; }
+  return [Math.max(0, Math.floor((lo - 0.4)*2)/2), last];
+}
+function drawExplorerTable(obs, chan, refC, refCurve, series){
+  const read = document.getElementById("xread");
+  const pct = v => isFinite(v) ? (v*100).toFixed(1) : "—";
+  const head = ["", obs === "friction" ? "d, λ(τ)" : (xChannels().length > 1 ? "d, this channel" : "d")];
+  const extra = [];
+  if(obs === "density" && chan === "O") extra.push(["ρ₂/ρ₁", c=>c.density && c.density.ratio ? c.density.ratio.ratio.toFixed(3) : "—"]);
+  if(obs === "sfg"){
+    const dd = c=>(c.sfg && c.sfg[chan] && c.sfg[chan].desc) || {};
+    extra.push(["H-bond peak (cm⁻¹)", c=>isFinite(dd(c).hbond_pos) ? dd(c).hbond_pos.toFixed(0) : "—"]);
+    extra.push(["Free-OH peak (cm⁻¹)", c=>isFinite(dd(c).freeoh_pos) ? dd(c).freeoh_pos.toFixed(0) : "—"]);
+    extra.push(["Ratio", c=>isFinite(dd(c).ratio) ? dd(c).ratio.toFixed(2) : "—"]);
+    extra.push(["H-bond FWHM (cm⁻¹)", c=>isFinite(dd(c).width) ? dd(c).width.toFixed(0) : "—"]);
+  }
+  if(obs === "friction"){
+    const refS = refC.friction && refC.friction.scalar ? refC.friction.scalar.mean : NaN;
+    extra.push(["λ static / ref.", c=>{
+      const v = c.friction && c.friction.scalar ? c.friction.scalar.mean : NaN;
+      return isFinite(v) && isFinite(refS) && refS ? (v/refS).toFixed(3) : "—";
+    }]);
+  }
+  const subCols = obs === "sfg" ? [["position","d, peaks"],["ratio","d, ratio"],["width","d, width"]]
+                : obs === "density" && chan === "O" ? [["ratio","d, ρ₂/ρ₁"]]
+                : obs === "friction" ? [["scalar","d, λ static"]] : [];
+  const headRow = [...head, ...subCols.map(s=>s[1]), ...extra.map(e=>e[0]),
+                   `${DATA.metrics.find(m=>m.id === obs).label} ${scoreName()}`];
+  let html = `<table><thead><tr>${headRow.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`;
+  const subKey = k => obs === "sfg" ? `${chan}:${k}` : k;
+  const row = (name, col, dash, c, f, isRef)=>{
+    let r = `<tr class="${isRef ? "isref" : ""}"><td><span class="sw" style="background:${col};`+
+            `${dash ? `background:repeating-linear-gradient(90deg,${col} 0 4px,transparent 4px 6px);` : ""}"></span>${name}</td>`;
+    r += `<td>${isRef ? "ref" : pct(chanScore(f, obs, chan))}</td>`;
+    for(const [k] of subCols) r += `<td>${isRef ? "ref" : pct(subScore(f, obs, subKey(k)))}</td>`;
+    for(const [, fn] of extra) r += `<td>${c ? fn(c) : "—"}</td>`;
+    r += `<td>${isRef ? (isK() ? "0.00" : "100.0") : fmtV(metricVal(f, obs))}</td></tr>`;
+    return r;
+  };
+  html += row(DATA.reference.display, "var(--ink)", "", refC, null, true);
+  for(const s of series) html += row(s.f.display, s.col, s.dash, s.cfull, s.f, false);
+  read.innerHTML = html + "</tbody></table>";
+}
+
+/* =========================================================================
+   Shareable view: the address bar carries the reference, the metric, the
+   weights and the explorer, so a copied link reopens the same page.
+   ========================================================================= */
+let pendingHash = null;
+function applyHash(h){
+  if(h.get("score") === "kappa") state.mode = "kappa";
+  const w = h.get("w");
+  if(w) for(const kv of w.split(",")){
+    const [k, v] = kv.split(":");
+    if(k in state.weights && v !== "" && isFinite(+v))
+      state.weights[k] = Math.max(0, Math.min(100, Math.round(+v)));
+  }
+  const g = h.get("g");
+  if(g) for(const kv of g.split(",")){
+    const [k, v] = kv.split(":");
+    if(k in state.group && (v === "s" || v === "d")) state.group[k] = v === "s" ? "structure" : "dynamics";
+  }
+  const obs = h.get("obs");
+  if(obs) xstate.obs = obs;
+  const ch = h.get("ch");
+  if(obs && ch) xstate.chan[obs] = ch;
+  const c = h.get("cmp");
+  if(c !== null){ xstate.sel = c.split(",").filter(Boolean).slice(0, XMAX_SEL); xstate.picked = true; }
+}
+function writeHash(){
+  const h = new URLSearchParams();
+  if(DATA.reference.id !== BASELINE.reference.id) h.set("ref", DATA.reference.id);
+  if(isK()) h.set("score", "kappa");
+  if(DATA.metrics.some(m=>state.weights[m.id] !== 20))
+    h.set("w", DATA.metrics.map(m=>`${m.id}:${state.weights[m.id]}`).join(","));
+  if(DATA.metrics.some(m=>state.group[m.id] !== m.group))
+    h.set("g", DATA.metrics.map(m=>`${m.id}:${state.group[m.id][0]}`).join(","));
+  if(xstate.obs !== DATA.metrics[0].id || xstate.chan[xstate.obs]) h.set("obs", xstate.obs);
+  if(xstate.chan[xstate.obs]) h.set("ch", xstate.chan[xstate.obs]);
+  if(xstate.picked) h.set("cmp", xstate.sel.join(","));
+  const str = h.toString().replace(/%3A/g, ":").replace(/%2C/g, ",");
+  try{ history.replaceState(null, "", str ? "#" + str : location.pathname + location.search); }
+  catch(e){ /* some file:// contexts refuse; the view still works */ }
+}
+
+function tableCSV(){
+  const ctx = computeRows();
+  const q = v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  const num = v => isFinite(v) ? (isK() ? v.toFixed(4) : v.toFixed(2)) : "";
+  const lines = [
+    `# Graphene-water multi-observable scores, ${isK() ? "kappa = (1 - d)/sigma_d, lower is better" : "similarity score d in %, higher is better"}`,
+    `# reference: ${DATA.reference.display}`,
+    `# weights: ${DATA.metrics.map(m=>`${m.label} ${(ctx.w[m.id]*100).toFixed(1)}%`).join("; ")}`,
+    `# structure: ${DATA.metrics.filter(m=>state.group[m.id] === "structure").map(m=>m.label).join(", ") || "none"}; `+
+      `dynamics: ${DATA.metrics.filter(m=>state.group[m.id] === "dynamics").map(m=>m.label).join(", ") || "none"}`,
+    `# link: ${location.href}`,
+    ["rank", "id", "name", ...DATA.metrics.map(m=>m.label), "structure", "dynamics",
+     "overall", "overall_sem", "rank_equal_weight_d"].join(","),
+  ];
+  let rank = 0;
+  for(const r of ctx.ordered){
+    if(r.isRef) continue;
+    const rk = isFinite(r.overall) ? ++rank : "";
+    lines.push([rk, q(r.id), q(r.display), ...DATA.metrics.map(m=>num(metricVal(r, m.id))),
+                num(r.struct), num(r.dyn), num(r.overall), num(r.overallSem),
+                (baselineRanks && baselineRanks[r.id]) || ""].join(","));
+  }
+  return lines.join("\n") + "\n";
+}
+document.getElementById("dlcsv").addEventListener("click", ()=>{
+  const blob = new Blob([tableCSV()], {type:"text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `scores_vs_${DATA.reference.id}${isK() ? "_kappa" : ""}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+});
+document.getElementById("copylink").addEventListener("click", async ()=>{
+  writeHash();
+  const note = document.getElementById("sharenote");
+  try{ await navigator.clipboard.writeText(location.href); note.textContent = "link copied"; }
+  catch(e){ note.textContent = "copy the address bar"; }
+  setTimeout(()=>{ note.textContent = ""; }, 2500);
+});
 
 /* ---------- loading an exported scores.json ---------- */
 document.getElementById("jsonfile").addEventListener("change", ev=>{
@@ -1842,6 +2437,14 @@ document.getElementById("reffilter").addEventListener("input", ev=>{
 
 /* ---------- boot ---------- */
 initState();
+{
+  const h = new URLSearchParams(location.hash.slice(1));
+  const want = h.get("ref");
+  if(want && want !== DATA.reference.id && refRoster().some(r=>r.id === want)){
+    pendingHash = h;
+    setTimeout(()=>loadReference(refEntry(want)), 0);
+  } else applyHash(h);
+}
 computeSigma();
 computeHeatLo();
 computeBaselineRanks();
@@ -1849,6 +2452,7 @@ buildConsole();
 syncThemeIcon();
 render();
 loadManifest();
+ensureSubmetrics().then(ok=>{ if(ok) render(); });
 addEventListener("resize", ()=>{ /* SVGs are viewBox-scaled; nothing to do */ });
 </script>
 

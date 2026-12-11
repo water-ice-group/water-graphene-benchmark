@@ -55,19 +55,20 @@ It lies between 0 and 1 (1 = identical) and treats both arguments the same way. 
 python -m http.server        # then open http://localhost:8000
 ```
 
-Opening `index.html` straight from disk also works, but only with RPA/QZ as the reference: browsers do not let a `file://` page load the other references from `data/`.
+Opening `index.html` straight from disk also works, but only with RPA/QZ as the reference and without the curves in the Observable Explorer: browsers do not let a `file://` page load anything from `data/`.
 
 ## What is in this repository
 
 | | |
 |---|---|
 | `index.html` | the whole page (markup, styles and logic), with the RPA/QZ scores built in |
-| `data/` | one `scores_<reference>.json` per reference, plus `manifest.json` |
+| `data/` | one `scores_<reference>.json` per reference, plus `manifest.json`; `data/curves/` holds the curves the Observable Explorer draws, one file per level of theory |
 | `scripts/` | **the pipeline for scoring a new model**: an ASE driver that runs the paper's simulations with it, the analysis of its trajectories, and the paper's reduced observables to score against ([`scripts/README.md`](scripts/README.md)) |
 | `benchmark_all_references.py` | the scoring itself: every level of theory against every other one |
 | `benchmark_all_references/` | its output, the score matrix the website is built from |
 | `export_web_data.py` | turns that matrix into `data/` |
 | `sync_inline_baseline.py` | keeps the RPA/QZ scores built into `index.html` in step with `data/` |
+| `export_curves.py` | writes `data/curves/` from the reduced observables in `scripts/reference_data/` |
 
 ## Rebuilding the website data
 
@@ -86,6 +87,7 @@ The second step is required. `index.html` carries its own copy of the RPA/QZ sco
 python scripts/validation/check_bundle.py --write   # recompute benchmark_all_references/*.csv
 python export_web_data.py --refs all --from-benchmark benchmark_all_references --relative-paths
 python sync_inline_baseline.py
+python export_curves.py                             # only if the curve preparation changed
 ```
 
 Without `--write`, `check_bundle.py` only checks that the bundle reproduces the committed matrix (it takes about 10 s).

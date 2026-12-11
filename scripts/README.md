@@ -281,11 +281,13 @@ From the repository root, after step 3:
 ```sh
 python export_web_data.py --refs all --from-benchmark scores --relative-paths
 python sync_inline_baseline.py
+python export_curves.py --observables observables/MyModel
 python -m http.server            # then open http://localhost:8000
 ```
 
 Your model then appears in every figure of the page, as a family of its own
-(a triangle in the structure–dynamics plot, its own block of bars). This
+(a triangle in the structure–dynamics plot, its own block of bars), and the
+third line puts its curves in the Observable Explorer, next to the paper's. This
 overwrites `data/` and `index.html`, so do it on a copy or a branch of the
 repository if you want to keep the published page.
 
