@@ -514,7 +514,7 @@ svg text{font-family:var(--font-num)}
       <span class="block-title" style="margin-top:8px">How scoring works</span>
       <p>Setting the weights in the console recomputes the individual
       scores, the overall score, and the structure and dynamics scores,
-      reproducing Figure 4B, 4C, 4D and Figure S11 of the Supporting
+      reproducing Figure 4B, 4C, 4D and Figure S12 of the Supporting
       Information. Everything on the page is scored against
       <span class="refname">RPA/QZ</span>. The reference can be changed in
       the console, including to experiment, which is measured for the VSFG
@@ -627,7 +627,7 @@ svg text{font-family:var(--font-num)}
           <span class="refname">RPA/QZ</span> (thick line). Shaded bands give the
           standard error over replicas, the strip underneath the difference
           from the reference. Clicking a bar in Fig. 4B or 4C, or a cell in
-          Fig. S11, opens it here. The scores in the table are the ones the
+          Fig. S12, opens it here. The scores in the table are the ones the
           page uses: each replica is scored against the reference mean and the
           results averaged, so they cannot be recomputed exactly from the two
           mean curves drawn.</p>
@@ -649,7 +649,7 @@ svg text{font-family:var(--font-num)}
     <section class="panel">
       <div class="bar" style="background:var(--ink-2)"></div>
       <div class="phead">
-        <span class="plet">Fig. S11</span>
+        <span class="plet">Fig. S12</span>
         <div class="ptitle">
           <h3>Full Breakdown</h3>
           <p class="cap">Heatmap of individual <span class="only-d">scores</span><span class="only-k">&kappa; values (darker is better)</span> for every XC
@@ -1503,7 +1503,7 @@ function drawIndiv(ctx){
   });
 }
 /* =========================================================================
-   Fig. S11, full breakdown
+   Fig. S12, full breakdown
    ========================================================================= */
 function drawTable(ctx){
   const tbl = document.getElementById("tbl");

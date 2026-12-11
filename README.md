@@ -32,7 +32,7 @@ The paper assesses a broad set of DFT exchange-correlation (XC) approximations a
 
 The scores are averaged into structure, dynamics and overall scores.
 
-The website reproduces **Figures 4B, 4C, 4D and S11** of the manuscript, and lets you:
+The website reproduces **Figures 4B, 4C, 4D and S12** of the manuscript, and lets you:
 
 - **reweight the six observables**, individually or with presets, and see every score update;
 - **change the reference.** RPA/QZ is the default, but any of the 24 levels of theory can play the reference. So can experiment, which scores the VSFG spectra alone, against the HD-VSFG measurements of Wang et al., *Angew. Chem. Int. Ed.* **63**, e202319503 (2024).
