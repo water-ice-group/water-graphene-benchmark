@@ -1,0 +1,103 @@
+&GLOBAL
+  PROJECT_NAME b3lyp-first
+  RUN_TYPE ENERGY_FORCE
+  EXTENDED_FFT_LENGTHS T
+  PREFERRED_FFT_LIBRARY FFTW3
+  FFTW_PLAN_TYPE MEASURE
+&END GLOBAL
+
+&FORCE_EVAL
+    METHOD Quickstep
+    &DFT
+        BASIS_SET_FILE_NAME BASIS_ccGRB_UZH
+        BASIS_SET_FILE_NAME BASIS_ADMM_UZH
+        BASIS_SET_FILE_NAME BASIS_ADMM
+        POTENTIAL_FILE_NAME POTENTIAL
+
+        &QS
+            METHOD GPW
+            EPS_DEFAULT 1.0E-10
+            MIN_PAIR_LIST_RADIUS -1
+        &END QS
+
+        &MGRID
+            CUTOFF 1050
+            REL_CUTOFF 50
+            NGRIDS 5
+        &END MGRID
+
+        &SCF
+            MAX_SCF 300
+            SCF_GUESS ATOMIC
+            EPS_SCF 1.0E-4
+            CHOLESKY INVERSE
+            ADDED_MOS 420
+            &DIAGONALIZATION
+                ALGORITHM STANDARD
+                EPS_ADAPT 0.01
+            &END DIAGONALIZATION
+            &SMEAR ON
+                METHOD FERMI_DIRAC
+                ELECTRONIC_TEMPERATURE [K] 600
+            &END SMEAR
+            &MIXING
+                METHOD BROYDEN_MIXING
+                ALPHA   0.1
+                BETA    1.5
+                NBROYDEN 8
+            &END MIXING
+        &END SCF
+
+        &XC
+            &XC_FUNCTIONAL BLYP
+            &END XC_FUNCTIONAL
+
+            &VDW_POTENTIAL
+                POTENTIAL_TYPE PAIR_POTENTIAL
+                &PAIR_POTENTIAL
+                    TYPE DFTD3
+                    R_CUTOFF 15
+                    LONG_RANGE_CORRECTION FALSE
+                    REFERENCE_FUNCTIONAL BLYP
+                    PARAMETER_FILE_NAME dftd3.dat
+                &END PAIR_POTENTIAL
+            &END VDW_POTENTIAL
+        &END XC
+    &END DFT
+
+    &SUBSYS
+        &CELL
+            ABC [angstrom] 12.350000 12.834000 26.000000
+            PERIODIC XYZ
+        &END CELL
+
+        &TOPOLOGY
+            COORD_FILE_FORMAT XYZ
+            COORD_FILE_NAME input.xyz
+            MULTIPLE_UNIT_CELL 1 1 1
+        &END TOPOLOGY 
+
+        &KIND H
+            BASIS_SET ccGRB-T-q1
+            BASIS_SET AUX_FIT cpFIT3
+            POTENTIAL GTH-PBE
+        &END KIND
+
+        &KIND O
+            BASIS_SET ccGRB-T-q6
+            BASIS_SET AUX_FIT cpFIT3
+            POTENTIAL GTH-PBE
+        &END KIND
+
+        &KIND C
+            BASIS_SET ccGRB-D-q4
+            BASIS_SET AUX_FIT admm-dzp-q4
+            POTENTIAL GTH-PBE
+        &END KIND
+    &END SUBSYS
+
+    &PRINT
+        &FORCES ON
+        &END FORCES
+    &END PRINT
+&END FORCE_EVAL

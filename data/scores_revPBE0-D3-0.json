@@ -6,8 +6,8 @@
   "note": "Reference by construction; pinned at 100."
  },
  "provenance": {
-  "source": "benchmark_all_references.py, read back from benchmark_all_references",
-  "generated": "2026-12-11",
+  "source": "benchmark_all_references.py, read back from benchmark_all_references, benchmark_force_fields",
+  "generated": "2026-12-12",
   "system": "19A",
   "n_tag": "n100",
   "graphene": "frozen",
@@ -96,6 +96,10 @@
   {
    "id": "GGAs",
    "marker": "circle"
+  },
+  {
+   "id": "Force fields",
+   "marker": "triangle"
   }
  ],
  "dispersion_hatches": {
@@ -140,6 +144,13 @@
     "PBE-rVV10",
     "BLYP-D3-BJ",
     "optB88-DRSLL"
+   ]
+  },
+  {
+   "label": "Force fields",
+   "members": [
+    "Netz-SPCFw",
+    "Netz-SPCE"
    ]
   }
  ],
@@ -304,6 +315,7 @@
    "color": "#b22222",
    "family": "Hybrids",
    "dispersion": "D3-0",
+   "external": false,
    "d": {
     "rdf": 0.95484,
     "density": 0.949292,
@@ -507,6 +519,7 @@
    "color": "#3f007d",
    "family": "Meta-GGAs",
    "dispersion": "rVV10",
+   "external": false,
    "d": {
     "rdf": 0.946879,
     "density": 0.884053,
@@ -710,6 +723,7 @@
    "color": "#d94801",
    "family": "GGAs",
    "dispersion": "D3-0",
+   "external": false,
    "d": {
     "rdf": 0.928888,
     "density": 0.902414,
@@ -913,6 +927,7 @@
    "color": "#a63603",
    "family": "GGAs",
    "dispersion": "D3-BJ",
+   "external": false,
    "d": {
     "rdf": 0.895408,
     "density": 0.967801,
@@ -1116,6 +1131,7 @@
    "color": "#7f2704",
    "family": "GGAs",
    "dispersion": "D4",
+   "external": false,
    "d": {
     "rdf": 0.905426,
     "density": 0.960884,
@@ -1299,6 +1315,7 @@
    "color": "#8c1d18",
    "family": "Hybrids",
    "dispersion": "D3-0",
+   "external": false,
    "d": {
     "rdf": 0.915358,
     "density": 0.954855,
@@ -1502,6 +1519,7 @@
    "color": "#6a1b9a",
    "family": "Meta-GGAs",
    "dispersion": "D3-0",
+   "external": false,
    "d": {
     "rdf": 0.928651,
     "density": 0.825183,
@@ -1700,11 +1718,338 @@
    "overall_equal_weight": 84.80578333333332
   },
   {
+   "id": "Netz-SPCE",
+   "display": "Netz (SPC/E)",
+   "color": "#de77ae",
+   "family": "Force fields",
+   "dispersion": "none",
+   "external": true,
+   "d": {
+    "rdf": 0.863864,
+    "density": 0.948909,
+    "orientation": 0.340031,
+    "friction": 0.310223
+   },
+   "sem": {
+    "rdf": 2.6e-05,
+    "density": 0.002608,
+    "orientation": 0.01413,
+    "friction": 0.002104
+   },
+   "kappa": {
+    "rdf": 3.2642,
+    "density": 1.0727,
+    "orientation": 4.5903,
+    "friction": 3.4538
+   },
+   "submetrics": {
+    "rdf": {
+     "bulk:H-H": {
+      "value": 0.882658,
+      "sem": 0.0
+     },
+     "bulk:H-O": {
+      "value": 0.672988,
+      "sem": 0.0
+     },
+     "bulk:O-O": {
+      "value": 0.947935,
+      "sem": 0.0
+     },
+     "bulk:combined": {
+      "value": 0.834527,
+      "sem": 0.0
+     },
+     "interfacial:H-H": {
+      "value": 0.90889,
+      "sem": 7.9e-05
+     },
+     "interfacial:H-O": {
+      "value": 0.809563,
+      "sem": 4.5e-05
+     },
+     "interfacial:O-O": {
+      "value": 0.961152,
+      "sem": 0.00013
+     },
+     "interfacial:combined": {
+      "value": 0.893202,
+      "sem": 5.3e-05
+     },
+     "overall:H-H": {
+      "value": 0.895774,
+      "sem": 3.9e-05
+     },
+     "overall:H-O": {
+      "value": 0.741275,
+      "sem": 2.3e-05
+     },
+     "overall:O-O": {
+      "value": 0.954544,
+      "sem": 6.5e-05
+     },
+     "overall:combined": {
+      "value": 0.863864,
+      "sem": 2.6e-05
+     }
+    },
+    "density": {
+     "H": {
+      "value": 0.92579,
+      "sem": 0.000369
+     },
+     "O": {
+      "value": 0.891368,
+      "sem": 0.000687
+     },
+     "combined": {
+      "value": 0.908579,
+      "sem": 0.000509
+     },
+     "density_and_ratio": {
+      "value": 0.948909,
+      "sem": 0.002608
+     },
+     "ratio": {
+      "value": 0.98924,
+      "sem": 0.005192
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.340031,
+      "sem": 0.01413
+     }
+    },
+    "friction": {
+     "combined": {
+      "value": 0.310223,
+      "sem": 0.002104
+     },
+     "curve": {
+      "value": 0.270591,
+      "sem": 0.002425
+     },
+     "scalar": {
+      "value": 0.349854,
+      "sem": 0.003437
+     }
+    }
+   },
+   "sem_is_estimated": false,
+   "overall_equal_weight": null
+  },
+  {
+   "id": "Netz-SPCFw",
+   "display": "Netz (SPC/Fw)",
+   "color": "#c51b7d",
+   "family": "Force fields",
+   "dispersion": "none",
+   "external": true,
+   "d": {
+    "rdf": 0.865655,
+    "density": 0.944127,
+    "orientation": 0.308246,
+    "vdos": 0.775104,
+    "sfg": 0.630314,
+    "friction": 0.320685
+   },
+   "sem": {
+    "rdf": 7.8e-05,
+    "density": 0.002353,
+    "orientation": 0.009271,
+    "vdos": 0.000152,
+    "sfg": 0.002407,
+    "friction": 0.001946
+   },
+   "kappa": {
+    "rdf": 3.2213,
+    "density": 1.1732,
+    "orientation": 4.8114,
+    "vdos": 2.535,
+    "sfg": 7.2594,
+    "friction": 3.4015
+   },
+   "submetrics": {
+    "rdf": {
+     "bulk:H-H": {
+      "value": 0.898426,
+      "sem": 0.0
+     },
+     "bulk:H-O": {
+      "value": 0.694827,
+      "sem": 0.0
+     },
+     "bulk:O-O": {
+      "value": 0.929421,
+      "sem": 0.0
+     },
+     "bulk:combined": {
+      "value": 0.840891,
+      "sem": 0.0
+     },
+     "interfacial:H-H": {
+      "value": 0.917028,
+      "sem": 0.000202
+     },
+     "interfacial:H-O": {
+      "value": 0.803206,
+      "sem": 0.000175
+     },
+     "interfacial:O-O": {
+      "value": 0.951022,
+      "sem": 0.000381
+     },
+     "interfacial:combined": {
+      "value": 0.890419,
+      "sem": 0.000155
+     },
+     "overall:H-H": {
+      "value": 0.907727,
+      "sem": 0.000101
+     },
+     "overall:H-O": {
+      "value": 0.749016,
+      "sem": 8.8e-05
+     },
+     "overall:O-O": {
+      "value": 0.940222,
+      "sem": 0.00019
+     },
+     "overall:combined": {
+      "value": 0.865655,
+      "sem": 7.8e-05
+     }
+    },
+    "density": {
+     "H": {
+      "value": 0.921048,
+      "sem": 0.0006
+     },
+     "O": {
+      "value": 0.887547,
+      "sem": 0.000805
+     },
+     "combined": {
+      "value": 0.904297,
+      "sem": 0.000695
+     },
+     "density_and_ratio": {
+      "value": 0.944127,
+      "sem": 0.002353
+     },
+     "ratio": {
+      "value": 0.983956,
+      "sem": 0.004655
+     }
+    },
+    "orientation": {
+     "water": {
+      "value": 0.308246,
+      "sem": 0.009271
+     }
+    },
+    "vdos": {
+     "bulk:H": {
+      "value": 0.641803,
+      "sem": 0.0
+     },
+     "bulk:O": {
+      "value": 0.883934,
+      "sem": 0.0
+     },
+     "bulk:combined": {
+      "value": 0.762868,
+      "sem": 0.0
+     },
+     "interfacial:H": {
+      "value": 0.675913,
+      "sem": 0.000412
+     },
+     "interfacial:O": {
+      "value": 0.898768,
+      "sem": 0.000446
+     },
+     "interfacial:combined": {
+      "value": 0.78734,
+      "sem": 0.000303
+     },
+     "overall:H": {
+      "value": 0.658858,
+      "sem": 0.000206
+     },
+     "overall:O": {
+      "value": 0.891351,
+      "sem": 0.000223
+     },
+     "overall:combined": {
+      "value": 0.775104,
+      "sem": 0.000152
+     }
+    },
+    "sfg": {
+     "combined": {
+      "value": 0.630314,
+      "sem": 0.002407
+     },
+     "mode2": {
+      "value": 0.49748,
+      "sem": 0.001174
+     },
+     "mode2:position": {
+      "value": 0.982065,
+      "sem": 7.4e-05
+     },
+     "mode2:ratio": {
+      "value": 0.1181,
+      "sem": 0.00352
+     },
+     "mode2:width": {
+      "value": 0.392276,
+      "sem": 0.003137
+     },
+     "mode3": {
+      "value": 0.763147,
+      "sem": 0.004952
+     },
+     "mode3:position": {
+      "value": 0.985532,
+      "sem": 9.9e-05
+     },
+     "mode3:ratio": {
+      "value": 0.922775,
+      "sem": 0.014434
+     },
+     "mode3:width": {
+      "value": 0.381134,
+      "sem": 0.003019
+     }
+    },
+    "friction": {
+     "combined": {
+      "value": 0.320685,
+      "sem": 0.001946
+     },
+     "curve": {
+      "value": 0.281588,
+      "sem": 0.002078
+     },
+     "scalar": {
+      "value": 0.359781,
+      "sem": 0.003292
+     }
+    }
+   },
+   "sem_is_estimated": false,
+   "overall_equal_weight": 64.06885
+  },
+  {
    "id": "PBE-D3-0",
    "display": "PBE-D3(0)",
    "color": "#41ab5d",
    "family": "GGAs",
    "dispersion": "D3-0",
+   "external": false,
    "d": {
     "rdf": 0.850862,
     "density": 0.925508,
@@ -1908,6 +2253,7 @@
    "color": "#006d2c",
    "family": "GGAs",
    "dispersion": "D3-BJ",
+   "external": false,
    "d": {
     "rdf": 0.843306,
     "density": 0.913023,
@@ -2111,6 +2457,7 @@
    "color": "#238b45",
    "family": "GGAs",
    "dispersion": "D3m-BJ",
+   "external": false,
    "d": {
     "rdf": 0.846498,
     "density": 0.922737,
@@ -2314,6 +2661,7 @@
    "color": "#00441b",
    "family": "GGAs",
    "dispersion": "D4",
+   "external": false,
    "d": {
     "rdf": 0.875624,
     "density": 0.903676,
@@ -2497,6 +2845,7 @@
    "color": "#c7e9c0",
    "family": "GGAs",
    "dispersion": "rVV10",
+   "external": false,
    "d": {
     "rdf": 0.848567,
     "density": 0.905203,
@@ -2700,6 +3049,7 @@
    "color": "#8a8a8a",
    "family": "RPA",
    "dispersion": "none",
+   "external": false,
    "d": {
     "rdf": 0.960917,
     "density": 0.947958,
@@ -2903,6 +3253,7 @@
    "color": "#323232",
    "family": "RPA",
    "dispersion": "none",
+   "external": false,
    "d": {
     "rdf": 0.98266,
     "density": 0.968093,
@@ -3106,6 +3457,7 @@
    "color": "#3182bd",
    "family": "GGAs",
    "dispersion": "DRSLL",
+   "external": false,
    "d": {
     "rdf": 0.901585,
     "density": 0.874097,
@@ -3309,6 +3661,7 @@
    "color": "#c5cae9",
    "family": "Meta-GGAs",
    "dispersion": "none",
+   "external": false,
    "d": {
     "rdf": 0.929743,
     "density": 0.933002,
@@ -3512,6 +3865,7 @@
    "color": "#9fa8da",
    "family": "Meta-GGAs",
    "dispersion": "D3-BJ",
+   "external": false,
    "d": {
     "rdf": 0.909768,
     "density": 0.892785,
@@ -3695,6 +4049,7 @@
    "color": "#5e60ce",
    "family": "Meta-GGAs",
    "dispersion": "D4",
+   "external": false,
    "d": {
     "rdf": 0.911159,
     "density": 0.899414,
@@ -3878,6 +4233,7 @@
    "color": "#2171b5",
    "family": "GGAs",
    "dispersion": "D3-0",
+   "external": false,
    "d": {
     "rdf": 0.96066,
     "density": 0.969555,
@@ -4081,6 +4437,7 @@
    "color": "#08519c",
    "family": "GGAs",
    "dispersion": "D3-BJ",
+   "external": false,
    "d": {
     "rdf": 0.92273,
     "density": 0.967217,
@@ -4284,6 +4641,7 @@
    "color": "#08306b",
    "family": "GGAs",
    "dispersion": "D4",
+   "external": false,
    "d": {
     "rdf": 0.914197,
     "density": 0.947858,
@@ -4467,6 +4825,7 @@
    "color": "#6baed6",
    "family": "GGAs",
    "dispersion": "DRSLL",
+   "external": false,
    "d": {
     "rdf": 0.885368,
     "density": 0.878994,
@@ -4670,6 +5029,7 @@
    "color": "#c6dbef",
    "family": "GGAs",
    "dispersion": "rVV10",
+   "external": false,
    "d": {
     "rdf": 0.903795,
     "density": 0.882156,

@@ -344,7 +344,12 @@ def panel_groups_for_payload():
     for m in EXTRA_METHODS:
         by_fam.setdefault(m.get("family", "This work"), []).append(m["id"])
     for fam, ids in by_fam.items():
-        groups.insert(0, {"label": fam, "members": ids})
+        # a model of your own goes first; a comparison family (e.g. force
+        # fields) after the paper's own groups
+        if fam == "This work":
+            groups.insert(0, {"label": fam, "members": ids})
+        else:
+            groups.append({"label": fam, "members": ids})
     return groups
 
 
@@ -548,7 +553,7 @@ BENCHMARK_CSV = "pairwise_scores.csv"
 BENCHMARK_EXPT_CSV = "scores_experimental.csv"
 
 
-def read_benchmark(path: str) -> dict:
+def read_benchmark(path: str, table: dict | None = None) -> dict:
     """The benchmark CSVs -> {reference: {metric: {functional: rec}}}.
 
     Reads pairwise_scores.csv and, when it sits alongside,
@@ -569,7 +574,8 @@ def read_benchmark(path: str) -> dict:
     if not os.path.exists(paths[0]):
         raise FileNotFoundError(paths[0])
 
-    table: dict = {}
+    if table is None:
+        table = {}
     for one in paths:
         _read_benchmark_csv(one, table)
     return table
@@ -646,6 +652,9 @@ def build_payload(ref: str, scoring_dirs: dict, cfg: dict,
             family=info.get("family", "GGAs"),
             dispersion=("none" if fn in {m["id"] for m in EXTRA_METHODS}
                         else dispersion_of(fn)),
+            # a model scored with scripts/score_method.py rather than one of
+            # the paper's: the page keeps it out of the kappa pool and can hide it
+            external=fn in {m["id"] for m in EXTRA_METHODS},
             d=d, sem=sem, kappa=kappa, submetrics=subs,
             sem_is_estimated=False,
             overall_equal_weight=(sum(present) / len(present) * 100.0
@@ -739,11 +748,12 @@ def main(argv=None):
                          "scoring_*_<system> directories under --scoring-root")
     ap.add_argument("--scoring-root", default=DEFAULTS["scoring_root"],
                     help="where the existing scoring_* dirs live, for --reuse")
-    ap.add_argument("--from-benchmark", metavar="DIR_OR_CSV",
+    ap.add_argument("--from-benchmark", metavar="DIR_OR_CSV", nargs="+",
                     help="read benchmark_all_references.py's pairwise_scores.csv "
                          "instead of re-running the notebooks: it already holds "
                          "every reference, so this is the same numbers without "
-                         "the compute")
+                         "the compute. Several directories are merged in order "
+                         "(e.g. the paper's matrix, then benchmark_force_fields)")
     ap.add_argument("--expt-dir", default=DEFAULTS["expt_dir"],
                     help="digitised experimental VSFG spectra, for --refs expt")
     ap.add_argument("--orient-weight-source",
@@ -768,9 +778,13 @@ def main(argv=None):
     ap.add_argument("-q", "--quiet", action="store_true")
     a = ap.parse_args(argv)
 
-    benchmark = read_benchmark(a.from_benchmark) if a.from_benchmark else None
+    benchmark = None
     if a.from_benchmark:
-        EXTRA_METHODS[:] = load_extra_methods(a.from_benchmark)
+        benchmark = {}
+        EXTRA_METHODS[:] = []
+        for bdir in a.from_benchmark:
+            read_benchmark(bdir, benchmark)
+            EXTRA_METHODS.extend(load_extra_methods(bdir))
         if EXTRA_METHODS:
             print("new models from methods.json: "
                   + ", ".join(m["id"] for m in EXTRA_METHODS))
@@ -797,7 +811,7 @@ def main(argv=None):
                orientation_weighting=orientation_weighting)
     if benchmark is not None:
         cfg["source"] = ("benchmark_all_references.py, read back from "
-                         + prov_path(a.from_benchmark, cfg))
+                         + ", ".join(prov_path(b, cfg) for b in a.from_benchmark))
     os.makedirs(a.out_dir, exist_ok=True)
 
     written = []

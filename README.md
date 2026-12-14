@@ -20,6 +20,13 @@ Interactive companion to *How Good Is DFT for Solid-Liquid Interfaces? A Compari
 > python scripts/score_method.py observables/MyModel
 > ```
 
+> [!NOTE]
+> **The paper's models and reference calculations are here too.**
+> - [`models/`](models/): the MACE potential of every level of theory in the paper (RPA/QZ, RPA/TZ and the 22 DFT functionals), the exact files used for the production simulations, with how to run them (RPA/QZ is the RPA/TZ model plus a Δ-model).
+> - [`electronic-structure-inputs/`](electronic-structure-inputs/): the CP2K inputs that produced their training data, one folder per level of theory, with the non-standard basis-set and pseudopotential files and the script that added the D4 corrections.
+>
+> So any of the paper's simulations can be rerun with `scripts/run_simulations.py --model models/<level>/...`, and any training set can be extended at the same level of theory.
+
 ## What this is
 
 The paper assesses a broad set of DFT exchange-correlation (XC) approximations against the random-phase approximation (RPA) at the graphene–water interface. Machine-learned potentials trained at each level of theory make the long simulations needed for interfacial structure, wetting, friction and vibrational sum-frequency generation (VSFG) affordable. Each functional's agreement with RPA is summarised by six observable-level scores:
@@ -66,18 +73,24 @@ Opening `index.html` straight from disk also works, but only with RPA/QZ as the 
 | `scripts/` | **the pipeline for scoring a new model**: an ASE driver that runs the paper's simulations with it, the analysis of its trajectories, and the paper's reduced observables to score against ([`scripts/README.md`](scripts/README.md)) |
 | `benchmark_all_references.py` | the scoring itself: every level of theory against every other one |
 | `benchmark_all_references/` | its output, the score matrix the website is built from |
+| `models/` | the MACE potentials of all 24 levels of theory, as used in the paper ([`models/README.md`](models/README.md)) |
+| `electronic-structure-inputs/` | the CP2K inputs behind their training data ([`electronic-structure-inputs/README.md`](electronic-structure-inputs/README.md)) |
+| `benchmark_force_fields/` | the scores of the empirical force field of Section S3 (rigid SPC/E and flexible SPC/Fw water), merged into the website data on export |
 | `export_web_data.py` | turns that matrix into `data/` |
 | `sync_inline_baseline.py` | keeps the RPA/QZ scores built into `index.html` in step with `data/` |
 | `export_curves.py` | writes `data/curves/` from the reduced observables in `scripts/reference_data/` |
 
 ## Rebuilding the website data
 
-**From the committed score matrix** (standard library only):
+**From the committed score matrices** (standard library only):
 
 ```sh
-python export_web_data.py --refs all --from-benchmark benchmark_all_references --relative-paths
+python export_web_data.py --refs all --relative-paths \
+    --from-benchmark benchmark_all_references benchmark_force_fields
 python sync_inline_baseline.py
 ```
+
+Leave out `benchmark_force_fields` to build the page without the force field.
 
 The second step is required. `index.html` carries its own copy of the RPA/QZ scores, so the page works opened from disk, and it never re-reads `data/scores_RPA-QZ.json`. Exporting without syncing would leave the default view showing old numbers. `python sync_inline_baseline.py --check` reports whether the two agree, without changing anything. Run it before publishing.
 
@@ -85,7 +98,8 @@ The second step is required. `index.html` carries its own copy of the RPA/QZ sco
 
 ```sh
 python scripts/validation/check_bundle.py --write   # recompute benchmark_all_references/*.csv
-python export_web_data.py --refs all --from-benchmark benchmark_all_references --relative-paths
+python export_web_data.py --refs all --relative-paths \
+    --from-benchmark benchmark_all_references benchmark_force_fields
 python sync_inline_baseline.py
 python export_curves.py                             # only if the curve preparation changed
 ```

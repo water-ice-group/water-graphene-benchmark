@@ -1,0 +1,69 @@
+&GLOBAL
+   PROJECT_NAME PBE-base
+   RUN_TYPE ENERGY_FORCE
+   EXTENDED_FFT_LENGTHS T
+   PREFERRED_FFT_LIBRARY FFTW3
+   FFTW_PLAN_TYPE MEASURE
+&END GLOBAL
+&FORCE_EVAL
+  METHOD Quickstep
+  &DFT
+    !BASIS_SET_FILE_NAME /mnt/lustre/a2fs-work3/work/e89/e89/xr223_ukcp/ANCILLARY/BASIS
+    # as run: BASIS_SET_FILE_NAME /mnt/lustre/a2fs-work4/work/e898/e898/xr223_a2/ANCILLARY/BASIS  (shipped in electronic-structure-inputs/data-files/)
+    BASIS_SET_FILE_NAME BASIS_RPA_cc
+    POTENTIAL_FILE_NAME    POTENTIAL
+    &MGRID
+     CUTOFF      1050
+     REL_CUTOFF   50
+    &END MGRID
+    &QS
+      EPS_DEFAULT 1.0E-12
+    &END QS
+&SCF
+      MAX_SCF 2000
+      SCF_GUESS RESTART
+      EPS_SCF 1E-6
+      CHOLESKY INVERSE_DBCSR
+      &OT
+        MINIMIZER DIIS
+        PRECONDITIONER FULL_ALL
+        LINESEARCH GOLD
+      &END OT
+    &END SCF
+    &XC
+      &XC_FUNCTIONAL PBE
+      &END XC_FUNCTIONAL
+    &END XC
+  &END DFT
+  &SUBSYS
+     &CELL
+       ABC [angstrom] 9.880000 8.556000 34.410000
+       PERIODIC  XYZ
+       MULTIPLE_UNIT_CELL  1 1 1
+     &END CELL
+    &KIND H
+      BASIS_SET         cc-QZ
+      BASIS_SET RI_AUX  RI-cc-QZ
+      POTENTIAL         GTH-PBE-q1
+    &END KIND
+    &KIND O
+      BASIS_SET         cc-QZ
+      BASIS_SET RI_AUX  RI-cc-QZ
+      POTENTIAL         GTH-PBE-q6
+    &END KIND
+    &KIND C
+      BASIS_SET         ccGRB-T-q4
+      BASIS_SET RI_AUX  RI-cc-TZ
+      POTENTIAL         GTH-PBE-q4
+    &END KIND
+     &TOPOLOGY
+       COORD_FILE_NAME init.xyz
+       COORD_FILE_FORMAT  XYZ
+       MULTIPLE_UNIT_CELL  1 1 1
+     &END TOPOLOGY
+  &END SUBSYS
+  &PRINT
+    &FORCES ON
+    &END FORCES 
+  &END PRINT
+&END FORCE_EVAL  

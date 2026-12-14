@@ -279,7 +279,7 @@ Adding your model never changes the score of any other pair.
 From the repository root, after step 3:
 
 ```sh
-python export_web_data.py --refs all --from-benchmark scores --relative-paths
+python export_web_data.py --refs all --from-benchmark scores benchmark_force_fields --relative-paths
 python sync_inline_baseline.py
 python export_curves.py --observables observables/MyModel
 python -m http.server            # then open http://localhost:8000

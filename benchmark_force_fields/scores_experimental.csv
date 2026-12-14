@@ -1,0 +1,10 @@
+reference,test,property,metric,is_primary,n_runs,d,d_sem,kappa,kappa_sem,sigma_d,rank
+Experimental,Netz-SPCFw,sfg,combined,1,12,0.655142,0.003439,4.2115,0.042,0.081886,26
+Experimental,Netz-SPCFw,sfg,mode2,0,12,0.71428,0.005598,2.8931,0.0567,0.09876,24
+Experimental,Netz-SPCFw,sfg,mode2:position,0,12,0.983896,0.0001,1.739,0.0108,0.009261,19
+Experimental,Netz-SPCFw,sfg,mode2:ratio,0,12,0.838708,0.015496,0.6713,0.0645,0.240276,13
+Experimental,Netz-SPCFw,sfg,mode2:width,0,12,0.320236,0.002673,4.7966,0.0189,0.141717,26
+Experimental,Netz-SPCFw,sfg,mode3,0,12,0.596004,0.003549,5.3939,0.0474,0.074898,26
+Experimental,Netz-SPCFw,sfg,mode3:position,0,12,0.985121,9.9e-05,1.793,0.012,0.008298,16
+Experimental,Netz-SPCFw,sfg,mode3:ratio,0,12,0.438357,0.010271,3.4149,0.0625,0.16447,25
+Experimental,Netz-SPCFw,sfg,mode3:width,0,12,0.364534,0.002917,5.6155,0.0258,0.113163,26

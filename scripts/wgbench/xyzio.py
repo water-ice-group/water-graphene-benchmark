@@ -205,7 +205,7 @@ def iter_frames(path: str, want=("pos",), batch: int = 2000, cell=None,
                 break
             body = b"".join(b"".join(lines[i * lpf + 2:(i + 1) * lpf])
                             for i in range(nfr))
-            arr = pd.read_csv(io.BytesIO(body), delim_whitespace=True,
+            arr = pd.read_csv(io.BytesIO(body), sep=r"\s+",
                               header=None, usecols=usecols,
                               dtype=np.float64, engine="c").to_numpy()
             if arr.shape[0] != nfr * n:
