@@ -671,8 +671,11 @@ def build_payload(ref: str, scoring_dirs: dict, cfg: dict,
         fname = f"scores_{rid}.json"
         entry = dict(
             id=rid, display=rdisp, file=f"data/{fname}",
+            # on disk already, or written by this same run (so the result does
+            # not depend on the order the references are exported in)
             status=("available"
-                    if os.path.exists(os.path.join(cfg["out_dir"], fname))
+                    if (rid in cfg.get("all_refs", ())
+                        or os.path.exists(os.path.join(cfg["out_dir"], fname)))
                     else "needs-export"),
         )
         if rid == EXPT_REF:

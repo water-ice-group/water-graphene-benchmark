@@ -38,3 +38,16 @@ Thumbs.db
 .idea/
 *.swp
 *~
+
+# ---------------------------------------------------------------------------
+# CP2K output, if the inputs in electronic-structure-inputs/ are run in place
+# (the shipped inputs and input.xyz / init.xyz stay tracked)
+# ---------------------------------------------------------------------------
+electronic-structure-inputs/**/*.out
+electronic-structure-inputs/**/*.err
+electronic-structure-inputs/**/*.ener
+electronic-structure-inputs/**/*.wfn
+electronic-structure-inputs/**/*.wfn.bak-*
+electronic-structure-inputs/**/*-pos-1.xyz
+electronic-structure-inputs/**/traj.xyz
+electronic-structure-inputs/**/*.restart*

@@ -2165,11 +2165,17 @@ async function drawExplorer(){
   const refCurve = getCurveOf(refC, obs, chan);
   if(!refCurve){
     svg.setAttribute("viewBox", "0 0 10 1"); svg.setAttribute("height", 0);
-    status.innerHTML = location.protocol === "file:"
+    const chLab = (xChannels().find(c=>c[0] === chan)||["",""])[1];
+    status.innerHTML = refC
+      // the file is there, this channel is not: e.g. no bulk-water simulation
+      ? `${DATA.reference.display} has no ${chLab} curve`+
+        (/bulk/.test(chan) ? `: there is no bulk-water simulation at this level `+
+          `of theory, so this channel is not part of its scores.` : `.`)
+      : location.protocol === "file:"
       ? `The curves are read from <code>data/curves/</code>, which a page opened `+
         `straight from the filesystem is not allowed to fetch. Serve the folder `+
         `(<code>python -m http.server</code>) to see them.`
-      : `No curves for ${DATA.reference.display} on this channel. `+
+      : `No curves for ${DATA.reference.display}. `+
         `Write them with <code>python export_curves.py</code>.`;
     return;
   }
