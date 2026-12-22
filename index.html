@@ -339,7 +339,7 @@ td.delta{
   color:var(--faint);font-weight:500;text-align:right;padding:3px 10px}
 .xread th:first-child,.xread td:first-child{text-align:left}
 .xread td{font-family:var(--font-num);text-align:right;padding:3px 10px;border-top:1px solid var(--rule)}
-.xread td .sw{display:inline-block;width:14px;height:3px;border-radius:1px;margin-right:7px;vertical-align:3px}
+.xread td .sw{display:inline-block;margin-right:7px;vertical-align:middle}
 .xread tr.isref td{font-style:italic}
 .clickable,.hit.clickable{cursor:pointer}
 td.cell.clickable:hover div{outline:2px solid var(--accent);outline-offset:-1px}
@@ -405,6 +405,15 @@ svg text{font-family:var(--font-num)}
   .pbody{padding:0 10px 14px}
   #svg-overall{min-width:640px}
   #svg-x{min-width:600px}
+  /* the read-out table fits the screen: headers wrap, names stay on one line */
+  .xread{padding:0 14px 6px}
+  .xread table{min-width:0;width:100%;font-size:11px}
+  .xread th{white-space:normal;padding:3px 5px;vertical-align:bottom}
+  .xread td{padding:3px 5px}
+  .xread td:first-child{white-space:nowrap}
+  /* colour bar of Fig. S12: the ramp shrinks so its end labels stay on screen */
+  .cbar{gap:6px;padding:8px 14px 16px;flex-wrap:wrap}
+  .cbar .ramp{flex:1 1 90px;min-width:90px}
   .xtools{padding:0 14px 10px}
   .xrow{flex-direction:column;gap:4px}
   .xlab{flex:none;padding-top:0}
@@ -414,6 +423,7 @@ svg text{font-family:var(--font-num)}
     font-size:10px;letter-spacing:.06em;color:var(--faint);
   }
 }
+.notrans, .notrans *{transition:none !important}
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
 }
@@ -666,6 +676,7 @@ svg text{font-family:var(--font-num)}
       </div>
       <div class="swipehint">swipe sideways to see the whole figure &rarr;</div>
       <div class="pbody"><svg id="svg-x" role="img"></svg></div>
+      <div class="swipehint" id="xreadhint">swipe sideways to see all the columns &rarr;</div>
       <div class="xread" id="xread"></div>
       <p class="semnote" id="xstatus" style="margin-top:4px"></p>
     </section>
@@ -1390,7 +1401,8 @@ function drawScatter(ctx){
      into it moves the box rather than burying the point. */
   const fams = DATA.families.filter(f=>state.showExternal ||
     !DATA.functionals.some(x=>x.external && x.family === f.id));
-  const LW = 104, LH = fams.length*19 + 8, PAD = 11;
+  const LW = Math.max(104, 34 + 6.8*Math.max(...fams.map(f=>f.id.length))),
+        LH = fams.length*19 + 8, PAD = 11;
   const corners = [
     {x:ML + 6,          y:MT + 4},
     {x:ML + S - LW - 6, y:MT + S - LH - 4},
@@ -1800,15 +1812,23 @@ function buildConsole(){
   const disp = {};
   for(const f of DATA.functionals) (disp[f.dispersion] ||= []).push(f.display);
   const ld = document.getElementById("leg-disp");
-  ld.innerHTML = Object.keys(disp).sort().map(k=>{
+  /* Swatches must lean the same way as the bar hatching (hatchDefs): "fwd"
+     is drawn bottom-left to top-right ("/"), "back" top-left to bottom-right
+     ("\\"). A CSS linear-gradient draws its stripes perpendicular to its
+     angle, so "/" needs -45deg and "\\" needs 45deg. */
+  const DISP_LABEL = {"none":"no dispersion", "D3-0":"D3(0)", "D3-BJ":"D3(BJ)",
+                      "D3m-BJ":"D3M(BJ)", "D4":"D4", "DRSLL":"DRSLL", "rVV10":"rVV10"};
+  const DISP_ORDER = ["none", "D3-0", "D3-BJ", "D3m-BJ", "D4", "DRSLL", "rVV10"];
+  const rank = k => { const i = DISP_ORDER.indexOf(k); return i < 0 ? 99 : i; };
+  ld.innerHTML = Object.keys(disp).sort((a,b)=>rank(a)-rank(b) || a.localeCompare(b)).map(k=>{
     const kind = DATA.dispersion_hatches[k] || "";
-    const bg = {"fwd":"repeating-linear-gradient(45deg,var(--faint) 0 1.5px,transparent 1.5px 5px)",
-                "fwd-dense":"repeating-linear-gradient(45deg,var(--faint) 0 1.5px,transparent 1.5px 3.5px)",
-                "back":"repeating-linear-gradient(-45deg,var(--faint) 0 1.5px,transparent 1.5px 5px)",
-                "horiz":"repeating-linear-gradient(0deg,var(--faint) 0 1.5px,transparent 1.5px 4px)"}[kind]
+    const bg = {"fwd":"repeating-linear-gradient(-45deg,var(--muted) 0 1.5px,transparent 1.5px 5px)",
+                "fwd-dense":"repeating-linear-gradient(-45deg,var(--muted) 0 1.5px,transparent 1.5px 3.5px)",
+                "back":"repeating-linear-gradient(45deg,var(--muted) 0 1.5px,transparent 1.5px 5px)",
+                "horiz":"repeating-linear-gradient(0deg,var(--muted) 0 1.5px,transparent 1.5px 4px)"}[kind]
                || "var(--surface-sunk)";
     return `<span class="li"><i style="background:${bg};border:1px solid var(--rule)"></i>`+
-           `${k === "none" ? "no dispersion" : k}</span>`;
+           `${DISP_LABEL[k] || k}</span>`;
   }).join("");
 
   // colour ramp
@@ -2370,8 +2390,11 @@ function drawExplorerTable(obs, chan, refC, refCurve, series){
   let html = `<table><thead><tr>${headRow.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`;
   const subKey = k => obs === "sfg" ? `${chan}:${k}` : k;
   const row = (name, col, dash, c, f, isRef)=>{
-    let r = `<tr class="${isRef ? "isref" : ""}"><td><span class="sw" style="background:${col};`+
-            `${dash ? `background:repeating-linear-gradient(90deg,${col} 0 4px,transparent 4px 6px);` : ""}"></span>${name}</td>`;
+    // the swatch is the curve itself: same colour, width and dash pattern as in the plot
+    const sw = `<svg class="sw" width="26" height="8" viewBox="0 0 26 8" aria-hidden="true">`+
+               `<line x1="1" y1="4" x2="25" y2="4" stroke="${col}" stroke-width="${isRef ? 2.6 : 1.9}"`+
+               `${dash ? ` stroke-dasharray="${dash}"` : ""}/></svg>`;
+    let r = `<tr class="${isRef ? "isref" : ""}"><td>${sw}${name}</td>`;
     r += `<td>${isRef ? "ref" : pct(chanScore(f, obs, chan))}</td>`;
     for(const [k] of subCols) r += `<td>${isRef ? "ref" : pct(subScore(f, obs, subKey(k)))}</td>`;
     for(const [, fn] of extra) r += `<td>${c ? fn(c) : "—"}</td>`;
@@ -2381,6 +2404,9 @@ function drawExplorerTable(obs, chan, refC, refCurve, series){
   html += row(DATA.reference.display, "var(--ink)", "", refC, null, true);
   for(const s of series) html += row(s.f.display, s.col, s.dash, s.cfull, s.f, false);
   read.innerHTML = html + "</tbody></table>";
+  // the hint (phones only, through .swipehint) appears only when the table overflows
+  const hint = document.getElementById("xreadhint");
+  if(hint) hint.style.display = read.scrollWidth > read.clientWidth + 2 ? "" : "none";
 }
 
 /* =========================================================================
@@ -2486,11 +2512,19 @@ document.getElementById("jsonfile").addEventListener("change", ev=>{
 });
 
 /* ---------- theme ---------- */
-document.getElementById("themebtn").addEventListener("click", ()=>{
+/* Switch theme with transitions suspended for one frame, so the page changes
+   at once instead of blending old and new colours for 0.15 s (chips, refs). */
+function setTheme(t){
   const r = document.documentElement;
-  r.setAttribute("data-theme", r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  r.classList.add("notrans");
+  r.setAttribute("data-theme", t);
   syncThemeIcon();
   render();   // SVG picks up token colours at draw time
+  void r.offsetHeight;                      // apply the new colours now
+  requestAnimationFrame(()=>r.classList.remove("notrans"));
+}
+document.getElementById("themebtn").addEventListener("click", ()=>{
+  setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
 
 /* ---------- reference filter ---------- */
